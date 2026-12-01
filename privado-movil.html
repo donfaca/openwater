@@ -296,6 +296,7 @@
             <select value="{{ ed_modalidad }}" onChange="{{ onEd_modalidad }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
               <option value="pileta">Pileta + aguas abiertas</option>
               <option value="rio">Solo aguas abiertas</option>
+              <option value="solopileta">Solo pileta</option>
             </select>
           </label>
           <label style="font-size:13px;color:#a9c6d6;">Talle de remera (solo socios)
@@ -325,6 +326,17 @@
           </label>
           <label style="font-size:13px;color:#a9c6d6;">Notas<input type="text" value="{{ ed_notas }}" onInput="{{ onEd_notas }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
           </div>
+          <sc-if value="{{ soHayAlias }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;padding:12px 14px;border:1px dashed #c9a24d;border-radius:10px;background:#0e2a39;">
+            <div style="font-size:13px;font-weight:800;color:#e6c677;margin-bottom:6px;">Pagos por alias esperando confirmación</div>
+            <sc-for list="{{ soAlias }}" as="a" hint-placeholder-count="0">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #16455f;font-size:14px;">
+                <span>{{ a.texto }}</span>
+                <button onClick="{{ a.onAcreditar }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:8px;padding:9px 14px;font:800 13px 'Barlow',sans-serif;cursor:pointer;">✔ Ya llegó la transferencia</button>
+              </div>
+            </sc-for>
+          </div>
+          </sc-if>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;">
             <button onClick="{{ soGuardar }}" style="background:#86efac;color:#052e16;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Guardar cambios</button>
             <button onClick="{{ soCancelar }}" style="background:transparent;color:#a9c6d6;border:1px solid #3b5a6b;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Cancelar</button>
@@ -361,7 +373,7 @@ class Component extends DCLogic {
   static T5_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHgr5X2OhmL9Vc2B1WRXMK2iMLp2DV0PJObVQVLEX4r0VTRCA-2iMElq_nyChlInVVWMWfiTD717vz/pub?output=csv';
   static ET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM0m6la5kw-CtnL6Xe5Yy2GMFJyrTAq2GQzCR24maohzwDsNwfXllU_Q1wOX2941TIi8Qr36jjolXp/pub?output=csv';
   static T10_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsvrGuJociaZAOtCQ9KvpIlmHTJ4vqH2YKbAIyuE6czWurUH1NDnBhXmNTtwAYoL0hwTJEmapelsrm/pub?output=csv';
-  state = { soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
+  state = { soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
   componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} }
   norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
   tsec(v) {
@@ -517,8 +529,17 @@ class Component extends DCLogic {
   };
   soAbrir = x => {
     const m = String(x.nacimiento || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-    this.setState({ soEdMsg: '', soEd: { dni: x.dni, nombre: x.nombre, apellido: x.apellido, cuil: x.cuil, nacimiento: m ? m[3] + '-' + m[2] + '-' + m[1] : '', whatsapp: x.whatsapp, email: x.email, condicion: x.cond === 'Socio' ? 'socio' : 'nosocio', modalidad: /^Solo/.test(x.mod) ? 'rio' : 'pileta', talle: x.talle || '', estado: x.estado || 'Pendiente de pago', remera: x.remera || '', notas: x.notas || '' } });
+    this.setState({ soEdMsg: '', soAlias: Array.isArray(x.alias) ? x.alias : [], soEd: { dni: x.dni, nombre: x.nombre, apellido: x.apellido, cuil: x.cuil, nacimiento: m ? m[3] + '-' + m[2] + '-' + m[1] : '', whatsapp: x.whatsapp, email: x.email, condicion: x.cond === 'Socio' ? 'socio' : 'nosocio', modalidad: /^Solo pileta/i.test(x.mod) ? 'solopileta' : (/^Solo/i.test(x.mod) ? 'rio' : 'pileta'), talle: x.talle || '', estado: x.estado || 'Pendiente de pago', remera: x.remera || '', notas: x.notas || '' } });
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  };
+  soAcreditar = a => {
+    const e = this.state.soEd; if (!e) return;
+    if (!window.confirm('¿Confirmás que ya llegó la transferencia de ' + (a.texto || 'esta cuota') + '?')) return;
+    this.setState({ soEdMsg: 'Acreditando…' });
+    this.post({ accion: 'socioAcreditar', dni: e.dni, mes: a.mes }).then(r => {
+      if (!r.ok) { this.setState({ soEdMsg: r.error || 'No se pudo acreditar.' }); return; }
+      this.setState({ soEd: null, soAlias: [], soEdMsg: '', soMsg: 'Pago por alias acreditado.' }); this.soCargar();
+    }).catch(() => this.setState({ soEdMsg: 'No se pudo acreditar. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
   };
   soGuardar = () => {
     const e = this.state.soEd; if (!e) return;
@@ -752,11 +773,12 @@ class Component extends DCLogic {
       onPin: e => this.setState({ pin: e.target.value }), onPinKey: e => { if (e.key === 'Enter') this.unlock(); },
       onEv: e => this.setState({ ev: e.target.value }), onModo: e => this.setState({ modo: e.target.value }), onText: e => this.setState({ text: e.target.value, manual: true }), inscInfo: s.inscInfo, tiemInfo: s.tiemInfo, cTipo: s.cTipo, onCTipo: e => this.setState({ cTipo: e.target.value, cLista: [], cCodigo: '', cMsg: '' }), cNombre: s.cNombre, onCNombre: e => this.setState({ cNombre: e.target.value }), cEmail: s.cEmail, onCEmail: e => this.setState({ cEmail: e.target.value }), cUsos: s.cUsos, onCUsos: e => this.setState({ cUsos: e.target.value }), cMsg: s.cMsg, cCodigo: s.cCodigo, cLista: s.cLista, cEsWinter: s.cTipo === 'winter', cEsEquipo: s.cTipo !== 'winter', cUsosLbl: 'Cantidad de nadadores (usos permitidos del c\u00f3digo)', cNombreLbl: s.cTipo === 'winter' ? 'Nombre del nadador' : 'Equipo (igual a \u00abClub o equipo\u00bb de la ficha)', generarCup: this.generarCup, listarCup: this.listarCup, onTiempos: this.onTiempos, largada: s.largada, onLargada: e => this.setState({ largada: e.target.value }), plantilla: this.plantilla,
       verSocios: s.seccion === 'socios', verSociosBtn: () => { this.setState({ seccion: 'socios' }); this.soCargar(); }, stSocios: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'socios' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      soHayAlias: (s.soAlias || []).length > 0, soAlias: (s.soAlias || []).map(a => ({ texto: a.texto + ' · $' + Number(a.monto || 0).toLocaleString('es-AR'), onAcreditar: () => this.soAcreditar(a) })),
       soEditando: !!s.soEd, soEdDni: s.soEd ? s.soEd.dni : '', soEdMsg: s.soEdMsg, soGuardar: this.soGuardar, soCancelar: () => this.setState({ soEd: null, soEdMsg: '' }), soPlanilla: () => { if (s.soPlanilla) window.open(s.soPlanilla, '_blank'); else this.setState({ soMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
       ...Object.fromEntries(['nombre', 'apellido', 'cuil', 'nacimiento', 'whatsapp', 'email', 'condicion', 'modalidad', 'talle', 'estado', 'remera', 'notas'].flatMap(k => [['ed_' + k, s.soEd ? s.soEd[k] : ''], ['onEd_' + k, e => this.setState({ soEd: Object.assign({}, this.state.soEd, { [k]: e.target.value }) })]])),
       soMsg: s.soMsg, soMes: s.soMes || '…', soQ: s.soQ, onSoQ: e => this.setState({ soQ: e.target.value }), soFiltro: s.soFiltro, onSoFiltro: e => this.setState({ soFiltro: e.target.value }), soCargar: this.soCargar, soExcel: this.soExcel, soPad: '14px',
       soTot: (s.soList || []).length, soSocios: (s.soList || []).filter(x => x.cond === 'Socio').length, soNoSocios: (s.soList || []).filter(x => x.cond !== 'Socio').length, soAlDia: (s.soList || []).filter(x => x.alDia).length, soCobrado: '$' + Number(s.soCobrado || 0).toLocaleString('es-AR'),
-      soTablas: [{ heads: ['N°', 'Nombre y apellido', 'DNI', 'Condición', 'Modalidad', 'Talle', 'Estado', 'Último mes pagado', 'Mes actual', 'Remera', 'WhatsApp', 'Email', ''], rows: this.soFiltrados().map(x => ({ cells: [{ v: x.n }, { v: (x.nombre + ' ' + x.apellido).trim(), st: 'font-weight:700;' }, { v: x.dni }, { v: x.cond, st: x.cond === 'Socio' ? 'color:#c9a24d;font-weight:700;' : 'color:#7dd3fc;' }, { v: x.mod }, { v: x.talle || '—' }, { v: x.estado, st: /pendiente/i.test(x.estado) ? 'color:#ffd58a;' : 'color:#86efac;' }, { v: x.ultimo || '—' }, { v: x.alDia ? '✔ Pagó' : '✖ No pagó', st: x.alDia ? 'color:#86efac;font-weight:700;' : 'color:#ff9a90;' }, { v: x.cond === 'Socio' ? (x.remera || '—') : 'no corresponde', st: 'color:#a9c6d6;' }, { v: x.whatsapp }, { v: x.email, st: 'color:#a9c6d6;' }], edit: () => this.soAbrir(x) })) }],
+      soTablas: [{ heads: ['N°', 'Nombre y apellido', 'DNI', 'Condición', 'Modalidad', 'Talle', 'Estado', 'Último mes pagado', 'Mes actual', 'Remera', 'WhatsApp', 'Email', ''], rows: this.soFiltrados().map(x => ({ cells: [{ v: x.n }, { v: (x.nombre + ' ' + x.apellido).trim(), st: 'font-weight:700;' }, { v: x.dni }, { v: x.cond, st: x.cond === 'Socio' ? 'color:#c9a24d;font-weight:700;' : 'color:#7dd3fc;' }, { v: x.mod }, { v: x.talle || '—' }, { v: x.estado + (x.alias && x.alias.length ? ' · ⏳ alias por confirmar' : ''), st: (x.alias && x.alias.length) || /pendiente/i.test(x.estado) ? 'color:#ffd58a;' : 'color:#86efac;' }, { v: x.ultimo || '—' }, { v: x.alDia ? '✔ Pagó' : '✖ No pagó', st: x.alDia ? 'color:#86efac;font-weight:700;' : 'color:#ff9a90;' }, { v: x.cond === 'Socio' ? (x.remera || '—') : 'no corresponde', st: 'color:#a9c6d6;' }, { v: x.whatsapp }, { v: x.email, st: 'color:#a9c6d6;' }], edit: () => this.soAbrir(x) })) }],
       verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       verSummerBtn: () => this.setState({ seccion: 'summer' }), verEclipseBtn: () => this.setState({ seccion: 'eclipse' }),
       stSummer: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
