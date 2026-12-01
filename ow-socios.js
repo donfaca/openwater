@@ -5,8 +5,8 @@
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
   /* Valores de la cuota mensual (solo para mostrar: el cobro real lo fija el Apps Script) */
-  var PRECIOS = {socio: {pileta: 80000, rio: 60000, solopileta: 60000}, nosocio: {pileta: 100000, rio: 70000}};
-  var MEDIO = {pileta: 50000, rio: 40000, solopileta: 40000}; /* valor fijo de medio mes (igual para socios y no socios) */
+  var PRECIOS = {socio: {pileta: 55000, rio: 60000}, nosocio: {pileta: 100000, rio: 70000}};
+  var MEDIO = {pileta: 33000, rio: 36000}; /* medio mes = 60 % del mes completo, redondeado */
   var TALLES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   var LS = 'ow-socio-pendiente';
 
@@ -45,7 +45,7 @@
     '.ows-resumen{padding:14px 16px;border-radius:12px;background:rgba(27,204,206,.1);border:1px solid rgba(27,204,206,.45);font-size:15px;line-height:1.5;color:#dceaf2;letter-spacing:0;text-transform:none;font-weight:500}' +
     '.ows-resumen.full{grid-column:1/-1}' +
     '.ows-resumen b{color:#fff}.ows-resumen .m{font-family:"Bebas Neue",sans-serif;font-size:34px;line-height:1;color:#1BCCCE;font-weight:400}' +
-    '.ows-planes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.ows-planes label.ows-s{grid-column:span 2}.ows-planes label.ows-n{grid-column:span 3}.ows-gh{grid-column:1/-1;font-family:"Bebas Neue",sans-serif;letter-spacing:3px;font-size:18px;line-height:1.2;color:#eaf3f8;margin-top:4px}.ows-gh i{text-transform:none;font-style:normal;font-family:Barlow,Inter,sans-serif;letter-spacing:0;font-size:13.5px;font-weight:600;color:#a9c6d6}.ows-gn{color:#ffb27a}.ows-gs{color:#7ee0a4}.ows-nrem{display:none;margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(255,213,138,.14);border:1px solid #ffd58a;color:#ffd58a;font-size:13.5px;font-weight:700;text-transform:none;letter-spacing:0}' +
+    '.ows-planes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.ows-planes label.ows-s{grid-column:span 3}.ows-planes label.ows-n{grid-column:span 3}.ows-gh{grid-column:1/-1;font-family:"Bebas Neue",sans-serif;letter-spacing:3px;font-size:18px;line-height:1.2;color:#eaf3f8;margin-top:4px}.ows-gh i{text-transform:none;font-style:normal;font-family:Barlow,Inter,sans-serif;letter-spacing:0;font-size:13.5px;font-weight:600;color:#a9c6d6}.ows-gn{color:#ffb27a}.ows-gs{color:#7ee0a4}.ows-nrem{display:none;margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(255,213,138,.14);border:1px solid #ffd58a;color:#ffd58a;font-size:13.5px;font-weight:700;text-transform:none;letter-spacing:0}' +
     '.ows-planes label{cursor:pointer;margin:0;display:block}' +
     '.ows-planes input{position:absolute;opacity:0;pointer-events:none}' +
     '.ows-planes span{display:flex;flex-direction:column;align-items:flex-start;height:100%;padding:12px 14px;border-radius:12px;background:#08202f;border:2px solid #1a5678;color:#eaf3f8;text-transform:none;letter-spacing:0;transition:background .15s,border-color .15s}' +
@@ -149,14 +149,10 @@
       '<div class="ows-gh ows-gs">SOCIO <i>· Con remera de regalo al asociarte (pagando el mes completo)</i></div>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:pileta"><span><strong>Pileta + aguas abiertas</strong><b>' + plata(PRECIOS.socio.pileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.pileta) + '</small></span></label>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.socio.rio) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
-      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:solopileta"><span><strong>Solo pileta</strong><b>' + plata(PRECIOS.socio.solopileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.solopileta) + '</small></span></label>' +
-      '<div class="ows-gh ows-gn">NO SOCIO <i>· Sin remera</i></div>' +
-      '<label class="ows-n"><input type="radio" name="ows-plan" value="nosocio:pileta"><span><strong>Pileta + aguas abiertas</strong><b>' + plata(PRECIOS.nosocio.pileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.pileta) + '</small></span></label>' +
-      '<label class="ows-n"><input type="radio" name="ows-plan" value="nosocio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.nosocio.rio) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
-      '</div></div>' +
+      '</div><div class="ows-pnote" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:8px">Pileta + aguas abiertas incluye aguas abiertas y los profes de pileta. El acceso a la pileta se coordina directamente con el Club Sol de Mayo, según tu frecuencia (pasá por secretaría).</div></div>' +
       '<div class="ows-f full">¿Qué período vas a pagar?<div class="ows-per" id="ows-per">' +
       '<label><input type="radio" name="ows-per" value="mes" checked><span>Mes completo</span></label>' +
-      '<label><input type="radio" name="ows-per" value="medio"><span>Medio mes <small>(valor fijo)</small></span></label></div><div class="ows-nrem" id="ows-nrem">Pagando medio mes no se incluye la remera de regalo.</div></div>' +
+      '<label><input type="radio" name="ows-per" value="medio"><span>Medio mes <small>(60 % del mes)</small></span></label></div><div class="ows-nrem" id="ows-nrem">Pagando medio mes no se incluye la remera de regalo.</div></div>' +
       '<label class="ows-f full">Mes que vas a pagar<select id="ows-mes">' + opcionesMes() + '</select></label>' +
       '<div class="ows-f full ows-tb" id="ows-tbox" style="display:none"><div class="ows-tbrow">' +
       '<div class="ows-tbtxt"><span class="tk">TRANSFERÍ AL ALIAS <b>' + ALIAS + '</b> LA SUMA DE:</span><span class="tm" id="ows-tmonto">$0</span><span class="ts" id="ows-tsub"></span><button type="button" class="ows-cpy" id="ows-copiar">Copiar alias</button></div>' +
@@ -173,8 +169,9 @@
       '<div class="ows-f full" id="ows-talle-box" style="display:none">Talle de remera <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(obligatorio · regalo en la primera cuota, pagando el mes completo)</span><div class="ows-ch" id="ows-talles">' + talles + '</div></div>' +
       '<div class="ows-f full"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
       '<details><summary>Ver términos</summary><ul>' +
-      '<li>Cuota mensual: socio, solo pileta ' + plata(PRECIOS.socio.solopileta) + ' · socio, solo aguas abiertas ' + plata(PRECIOS.socio.rio) + ' · socio, pileta + aguas abiertas ' + plata(PRECIOS.socio.pileta) + ' · no socio, pileta + aguas abiertas ' + plata(PRECIOS.nosocio.pileta) + ' · no socio, solo aguas abiertas ' + plata(PRECIOS.nosocio.rio) + '.</li>' +
-      '<li>Podés pagar medio mes en cualquier opción: pileta sola o aguas abiertas solas ' + plata(MEDIO.solopileta) + ', pileta + aguas abiertas ' + plata(MEDIO.pileta) + '.</li>' +
+      '<li>Cuota mensual: socio, solo aguas abiertas ' + plata(PRECIOS.socio.rio) + ' · socio, pileta + aguas abiertas ' + plata(PRECIOS.socio.pileta) + '.</li>' +
+      '<li>La cuota de pileta + aguas abiertas incluye aguas abiertas y los profesores de pileta; el acceso a la pileta se coordina directamente con el Club Sol de Mayo según la frecuencia (secretaría del club).</li>' +
+      '<li>Podés pagar medio mes en cualquier opción: solo aguas abiertas ' + plata(MEDIO.rio) + ', pileta + aguas abiertas ' + plata(MEDIO.pileta) + '.</li>' +
       '<li>Todas las opciones incluyen planificación del entrenamiento, seguro del nadador ante accidentes (Mercantil Andina) y seguimiento técnico.</li>' +
       '<li>Los socios reciben la remera oficial en la primera cuota (si pagan el mes completo) y tienen descuentos en las competencias de Open Water.</li>' +
       '<li>Todos los meses vas a recibir un recordatorio por email y por WhatsApp con el link para abonar la cuota.</li>' +
@@ -267,7 +264,7 @@
       var wa = (p.tel && p.tel.length ? p.tel : ['+54 9 2920 650486', '+54 9 2920 352579']).join(' o ');
       final('<div class="ows-ok"><div class="big">¡INSCRIPCIÓN ENVIADA!</div>' +
         '<p>Gracias, <b>' + esc(p.nombre.split(' ')[0]) + '</b>. Tu ficha quedó guardada en la planilla de socios.</p>' +
-        '<p>Cuota de <b>' + esc(p.mes) + (p.periodo === 'medio' ? ' (medio mes)' : '') + '</b> · ' + esc(p.cond === 'socio' ? 'Socio' : 'No socio') + ' · ' + esc(p.mod === 'rio' ? 'Solo aguas abiertas' : (p.mod === 'solopileta' ? 'Solo pileta' : 'Pileta + aguas abiertas')) + ' · <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
+        '<p>Cuota de <b>' + esc(p.mes) + (p.periodo === 'medio' ? ' (medio mes)' : '') + '</b> · ' + esc(p.cond === 'socio' ? 'Socio' : 'No socio') + ' · ' + esc(p.mod === 'rio' ? 'Solo aguas abiertas' : 'Pileta + aguas abiertas') + ' · <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
         (p.remera ? '<p>Tu primera cuota incluye la <b>remera oficial</b>' + (p.talle ? ' (talle <b>' + esc(p.talle) + '</b>)' : '') + ': te avisamos por WhatsApp cuándo retirarla.</p>' : '') +
         '<p style="font-size:14.5px;color:#cfe4ee;">Verificamos tu transferencia y te llega un mail cuando tu cuota queda activa. Para agilizarlo, podés mandarnos el comprobante por WhatsApp (' + esc(wa) + ') con tu nombre y DNI.</p></div>' +
         '<button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
