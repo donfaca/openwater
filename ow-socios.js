@@ -5,8 +5,8 @@
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
   /* Valores de la cuota mensual (solo para mostrar: el cobro real lo fija el Apps Script) */
-  var PRECIOS = {socio: {pileta: 55000, rio: 60000}, nosocio: {pileta: 100000, rio: 70000}};
-  var MEDIO = {pileta: 33000, rio: 36000}; /* medio mes = 60 % del mes completo, redondeado */
+  var PRECIOS = {socio: {pileta: 65000, rio: 50000}, nosocio: {pileta: 100000, rio: 70000}};
+  var MEDIO = {pileta: 39000, rio: 30000}; /* medio mes = 60 % del mes completo, redondeado */
   var TALLES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   var LS = 'ow-socio-pendiente';
 
@@ -149,7 +149,7 @@
       '<div class="ows-gh ows-gs">SOCIO <i>· Con remera de regalo al asociarte (pagando el mes completo)</i></div>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:pileta"><span><strong>Pileta + aguas abiertas</strong><b>' + plata(PRECIOS.socio.pileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.pileta) + '</small></span></label>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.socio.rio) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
-      '</div><div class="ows-pnote" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:8px">Pileta + aguas abiertas incluye aguas abiertas y los profes de pileta. El acceso a la pileta se coordina directamente con el Club Sol de Mayo, según tu frecuencia (pasá por secretaría).</div></div>' +
+      '</div><div class="ows-pnote" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:8px">Pileta + aguas abiertas incluye los profes de pileta si vas a la pileta. El acceso a la pileta se coordina directamente con el Club Sol de Mayo, según tu frecuencia (pasá por secretaría).</div></div>' +
       '<div class="ows-f full">¿Qué período vas a pagar?<div class="ows-per" id="ows-per">' +
       '<label><input type="radio" name="ows-per" value="mes" checked><span>Mes completo</span></label>' +
       '<label><input type="radio" name="ows-per" value="medio"><span>Medio mes <small>(60 % del mes)</small></span></label></div><div class="ows-nrem" id="ows-nrem">Pagando medio mes no se incluye la remera de regalo.</div></div>' +
@@ -170,7 +170,7 @@
       '<div class="ows-f full"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
       '<details><summary>Ver términos</summary><ul>' +
       '<li>Cuota mensual: socio, solo aguas abiertas ' + plata(PRECIOS.socio.rio) + ' · socio, pileta + aguas abiertas ' + plata(PRECIOS.socio.pileta) + '.</li>' +
-      '<li>La cuota de pileta + aguas abiertas incluye aguas abiertas y los profesores de pileta; el acceso a la pileta se coordina directamente con el Club Sol de Mayo según la frecuencia (secretaría del club).</li>' +
+      '<li>La cuota de pileta + aguas abiertas incluye aguas abiertas y los profesores de pileta (si vas a la pileta); el acceso a la pileta se coordina directamente con el Club Sol de Mayo según la frecuencia (secretaría del club).</li>' +
       '<li>Podés pagar medio mes en cualquier opción: solo aguas abiertas ' + plata(MEDIO.rio) + ', pileta + aguas abiertas ' + plata(MEDIO.pileta) + '.</li>' +
       '<li>Todas las opciones incluyen planificación del entrenamiento, seguro del nadador ante accidentes (Mercantil Andina) y seguimiento técnico.</li>' +
       '<li>Los socios reciben la remera oficial en la primera cuota (si pagan el mes completo) y tienen descuentos en las competencias de Open Water.</li>' +
