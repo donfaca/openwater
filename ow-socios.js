@@ -146,9 +146,9 @@
       '<div class="ows-g">' +
       '<div class="ows-f full">Elegí tu opción de cuota <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(tocá la que quieras)</span><div class="ows-planes" id="ows-planes">' +
       '<div class="ows-gh ows-gs">SOCIO <i>· Con remera de regalo al asociarte (pagando el mes completo)</i></div>' +
-      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:solopileta"><span><strong>Solo pileta</strong><b>' + plata(PRECIOS.socio.solopileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.solopileta) + '</small></span></label>' +
-      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.socio.rio) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:pileta"><span><strong>Pileta + aguas abiertas</strong><b>' + plata(PRECIOS.socio.pileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.pileta) + '</small></span></label>' +
+      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.socio.rio) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
+      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:solopileta"><span><strong>Solo pileta</strong><b>' + plata(PRECIOS.socio.solopileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.solopileta) + '</small></span></label>' +
       '<div class="ows-gh ows-gn">NO SOCIO <i>· Sin remera</i></div>' +
       '<label class="ows-n"><input type="radio" name="ows-plan" value="nosocio:pileta"><span><strong>Pileta + aguas abiertas</strong><b>' + plata(PRECIOS.nosocio.pileta) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.pileta) + '</small></span></label>' +
       '<label class="ows-n"><input type="radio" name="ows-plan" value="nosocio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.nosocio.rio) + '</b><small>por mes</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
