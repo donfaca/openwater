@@ -64,7 +64,6 @@
   footer{background:#08202f;color:#a9c6d6;padding:28px 0;margin-top:40px;font-size:.9rem;}
   .req::after{content:' *';color:#c0271a;}
 </style>
-<script src="./ow-demo-editor.js"></script>
 </head>
 <body>
 
@@ -104,21 +103,21 @@
     <h2><span class="snum">2</span> Elegí tu prueba</h2>
     <p class="hint" style="margin:-6px 0 14px;"><b>Tocá la prueba que vas a nadar.</b> Si elegís solo 5K o solo 10K, podés <b>sumar también el 2K Nocturno</b> (tocá las dos tarjetas, o tildá la casilla de abajo). Cada prueba tiene su propio valor y el QR de pago se genera por ese monto.</p>
     <div class="pay" id="pruebas">
-      <div class="opt on" data-prueba="5K+10K" data-contado="250000" data-cuota="85000" data-cuotas="3" data-kit="1">
+      <div class="opt on" data-prueba="5K+10K" data-contado="250000" data-cuota="125000" data-cuotas="2" data-kit="1">
         <div class="tag">Recomendado</div>
         <div class="t">Campeonato 5K + 10K</div>
         <div class="m">$250.000</div>
-        <div class="d">Sábado 5K + domingo 10K. Incluye kit full y el 2K Nocturno gratis. Financiado: 2 cuotas de $85.000 + 1 de $80.000.</div>
+        <div class="d">Sábado 5K + domingo 10K. Incluye kit full y el 2K Nocturno gratis. <span class="ow-fin">Financiado: 2 cuotas de $125.000, ambas en diciembre (hasta el 21/12).</span></div>
       </div>
-      <div class="opt" data-prueba="5K" data-contado="175000" data-cuota="60000" data-cuotas="3" data-kit="1">
+      <div class="opt" data-prueba="5K" data-contado="175000" data-cuota="87500" data-cuotas="2" data-kit="1">
         <div class="t">Solo 5K</div>
         <div class="m">$175.000</div>
-        <div class="d">Sábado 23 de enero. Financiado: 2 cuotas de $60.000 + 1 de $55.000.</div>
+        <div class="d">Sábado 23 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas en diciembre (hasta el 21/12).</span></div>
       </div>
-      <div class="opt" data-prueba="10K" data-contado="175000" data-cuota="60000" data-cuotas="3" data-kit="1">
+      <div class="opt" data-prueba="10K" data-contado="175000" data-cuota="87500" data-cuotas="2" data-kit="1">
         <div class="t">Solo 10K</div>
         <div class="m">$175.000</div>
-        <div class="d">Domingo 24 de enero. Financiado: 2 cuotas de $60.000 + 1 de $55.000.</div>
+        <div class="d">Domingo 24 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas en diciembre (hasta el 21/12).</span></div>
       </div>
       <div class="opt" data-prueba="2K" data-contado="60000" data-cuota="0" data-cuotas="0" data-kit="0">
         <div class="t">Solo 2K Nocturno</div>
@@ -162,10 +161,11 @@
       <div class="opt" data-plan="cuota" id="opt-cuota">
         <div class="t">Financiado · 1ª cuota</div>
         <div class="m" id="m-cuota">$45.000</div>
-        <div class="d" id="d-cuota">Cuotas mensuales desde el mes de inscripción. Con la 1ª cuota se congela el valor.</div>
+        <div class="d" id="d-cuota">2 cuotas, ambas dentro de diciembre. Con la 1ª cuota se congela el valor.</div>
       </div>
     </div>
 
+    <p class="hint" id="nota-cuotas" style="margin:0 0 14px;font-weight:700;"></p>
     <p class="hint" id="nota-solo2k" style="display:none;margin:0 0 16px;font-weight:700;">Travesía nocturna 2K recreativa: pago único de $60.000, sin cuotas y sin cupones de descuento.</p>
     <div id="desc-wrap" style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;align-items:stretch;">
     <div id="cupon-box" style="flex:1 1 300px;min-width:0;background:#E9FBEF;border:2px solid #4ade80;border-radius:14px;padding:12px 14px;">
@@ -232,10 +232,13 @@
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
 
 const $ = (s) => document.querySelector(s);
+/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan dentro de diciembre (la 2ª hasta el 31/12). Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
+const CUOTAS_HASTA = new Date('2026-12-22T00:00:00-03:00');
+const cuotasVigentes = () => new Date() < CUOTAS_HASTA;
 const pesos = (n) => '$' + n.toLocaleString('es-AR');
 
 let fin = 0;
-let prueba = '5K+10K', contado = 250000, cuota = 85000, cuotas = 3, conKit = true;
+let prueba = '5K+10K', contado = 250000, cuota = 125000, cuotas = 2, conKit = true;
 let plan = 'contado', monto = 250000;
 
 function descuento(){ return (conKit && $('#sinkit').checked) ? 50000 : 0; }
@@ -261,14 +264,20 @@ function recalcular(){
   if(cup) $('#cupon-msg').textContent = !wa && aplica ? '✓ Cupón aplicado: valor por equipo, pago contado.' : 'El cupón solo vale para Campeonato 5K + 10K. Elegí esa prueba para usarlo.';
   if(aplica && plan === 'cuota'){ plan = 'contado'; marcarPlan(); }
   $('#m-contado').textContent = pesos(c);
-  const financiable = cuotas > 0;
+  const financiable = cuotas > 0 && cuotasVigentes();
   $('#opt-cuota').style.display = (financiable && !aplica) ? '' : 'none';
   $('#wrap-sinkit').style.display = conKit ? '' : 'none';
   if(!financiable && plan === 'cuota'){ plan = 'contado'; marcarPlan(); }
+  const vig = cuotasVigentes();
+  document.querySelectorAll('.ow-fin').forEach(e => { e.hidden = !vig; });
+  $('#nota-cuotas').style.display = solo2k ? 'none' : '';
+  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª dentro de diciembre (hasta el 31/12). Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
   if(financiable){
-    const resto = (fin ? fin - descuento() : c) - cuota * (cuotas - 1);
+    const totalF = fin ? fin - descuento() : c;
+    cuota = Math.ceil(totalF / cuotas);
+    const resto = totalF - cuota * (cuotas - 1);
     $('#m-cuota').textContent = pesos(cuota);
-    $('#d-cuota').textContent = cuotas + ' cuotas mensuales: ' + (cuotas - 1) + ' de ' + pesos(cuota) + ' + 1 de ' + pesos(resto) + '. Con la 1ª cuota se congela el valor.';
+    $('#d-cuota').textContent = cuotas + ' cuotas, ambas dentro de diciembre: 1ª de ' + pesos(cuota) + ' al inscribirte + 2ª de ' + pesos(resto) + ' (hasta el 31/12). Con la 1ª cuota se congela el valor.';
   }
   $('#elegida').innerHTML = 'Prueba elegida: <b>' + prueba + '</b> · <a href="#s-prueba">cambiar</a>';
   monto = plan === 'contado' ? c : cuota;
@@ -277,7 +286,7 @@ function recalcular(){
   revisar();
 }
 
-let base = {prueba:'5K+10K', contado:250000, cuota:85000, cuotas:3, fin:0, kit:true};
+let base = {prueba:'5K+10K', contado:250000, cuota:125000, cuotas:2, fin:0, kit:true};
 const PRECIO_2K = 60000;
 function aplicarPrueba(){
   const combinable = base.prueba === '5K' || base.prueba === '10K';
@@ -288,7 +297,7 @@ function aplicarPrueba(){
   prueba = con2k ? base.prueba + '+2K' : base.prueba;
   contado = base.contado + (con2k ? PRECIO_2K : 0);
   cuotas = base.cuotas;
-  cuota = con2k ? Math.ceil(contado / 3 / 5000) * 5000 : base.cuota;
+  cuota = Math.ceil(contado / (base.cuotas || 1));
   fin = base.fin;
   conKit = base.kit;
   recalcular();

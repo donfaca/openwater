@@ -32,6 +32,16 @@
   </script>
 
   <script src="./ow-stats.js"></script>
+  <script>
+(function(){
+  /* Pago en 2 cuotas hasta el 21/12/2026 inclusive (hora de Argentina); desde el 22/12 solo pago total. .ow-fin = se ve hasta esa fecha · .ow-nofin = se ve después. */
+  var HASTA = new Date('2026-12-22T00:00:00-03:00');
+  function aplicar(){ var v = new Date() < HASTA;
+    [].forEach.call(document.querySelectorAll('.ow-fin'), function(e){ if(e.hidden === v) e.hidden = !v; });
+    [].forEach.call(document.querySelectorAll('.ow-nofin'), function(e){ if(e.hidden !== v) e.hidden = v; }); }
+  window.addEventListener('DOMContentLoaded', function(){ aplicar(); try{ new MutationObserver(aplicar).observe(document.body, {childList:true, subtree:true}); }catch(e){} });
+})();
+  </script>
   <script src="./ow-eclipse-countdown.js"></script>
 </helmet>
 
@@ -154,7 +164,7 @@
           <div style="font-size:.85rem;color:rgba(255,255,255,.72);">Las Grutas · Golfo San Matías</div>
           <div style="font-family:'Anton';font-size:2.4rem;line-height:1;color:#fff;margin-top:.2rem;">$170.000</div>
           <div style="font-size:.9rem;color:rgba(255,255,255,.85);">Valor contado.</div>
-          <div style="margin-top:auto;font-size:.92rem;color:#FFE7B0;">Financiado: 3 cuotas, 1ª de $65.000 + 2 de $60.000 (total $185.000).</div>
+          <div style="margin-top:auto;font-size:.92rem;color:#FFE7B0;"><span class="ow-fin">Financiado: 2 cuotas de $92.500, ambas en diciembre (hasta el 21/12). Total $185.000.</span><span class="ow-nofin" hidden>Desde el 22 de diciembre: pago total, sin cuotas.</span></div>
           <div style="font-size:.85rem;color:rgba(255,255,255,.85);">Opcional: lentes de eclipse +$15.000, se abonan con el total (no en cuotas).</div>
         </div>
         <div style="border:1px solid rgba(122,22,16,.18);border-radius:16px;padding:1rem 1.1rem;background:#fff;display:flex;flex-direction:column;gap:.45rem;">
@@ -218,7 +228,7 @@
           <ul style="margin:.2rem 0 0;padding-left:1.1rem;font-size:.9rem;color:#1A0B08;line-height:1.65;">
             <li>Se abona por transferencia desde billeteras virtuales y/o cuentas bancarias.</li>
             <li>La inscripción es no transferible y no reembolsable.</li>
-            <li>El sistema genera automáticamente los vencimientos de las cuotas cada 30 días.</li>
+            <li>Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª dentro de diciembre (hasta el 31/12). Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.</li>
             <li>Con el pago de la 1ª cuota se congela el valor de la inscripción.</li>
             <li>Interés por mora del 1% por día. Pasados los 30 días de mora caduca el plan y se pierde lo abonado.</li>
           </ul>

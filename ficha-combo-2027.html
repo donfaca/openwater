@@ -62,7 +62,6 @@
   footer{background:#08202f;color:#a9c6d6;padding:28px 0;margin-top:40px;font-size:.9rem;}
   .req::after{content:' *';color:#c0271a;}
 </style>
-<script src="./ow-demo-editor.js"></script>
 </head>
 <body>
 
@@ -154,8 +153,8 @@
       </div>
       <div class="opt" data-plan="cuotas">
         <div class="t">Financiado · 1ª cuota</div>
-        <div class="m" id="m-cuota">$110.000</div>
-        <div class="d" id="d-cuota">3 cuotas mensuales. Con la 1ª cuota se congela el valor.</div>
+        <div class="m" id="m-cuota">$195.000</div>
+        <div class="d" id="d-cuota">2 cuotas, ambas dentro de diciembre. Con la 1ª cuota se congela el valor.</div>
         <div class="lentes">Lentes de eclipse ISO 12312-2: se suman $15.000 extra a la 1ª cuota (única vez).</div>
       </div>
       <div class="opt" data-plan="equipo">
@@ -165,6 +164,8 @@
         <div class="lentes">Lentes de eclipse ISO 12312-2: 1 lente para todo el grupo por $15.000 extra al pago (no es uno por cada integrante).</div>
       </div>
     </div>
+
+    <p class="hint" id="nota-cuotas" style="margin:12px 0 0;font-weight:700;"></p>
 
     <div style="background:#FFF8F0;border:1px solid #F4A11B;border-radius:14px;padding:14px 18px;margin-top:14px;">
       <label class="chk" style="margin:0;"><input type="checkbox" id="lentes" name="Lentes de eclipse"><span id="lentes-txt"></span></label>
@@ -181,7 +182,7 @@
       <div style="font-size:.92rem;color:rgba(255,255,255,.82);" id="detalle"></div>
     </div>
 
-    <p class="hint" style="margin:14px 0 0;">El combo se abona en un único pago (o en las cuotas del combo): no se divide entre las dos competencias.</p>
+    <p class="hint" style="margin:14px 0 0;">El combo se abona en un único pago (o en las 2 cuotas del combo, hasta el 21/12): no se divide entre las dos competencias.</p>
 
     <div style="background:#FFF8E8;border:2px solid #c9a24d;border-radius:14px;padding:18px 20px;margin:16px 0;">
       <div style="font-family:'Barlow Condensed';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:#8A6416;margin-bottom:6px;">Transferí a este alias</div>
@@ -198,8 +199,8 @@
 
   <section class="card">
     <h2><span class="snum">5</span> Declaración jurada</h2>
-    <label class="chk"><input type="checkbox" name="Acepta reglamento Summer" data-req><span>Leí y acepto el <a href="reglamento-2027.dc.html" target="_blank" rel="noopener">Reglamento Oficial Summer Open Water 2027</a> y su deslinde de responsabilidad, que firmaré en la acreditación.</span></label>
-    <label class="chk"><input type="checkbox" name="Acepta reglamento Eclipse" data-req><span>Leí y acepto el <a href="reglamento-eclipse-2027.dc.html" target="_blank" rel="noopener">Reglamento Oficial de OWeclipse 2027</a> y su deslinde de responsabilidad, que firmaré en la acreditación.</span></label>
+    <label class="chk"><input type="checkbox" name="Acepta reglamento Summer" data-req><span>Leí y acepto el <a href="reglamento-2027.html" target="_blank" rel="noopener">Reglamento Oficial Summer Open Water 2027</a> y su deslinde de responsabilidad, que firmaré en la acreditación.</span></label>
+    <label class="chk"><input type="checkbox" name="Acepta reglamento Eclipse" data-req><span>Leí y acepto el <a href="reglamento-eclipse-2027.html" target="_blank" rel="noopener">Reglamento Oficial de OWeclipse 2027</a> y su deslinde de responsabilidad, que firmaré en la acreditación.</span></label>
     <label class="chk"><input type="checkbox" name="Aptitud física" data-req><span>Declaro estar en condiciones físicas para nadar las distancias del combo en aguas abiertas —río y mar— y contar con apto médico vigente para cada competencia.</span></label>
     <label class="chk"><input type="checkbox" name="Dispositivo de seguridad" data-req><span>Entiendo que el Summer Open Water se nada sobre el Río Negro, con corriente y condiciones naturales variables, y que debo respetar las indicaciones del dispositivo de seguridad.</span></label>
     <label class="chk"><input type="checkbox" name="Riesgo solar" data-req><span>Comprendo que mirar el Sol sin protección homologada ISO 12312-2 puede causar daños oculares graves e irreversibles.</span></label>
@@ -227,13 +228,16 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmx
    escribí PERIODO_FIJO = 'actual' o 'desde'. */
 const PRECIOS = {
   cambio: '2026-09-10',
-  actual: {contado: 390000, cuota: 130000, cuotas: 3, total: 390000, etiqueta: 'Valores del combo'},
-  desde:  {contado: 390000, cuota: 130000, cuotas: 3, total: 390000, etiqueta: 'Valores del combo'},
+  actual: {contado: 390000, cuota: 195000, cuotas: 2, total: 390000, etiqueta: 'Valores del combo'},
+  desde:  {contado: 390000, cuota: 195000, cuotas: 2, total: 390000, etiqueta: 'Valores del combo'},
   equipo: 350000
 };
 const PERIODO_FIJO = 'actual';
 
 const $ = (s) => document.querySelector(s);
+/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan dentro de diciembre (la 2ª hasta el 31/12). Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
+const CUOTAS_HASTA = new Date('2026-12-22T00:00:00-03:00');
+const cuotasVigentes = () => new Date() < CUOTAS_HASTA;
 const pesos = (n) => '$' + n.toLocaleString('es-AR');
 
 const periodo = PERIODO_FIJO || (new Date() < new Date(PRECIOS.cambio + 'T00:00:00') ? 'actual' : 'desde');
@@ -256,8 +260,12 @@ function recalcular(){
   $('#m-contado').textContent = pesos(V.contado);
   $('#m-cuota').textContent = pesos(V.cuota);
   $('#m-equipo').textContent = pesos(PRECIOS.equipo);
-  $('#d-cuota').textContent = V.cuotas + ' cuotas mensuales de ' + pesos(V.cuota) + ' (total ' + pesos(V.total) + '). Con la 1ª cuota se congela el valor.';
-  $('#periodo').innerHTML = '<b>' + V.etiqueta + '.</b> Contado ' + pesos(V.contado) + ' · financiado ' + V.cuotas + ' de ' + pesos(V.cuota) + ' · equipo ' + pesos(PRECIOS.equipo) + '.';
+  const vig = cuotasVigentes();
+  $('[data-plan="cuotas"]').style.display = vig ? '' : 'none';
+  if(!vig && plan === 'cuotas'){ plan = 'contado'; document.querySelectorAll('#planes .opt').forEach(x => x.classList.toggle('on', x.dataset.plan === 'contado')); }
+  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª dentro de diciembre (hasta el 31/12). Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
+  $('#d-cuota').textContent = V.cuotas + ' cuotas, ambas dentro de diciembre: 2 de ' + pesos(V.cuota) + ' (la 2ª hasta el 31/12; total ' + pesos(V.total) + '). Con la 1ª cuota se congela el valor.';
+  $('#periodo').innerHTML = '<b>' + V.etiqueta + '.</b> Contado ' + pesos(V.contado) + ' · ' + (vig ? 'en ' + V.cuotas + ' cuotas de ' + pesos(V.cuota) + ' hasta el 21/12 · ' : '') + 'equipo ' + pesos(PRECIOS.equipo) + '.';
   $('#wrap-grupo').style.display = plan === 'equipo' ? 'grid' : 'none';
   monto = (plan === 'contado' ? V.contado : (plan === 'equipo' ? PRECIOS.equipo : V.cuota)) + (conLentes() ? LENTES : 0);
   $('#lentes-txt').innerHTML = plan === 'equipo'
@@ -352,7 +360,7 @@ $('#enviar').addEventListener('click', () => {
   d['Fecha de envío'] = new Date().toLocaleString('es-AR');
   $('#enviar').disabled = true; $('#enviar').textContent = 'Enviando…';
   pedir(Object.assign({accion:'ficha', evento:'combo'}, d)).then(r => {
-    if(!r.ok) throw 0;
+    if(!r.ok){ if(r.error) alert(r.error); throw 0; }
     $('#ok').style.display = 'flex';
     $('#ok').textContent = '✓ Inscripción al combo registrada en las dos competencias. Te llega la confirmación por email.';
     $('#enviar').textContent = 'Inscripción enviada'; $('#enviar').dataset.enviado = '1';
