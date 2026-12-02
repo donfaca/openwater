@@ -107,17 +107,17 @@
         <div class="tag">Recomendado</div>
         <div class="t">Campeonato 5K + 10K</div>
         <div class="m">$250.000</div>
-        <div class="d">Sábado 5K + domingo 10K. Incluye kit full y el 2K Nocturno gratis. <span class="ow-fin">Financiado: 2 cuotas de $125.000, ambas en diciembre (hasta el 21/12).</span></div>
+        <div class="d">Sábado 5K + domingo 10K. Incluye kit full y el 2K Nocturno gratis. <span class="ow-fin">Financiado: 2 cuotas de $125.000, ambas hasta el 21/12.</span></div>
       </div>
       <div class="opt" data-prueba="5K" data-contado="175000" data-cuota="87500" data-cuotas="2" data-kit="1">
         <div class="t">Solo 5K</div>
         <div class="m">$175.000</div>
-        <div class="d">Sábado 23 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas en diciembre (hasta el 21/12).</span></div>
+        <div class="d">Sábado 23 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas hasta el 21/12.</span></div>
       </div>
       <div class="opt" data-prueba="10K" data-contado="175000" data-cuota="87500" data-cuotas="2" data-kit="1">
         <div class="t">Solo 10K</div>
         <div class="m">$175.000</div>
-        <div class="d">Domingo 24 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas en diciembre (hasta el 21/12).</span></div>
+        <div class="d">Domingo 24 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas hasta el 21/12.</span></div>
       </div>
       <div class="opt" data-prueba="2K" data-contado="60000" data-cuota="0" data-cuotas="0" data-kit="0">
         <div class="t">Solo 2K Nocturno</div>
@@ -161,7 +161,7 @@
       <div class="opt" data-plan="cuota" id="opt-cuota">
         <div class="t">Financiado · 1ª cuota</div>
         <div class="m" id="m-cuota">$45.000</div>
-        <div class="d" id="d-cuota">2 cuotas, ambas dentro de diciembre. Con la 1ª cuota se congela el valor.</div>
+        <div class="d" id="d-cuota">2 cuotas, ambas hasta el 21/12. Con la 1ª cuota se congela el valor.</div>
       </div>
     </div>
 
@@ -232,7 +232,7 @@
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
 
 const $ = (s) => document.querySelector(s);
-/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan dentro de diciembre (la 2ª hasta el 31/12). Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
+/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan hasta el 21/12. Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
 const CUOTAS_HASTA = new Date('2026-12-22T00:00:00-03:00');
 const cuotasVigentes = () => new Date() < CUOTAS_HASTA;
 const pesos = (n) => '$' + n.toLocaleString('es-AR');
@@ -271,13 +271,13 @@ function recalcular(){
   const vig = cuotasVigentes();
   document.querySelectorAll('.ow-fin').forEach(e => { e.hidden = !vig; });
   $('#nota-cuotas').style.display = solo2k ? 'none' : '';
-  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª dentro de diciembre (hasta el 31/12). Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
+  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª también debe pagarse hasta el 21/12. Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
   if(financiable){
     const totalF = fin ? fin - descuento() : c;
     cuota = Math.ceil(totalF / cuotas);
     const resto = totalF - cuota * (cuotas - 1);
     $('#m-cuota').textContent = pesos(cuota);
-    $('#d-cuota').textContent = cuotas + ' cuotas, ambas dentro de diciembre: 1ª de ' + pesos(cuota) + ' al inscribirte + 2ª de ' + pesos(resto) + ' (hasta el 31/12). Con la 1ª cuota se congela el valor.';
+    $('#d-cuota').textContent = cuotas + ' cuotas, ambas hasta el 21/12: 1ª de ' + pesos(cuota) + ' al inscribirte + 2ª de ' + pesos(resto) + '. Con la 1ª cuota se congela el valor.';
   }
   $('#elegida').innerHTML = 'Prueba elegida: <b>' + prueba + '</b> · <a href="#s-prueba">cambiar</a>';
   monto = plan === 'contado' ? c : cuota;

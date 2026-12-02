@@ -131,7 +131,7 @@
       <div class="opt" data-monto="92500" data-plan="Financiado · 1ª de 2 cuotas">
         <div class="t">Financiado · 1ª cuota</div>
         <div class="m" data-b="92500">$92.500</div>
-        <div class="d" id="d-cuota">2 cuotas, ambas dentro de diciembre: 1ª de $92.500 + 2ª de $92.500 (hasta el 31/12). Total $185.000. Con la 1ª cuota se congela el valor.</div>
+        <div class="d" id="d-cuota">2 cuotas, ambas hasta el 21/12: 1ª de $92.500 + 2ª de $92.500. Total $185.000. Con la 1ª cuota se congela el valor.</div>
       </div>
     </div>
     <p class="hint" id="nota-cuotas" style="margin:-4px 0 16px;font-weight:700;"></p>
@@ -174,7 +174,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmx
 
 let base = 170000, monto = 170000, plan = 'Individual contado';
 const $ = (s) => document.querySelector(s);
-/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan dentro de diciembre (la 2ª hasta el 31/12). Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
+/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan hasta el 21/12. Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
 const CUOTAS_HASTA = new Date('2026-12-22T00:00:00-03:00');
 const cuotasVigentes = () => new Date() < CUOTAS_HASTA;
 const pesos = (n) => '$' + n.toLocaleString('es-AR');
@@ -199,7 +199,7 @@ function recalc(){
   const vig = cuotasVigentes();
   if((cup || !vig) && plan !== 'Individual contado'){ base = 170000; plan = 'Individual contado'; document.querySelectorAll('.opt').forEach((x,i) => x.classList.toggle('on', i === 0)); }
   const optF = document.querySelectorAll('.opt')[1]; if(optF) optF.style.display = (cup || !vig) ? 'none' : '';
-  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª dentro de diciembre (hasta el 31/12). Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
+  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª también debe pagarse hasta el 21/12. Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
   const baseEf = cup ? 150000 : base;
   monto = baseEf + ($('#lentes').checked ? 15000 : 0);
   $('#tot').textContent = pesos(monto);
@@ -207,7 +207,7 @@ function recalc(){
   const L = $('#lentes').checked;
   $('#lentes-txt').innerHTML = cup ? 'Pido <b>1 lente para todo el grupo</b> (ISO 12312-2) por <b>$15.000</b>. Lo marca un solo integrante del equipo.' : 'Quiero sumar los lentes de observación solar ISO 12312-2 por <b>$15.000</b>.';
   $('#lentes-hint').textContent = cup ? 'Con cupón de equipo los lentes son 1 para todo el grupo, no uno por cada integrante: solo un nadador del equipo marca esta casilla y paga los $15.000.' : 'Los lentes tienen un costo adicional de $15.000 para que estén en el kit. Quien paga en cuotas abona los lentes junto con la 1ª cuota.';
-  $('#d-cuota').textContent = L ? '2 cuotas, ambas dentro de diciembre: 1ª de $107.500 (incluye los lentes) + 2ª de $92.500 (hasta el 31/12). Total $200.000. Con la 1ª cuota se congela el valor.' : '2 cuotas, ambas dentro de diciembre: 1ª de $92.500 + 2ª de $92.500 (hasta el 31/12). Total $185.000. Con la 1ª cuota se congela el valor.';
+  $('#d-cuota').textContent = L ? '2 cuotas, ambas hasta el 21/12: 1ª de $107.500 (incluye los lentes) + 2ª de $92.500. Total $200.000. Con la 1ª cuota se congela el valor.' : '2 cuotas, ambas hasta el 21/12: 1ª de $92.500 + 2ª de $92.500. Total $185.000. Con la 1ª cuota se congela el valor.';
   revisar();
 }
 $('#lentes').addEventListener('change', recalc);

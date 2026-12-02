@@ -154,7 +154,7 @@
       <div class="opt" data-plan="cuotas">
         <div class="t">Financiado · 1ª cuota</div>
         <div class="m" id="m-cuota">$195.000</div>
-        <div class="d" id="d-cuota">2 cuotas, ambas dentro de diciembre. Con la 1ª cuota se congela el valor.</div>
+        <div class="d" id="d-cuota">2 cuotas, ambas hasta el 21/12. Con la 1ª cuota se congela el valor.</div>
         <div class="lentes">Lentes de eclipse ISO 12312-2: se suman $15.000 extra a la 1ª cuota (única vez).</div>
       </div>
       <div class="opt" data-plan="equipo">
@@ -235,7 +235,7 @@ const PRECIOS = {
 const PERIODO_FIJO = 'actual';
 
 const $ = (s) => document.querySelector(s);
-/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan dentro de diciembre (la 2ª hasta el 31/12). Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
+/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan hasta el 21/12. Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
 const CUOTAS_HASTA = new Date('2026-12-22T00:00:00-03:00');
 const cuotasVigentes = () => new Date() < CUOTAS_HASTA;
 const pesos = (n) => '$' + n.toLocaleString('es-AR');
@@ -263,8 +263,8 @@ function recalcular(){
   const vig = cuotasVigentes();
   $('[data-plan="cuotas"]').style.display = vig ? '' : 'none';
   if(!vig && plan === 'cuotas'){ plan = 'contado'; document.querySelectorAll('#planes .opt').forEach(x => x.classList.toggle('on', x.dataset.plan === 'contado')); }
-  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª dentro de diciembre (hasta el 31/12). Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
-  $('#d-cuota').textContent = V.cuotas + ' cuotas, ambas dentro de diciembre: 2 de ' + pesos(V.cuota) + ' (la 2ª hasta el 31/12; total ' + pesos(V.total) + '). Con la 1ª cuota se congela el valor.';
+  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª también debe pagarse hasta el 21/12. Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
+  $('#d-cuota').textContent = V.cuotas + ' cuotas, ambas hasta el 21/12: 2 de ' + pesos(V.cuota) + ' (total ' + pesos(V.total) + '). Con la 1ª cuota se congela el valor.';
   $('#periodo').innerHTML = '<b>' + V.etiqueta + '.</b> Contado ' + pesos(V.contado) + ' · ' + (vig ? 'en ' + V.cuotas + ' cuotas de ' + pesos(V.cuota) + ' hasta el 21/12 · ' : '') + 'equipo ' + pesos(PRECIOS.equipo) + '.';
   $('#wrap-grupo').style.display = plan === 'equipo' ? 'grid' : 'none';
   monto = (plan === 'contado' ? V.contado : (plan === 'equipo' ? PRECIOS.equipo : V.cuota)) + (conLentes() ? LENTES : 0);
