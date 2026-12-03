@@ -6,7 +6,7 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
   /* Valores de la cuota mensual (solo para mostrar: el cobro real lo fija el Apps Script) */
   var PRECIOS = {socio: {solopileta: 25000, rio: 60000, pileta: 80000}, nosocio: {pileta: 100000, rio: 70000}};
-  var MEDIO = {solopileta: 15000, rio: 36000, pileta: 48000}; /* medio mes = 60 % del mes completo, redondeado */
+  var MEDIO = {solopileta: 25000, rio: 36000, pileta: 48000}; /* medio mes = 60 % del mes completo, redondeado (en solo pileta el valor a transferir NO se reduce) */
   var TALLES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
   var LS = 'ow-socio-pendiente';
 
@@ -140,14 +140,14 @@
       '<div class="ows" id="ows-box">' +
       '<form id="ows-form" novalidate>' +
       '<div class="ows-k">NADA CON OW</div><h3 class="ows-h">INSCRIPCIÓN Y PAGO DE LA CUOTA</h3>' +
-      '<p class="ows-sub">Elegí tu opción, transferí la cuota al alias y completá tu ficha. Si ya sos socio, completá tus datos igual: te reconocemos por el DNI y pagás el mes que elijas.</p>' +
+      '<p class="ows-sub">Elegí tu opción y transferí la cuota al alias. Si elegís aguas abiertas o híbrido, completá además tu ficha. Si ya sos socio, completá tus datos igual: te reconocemos por el DNI y pagás el mes que elijas.</p>' +
       '<div class="ows-i0"><p>Pensado para nuestros nadadores y para la gente de Viedma que nos conoce y se quiere sumar.</p>' +
-      '<div class="ows-i1"><span class="ic">🌊</span><span>Llená la ficha (obligatorio) para nadar asegurado por OW en las salidas al río.</span></div>' +
+      '<div class="ows-i1"><span class="ic">🌊</span><span>Llená la ficha (obligatorio en aguas abiertas e híbrido) para nadar asegurado por OW en las salidas al río.</span></div>' +
       '<div class="ows-i2"><span class="ic p">+</span><span>La primera cuota incluye la <b>remera oficial</b> de Open Water Río Negro (solo socios). Además, los socios tienen descuentos en las competencias de Open Water.</span></div></div>' +
       '<div class="ows-g">' +
       '<div class="ows-f full">Elegí tu opción de cuota <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(tocá la que quieras)</span><div class="ows-planes" id="ows-planes">' +
-      '<div class="ows-gh ows-gs">SOCIO <i>· Con remera de regalo al asociarte (pagando el mes completo)</i></div>' +
-      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:solopileta"><span><strong>Solo pileta</strong><b>' + plata(PRECIOS.socio.solopileta) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.solopileta) + '</small></span></label>' +
+      '<div class="ows-gh ows-gs">SOCIO <i>· Con remera de regalo en aguas abiertas e híbrido (pagando el mes completo)</i></div>' +
+      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:solopileta"><span><strong>Solo pileta</strong><b>' + plata(PRECIOS.socio.solopileta) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.solopileta) + ' (igual)</small></span></label>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.socio.rio) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:pileta"><span><strong>Híbrido: aguas abiertas + pileta</strong><b>' + plata(PRECIOS.socio.pileta) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.pileta) + '</small></span></label>' +
       '</div><div class="ows-pnote" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:8px">Solo aguas abiertas se abona completo al alias. En <b>Solo pileta</b> y en <b>Híbrido</b> transferís al alias el monto indicado y el saldo restante de la cuota se arregla con el Club Sol de Mayo en secretaría, según tu frecuencia de asistencia.</div></div>' +
@@ -159,21 +159,22 @@
       '<div class="ows-tbtxt"><span class="tk">TRANSFERÍ AL ALIAS <b>' + ALIAS + '</b> LA SUMA DE:</span><span class="tm" id="ows-tmonto">$0</span><span class="ts" id="ows-tsub"></span><button type="button" class="ows-cpy" id="ows-copiar">Copiar alias</button></div>' +
       '<button type="button" class="ows-chk" id="ows-chk" aria-pressed="false"><span class="bx" id="ows-chkbx"></span><span>Clickear cuando haya transferido</span></button>' +
       '</div></div>' +
-      '<div class="ows-f full" style="text-transform:none;letter-spacing:0;font-weight:700;color:#eaf3f8;font-size:15px;margin-top:6px;">Ahora completá tu ficha:</div>' +
+      '<div class="ows-f full" id="ows-solop" style="display:none;text-transform:none;letter-spacing:0;font-weight:500;font-size:15px;line-height:1.5;color:#eaf3f8;background:rgba(27,204,206,.10);border:1px solid #1BCCCE;border-radius:12px;padding:12px 14px"><span><b>Solo pileta:</b> lo que transferís al alias <b>PROFESDEPILETA</b> es solo una parte de la cuota. La otra parte se paga en la <b>secretaría del Club Sol de Mayo</b>, según tu frecuencia de asistencia. Acá solo te pedimos tu nombre, apellido y el mes que pagás.</span></span></div>' +
+      '<div class="ows-f full" style="text-transform:none;letter-spacing:0;font-weight:700;color:#eaf3f8;font-size:15px;margin-top:6px;"><span id="ows-fh1">Ahora completá tu ficha:</span><span id="ows-fh2" style="display:block;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:3px">Estos datos se piden exclusivamente para la cobertura del seguro de Open Water (aguas abiertas e híbrido).</span></div>' +
       '<label class="ows-f">Nombre<input type="text" id="ows-nom" autocomplete="given-name" maxlength="60" placeholder="Tu nombre"></label>' +
       '<label class="ows-f">Apellido<input type="text" id="ows-ape" autocomplete="family-name" maxlength="60" placeholder="Tu apellido"></label>' +
-      '<label class="ows-f">DNI<input type="text" id="ows-dni" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Solo números"></label>' +
-      '<label class="ows-f">CUIL<input type="text" id="ows-cuil" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="11 números (con o sin guiones)"></label>' +
-      '<label class="ows-f">Fecha de nacimiento<input type="date" id="ows-nac" min="1920-01-01" max="' + hoy() + '"><span class="ows-edad" id="ows-edad"></span></label>' +
-      '<label class="ows-f">WhatsApp<input type="tel" id="ows-wa" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 2920 123456 (sin 0 ni 15)"></label>' +
-      '<label class="ows-f full">Email<input type="email" id="ows-mail" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com"></label>' +
+      '<label class="ows-f ows-fi">DNI<input type="text" id="ows-dni" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Solo números"></label>' +
+      '<label class="ows-f ows-fi">CUIL<input type="text" id="ows-cuil" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="11 números (con o sin guiones)"></label>' +
+      '<label class="ows-f ows-fi">Fecha de nacimiento<input type="date" id="ows-nac" min="1920-01-01" max="' + hoy() + '"><span class="ows-edad" id="ows-edad"></span></label>' +
+      '<label class="ows-f ows-fi">WhatsApp<input type="tel" id="ows-wa" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 2920 123456 (sin 0 ni 15)"></label>' +
+      '<label class="ows-f full ows-fi">Email<input type="email" id="ows-mail" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com"></label>' +
       '<div class="ows-f full" id="ows-talle-box" style="display:none">Talle de remera <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(obligatorio · regalo en la primera cuota, pagando el mes completo)</span><div class="ows-ch" id="ows-talles">' + talles + '</div></div>' +
-      '<div class="ows-f full"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
+      '<div class="ows-f full ows-fi"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
       '<details><summary>Ver términos</summary><ul>' +
-      '<li>Cuota mensual (socios): solo pileta ' + plata(PRECIOS.socio.solopileta) + ' · solo aguas abiertas ' + plata(PRECIOS.socio.rio) + ' · híbrido (aguas abiertas + pileta) ' + plata(PRECIOS.socio.pileta) + '.</li>' +
-      '<li>Solo aguas abiertas se abona completo al alias. En solo pileta y en híbrido se transfiere al alias el monto indicado y el saldo restante de la cuota se arregla con el Club Sol de Mayo en secretaría, según la frecuencia de asistencia. El híbrido incluye los profesores de pileta si vas a la pileta.</li>' +
-      '<li>Podés pagar medio mes en cualquier opción: solo pileta ' + plata(MEDIO.solopileta) + ', solo aguas abiertas ' + plata(MEDIO.rio) + ', híbrido ' + plata(MEDIO.pileta) + '.</li>' +
-      '<li>Todas las opciones incluyen planificación del entrenamiento, seguro del nadador ante accidentes (Mercantil Andina) y seguimiento técnico.</li>' +
+      '<li>Cuota mensual (socios): solo aguas abiertas ' + plata(PRECIOS.socio.rio) + ' · híbrido (aguas abiertas + pileta) ' + plata(PRECIOS.socio.pileta) + '.</li>' +
+      '<li>Solo aguas abiertas se abona completo al alias. En híbrido se transfiere al alias el monto indicado y el saldo restante de la cuota se arregla con el Club Sol de Mayo en secretaría, según la frecuencia de asistencia. El híbrido incluye los profesores de pileta si vas a la pileta.</li>' +
+      '<li>Podés pagar medio mes: solo aguas abiertas ' + plata(MEDIO.rio) + ', híbrido ' + plata(MEDIO.pileta) + '.</li>' +
+      '<li>Tu inscripción incluye planificación del entrenamiento, seguro del nadador ante accidentes (Mercantil Andina) y seguimiento técnico.</li>' +
       '<li>Los socios reciben la remera oficial en la primera cuota (si pagan el mes completo) y tienen descuentos en las competencias de Open Water.</li>' +
       '<li>Todos los meses vas a recibir un recordatorio por email y por WhatsApp con el link para abonar la cuota.</li>' +
       '<li>Los datos de esta ficha se usan solo para gestionar tu membresía, el seguro y la comunicación con los socios.</li>' +
@@ -208,18 +209,26 @@
     function refrescar() {
       var c = radio('ows-cond'), m = radio('ows-mod'), tb = $('#ows-talle-box');
       var medioSel = periodoSel() === 'medio';
-      tb.style.display = (c === 'socio' && !medioSel) ? '' : 'none';
-      $('#ows-nrem').style.display = (c === 'socio' && medioSel) ? 'block' : 'none';
+      var solo = (m === 'solopileta');
+      [].forEach.call(host.querySelectorAll('.ows-fi'), function (e) { e.style.display = solo ? 'none' : ''; });
+      $('#ows-solop').style.display = solo ? '' : 'none';
+      $('#ows-fh1').textContent = solo ? 'Completá tus datos:' : 'Ahora completá tu ficha:';
+      $('#ows-fh2').textContent = solo ? 'Solo para identificar tu pago de pileta.' : 'Estos datos se piden exclusivamente para la cobertura del seguro de Open Water (aguas abiertas e híbrido).';
+      if (!enviando) go.textContent = solo ? 'AVISAR MI PAGO' : 'INSCRIBIRME';
+      tb.style.display = (c === 'socio' && !medioSel && !solo) ? '' : 'none';
+      $('#ows-nrem').style.display = (c === 'socio' && medioSel && !solo) ? 'block' : 'none';
       var pr = precioSel(), sel = $('#ows-mes');
       [].forEach.call(sel.options, function (o) { var x = listaMeses().filter(function (q) { return q.clave === o.value; })[0]; o.textContent = (x ? x.texto : o.value) + (pr ? ' · ' + plata(pr) : ''); });
       $('#ows-tbox').style.display = pr ? '' : 'none';
       $('#ows-tmonto').textContent = pr ? plata(pr) : '$0';
-      var md = radio('ows-mod'), nsal = (md === 'pileta' || md === 'solopileta') ? 'El saldo restante de la cuota se arregla con el Club Sol de Mayo en secretaría, según tu frecuencia de asistencia.' : '';
-      $('#ows-tsub').textContent = pr ? ((periodoSel() === 'medio' ? 'Medio mes' + (md === 'pileta' ? ' híbrido (aguas abiertas + pileta)' : (md === 'rio' ? ' de aguas abiertas' : ' de pileta')) + ' (el mes completo vale ' + plata(baseSel()) + '). ' : '') + nsal) : '';
+      var md = radio('ows-mod'), nsal = (md === 'pileta') ? 'El saldo restante de la cuota se arregla con el Club Sol de Mayo en secretaría, según tu frecuencia de asistencia.' : '';
+      if (md === 'solopileta') nsal = 'Esto es solo una parte de la cuota: la otra parte se paga en la secretaría del Club Sol de Mayo, según tu frecuencia de asistencia.';
+      $('#ows-tsub').textContent = pr ? ((periodoSel() === 'medio' ? (md === 'solopileta' ? 'Medio mes: el valor a transferir es el mismo, no se reduce. ' : 'Medio mes' + (md === 'pileta' ? ' híbrido (aguas abiertas + pileta)' : ' de aguas abiertas') + ' (el mes completo vale ' + plata(baseSel()) + '). ') : '') + nsal) : '';
       chk.className = 'ows-chk' + (transf ? ' on' : ''); chk.setAttribute('aria-pressed', transf ? 'true' : 'false'); $('#ows-chkbx').textContent = transf ? '✔' : '';
       var fl = faltante();
       go.disabled = !!fl || enviando; go.className = 'ows-btn' + (fl ? ' off' : '');
-      falta.className = 'ows-falta' + (fl ? '' : ' ok'); falta.textContent = fl ? '👆 Para activar «Inscribirme»: ' + fl[1] : '✔ Todo listo: apretá «Inscribirme».';
+      falta.className = 'ows-falta' + (fl ? '' : ' ok'); var bt = solo ? 'Avisar mi pago' : 'Inscribirme';
+      falta.textContent = fl ? '👆 Para activar «' + bt + '»: ' + fl[1] : '✔ Todo listo: apretá «' + bt + '».';
       var e = edadDe($('#ows-nac').value);
       $('#ows-edad').textContent = (e >= 0 && e < 110) ? 'Edad: ' + e + ' años' : '';
     }
@@ -228,6 +237,7 @@
       if (!transf) return ['#ows-chk', 'transferí la suma indicada y tocá «Clickear cuando haya transferido».'];
       if (val('#ows-nom').length < 2) return ['#ows-nom', 'escribí tu nombre.'];
       if (val('#ows-ape').length < 2) return ['#ows-ape', 'escribí tu apellido.'];
+      if (radio('ows-mod') === 'solopileta') return null;
       if (val('#ows-dni').replace(/\D/g, '').length < 6) return ['#ows-dni', 'revisá el DNI (solo números).'];
       if (val('#ows-cuil').replace(/\D/g, '').length !== 11) return ['#ows-cuil', 'revisá el CUIL: tiene 11 números.'];
       var n = $('#ows-nac').value;
@@ -262,6 +272,14 @@
       try { form.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
     }
 
+    function pantallaPileta(p) {
+      final('<div class="ows-ok"><div class="big">¡AVISO RECIBIDO!</div>' +
+        '<p>Gracias, <b>' + esc(p.nombre.split(' ')[0]) + '</b>. Anotamos tu pago de pileta de <b>' + esc(p.mes) + (p.periodo === 'medio' ? ' (medio mes)' : '') + '</b>: <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
+        '<p>Recordá que eso es <b>solo una parte</b> de la cuota: la otra parte se paga en la <b>secretaría del Club Sol de Mayo</b>, según tu frecuencia de asistencia.</p></div>' +
+        '<button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
+      pan.querySelector('#ows-volver').addEventListener('click', volver);
+    }
+
     function pantallaListo(p) {
       var wa = (p.tel && p.tel.length ? p.tel : ['+54 9 2920 650486', '+54 9 2920 352579']).join(' o ');
       final('<div class="ows-ok"><div class="big">¡INSCRIPCIÓN ENVIADA!</div>' +
@@ -282,6 +300,17 @@
       var f = faltante();
       if (f) { refrescar(); return; }
       out.innerHTML = '';
+      if (radio('ows-mod') === 'solopileta') {
+        var dp = {accion: 'socioPileta', periodo: periodoSel(), transferido: true, nombre: val('#ows-nom'), apellido: val('#ows-ape'), mes: $('#ows-mes').value};
+        enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
+        post(dp).then(function (j) {
+          enviando = false; refrescar();
+          if (!j || !j.ok) return error((j && j.error) || 'No se pudo enviar el aviso. Probá de nuevo en un rato o escribinos a openwaterrionegro@gmail.com.');
+          pantallaPileta({nombre: dp.nombre + ' ' + dp.apellido, mes: j.mes, periodo: dp.periodo, monto: j.monto || precioSel(), alias: j.alias || ALIAS});
+          try { host.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
+        }).catch(function () { enviando = false; refrescar(); error('No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'); });
+        return;
+      }
       var datos = {accion: 'socioAlta', evento: 'socio', medio: 'alias', periodo: periodoSel(), transferido: true, nombre: val('#ows-nom'), apellido: val('#ows-ape'), dni: val('#ows-dni').replace(/\D/g, ''), cuil: val('#ows-cuil').replace(/\D/g, ''), nacimiento: $('#ows-nac').value, whatsapp: val('#ows-wa'), email: val('#ows-mail'), condicion: radio('ows-cond'), modalidad: radio('ows-mod'), mes: $('#ows-mes').value, talle: (radio('ows-cond') === 'socio' && periodoSel() !== 'medio') ? radio('ows-talle') : '', terminos: true};
       enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
       post(datos).then(function (j) {
