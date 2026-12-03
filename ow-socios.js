@@ -138,6 +138,16 @@
     '.ows-vp{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8fd4f5}.ows-vp small{font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;color:#a9c6d6;line-height:1.35}' +
     '.ows-vmsg{font-size:14px;line-height:1.45;font-weight:600;color:#ffd58a;text-transform:none;letter-spacing:0}.ows-vmsg:empty{display:none}.ows-vmsg.ok{color:#7ee0a4}' +
     '.ows-chk.on .bx{background:#7ee0a4;border-color:#7ee0a4}' +
+    '.ows-gtog{width:100%;display:block;background:transparent;border:2px dashed #c9a24d;color:#f2d98b;border-radius:12px;padding:13px 16px;font:800 15.5px/1.3 Barlow,Inter,sans-serif;text-align:left;cursor:pointer;text-transform:none;letter-spacing:0}.ows-gtog small{display:block;font-weight:500;font-size:12.5px;color:#a9c6d6;margin-top:3px}.ows-gtog.on{border-style:solid;background:rgba(201,162,77,.12)}' +
+    '.ows-gnote{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:#cfe4ee;text-transform:none;letter-spacing:0;font-weight:500}' +
+    '.ows-xp{margin-top:12px;padding:14px;border:2px solid #1a5678;border-radius:14px;background:rgba(8,32,47,.65)}' +
+    '.ows-xph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-family:"Bebas Neue",sans-serif;letter-spacing:3px;font-size:21px;color:#c9a24d}' +
+    '.ows-xq{background:transparent;border:1px solid #ff9a90;color:#ff9a90;border-radius:8px;padding:5px 12px;font:700 13px Barlow,Inter,sans-serif;cursor:pointer;letter-spacing:0}' +
+    '.ows-xg{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.ows-xg .full{grid-column:1/-1}' +
+    '.ows-xm{margin-top:10px;font-size:14px;font-weight:800;color:#7ee0a4;text-transform:none;letter-spacing:0}' +
+    '.ows-gadd{margin-top:12px;width:100%;background:transparent;border:2px solid #1BCCCE;color:#8fd4f5;border-radius:12px;padding:11px 14px;font:800 15px Barlow,Inter,sans-serif;cursor:pointer;text-transform:none;letter-spacing:0}' +
+    '.ows-gres{margin-top:12px;padding:10px 14px;border:1px solid #c9a24d;border-radius:12px;font-size:14.5px;line-height:1.4;color:#eaf3f8;text-transform:none;letter-spacing:0;font-weight:500}.ows-gres div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.ows-gres div span:first-child{min-width:0;overflow-wrap:anywhere}.ows-gres .tot{border-top:1px solid #c9a24d;margin-top:6px;padding-top:8px;font-weight:800;font-size:17px;color:#fff}' +
+    '@media (max-width:640px){.ows-xg{grid-template-columns:1fr}}' +
     '.ows-falta{margin-top:10px;text-align:center;font-size:13.5px;line-height:1.5;color:#ffd58a;font-weight:700}' +
     '.ows-falta.ok{color:#7ee0a4}' +
     '.ows-btn.off,.ows-btn:disabled.off{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}' +
@@ -169,6 +179,8 @@
       '<label><input type="radio" name="ows-per" value="mes" checked><span>Mes completo</span></label>' +
       '<label><input type="radio" name="ows-per" value="medio"><span>Medio mes <small>(60 % del mes)</small></span></label></div><div class="ows-nrem" id="ows-nrem">Pagando medio mes no se incluye la remera de regalo.</div></div>' +
       '<label class="ows-f full">Mes que vas a pagar<select id="ows-mes">' + opcionesMes() + '</select></label>' +
+      '<div class="ows-f full" id="ows-gbox"><button type="button" class="ows-gtog" id="ows-gtog" aria-expanded="false"><span id="ows-gtx">＋ Pago por otros / familiares</span><small>Si pagás por más de una persona, una sola transferencia por el total.</small></button>' +
+      '<div id="ows-gpanel" style="display:none"><p class="ows-gnote">Tu opción de arriba corresponde a la <b>Persona 1</b>. Sumá abajo a cada persona por la que pagás: cada una elige su opción de cuota y completa su ficha. Vas a transferir <b>una sola vez, por el total</b>.</p><div id="ows-gcards"></div><button type="button" class="ows-gadd" id="ows-gadd">＋ Agregar otra persona</button><div class="ows-gres" id="ows-gres"></div></div></div>' +
       '<div class="ows-f full ows-tb" id="ows-tbox" style="display:none"><div class="ows-tbrow">' +
       '<div class="ows-tbtxt"><span class="tk">TRANSFERÍ AL ALIAS <b>' + ALIAS + '</b> LA SUMA DE:</span><span class="tm" id="ows-tmonto">$0</span><span class="ts" id="ows-tsub"></span><button type="button" class="ows-cpy" id="ows-copiar">Copiar alias</button></div>' +
       '<div class="ows-chkcol"><label class="ows-vp">Nombre y apellido de quien transfiere<input type="text" id="ows-pag" autocomplete="off" placeholder="Ej.: Ana Pérez"><small>Tal como figura en Mercado Pago. Si transfiere otra persona, escribí el nombre de esa persona.</small></label>' +
@@ -185,7 +197,7 @@
       '<label class="ows-f ows-fi">WhatsApp<input type="tel" id="ows-wa" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 2920 123456 (sin 0 ni 15)"></label>' +
       '<label class="ows-f full ows-fi">Email<input type="email" id="ows-mail" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com"></label>' +
       '<div class="ows-f full" id="ows-talle-box" style="display:none">Talle de remera <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(obligatorio · regalo en la primera cuota, pagando el mes completo)</span><div class="ows-ch" id="ows-talles">' + talles + '</div></div>' +
-      '<div class="ows-f full ows-fi"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
+      '<div class="ows-f full ows-fi ows-ft"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
       '<details><summary>Ver términos</summary><ul>' +
       '<li>Cuota mensual (socios): solo aguas abiertas ' + plata(PRECIOS.socio.rio) + ' · híbrido (aguas abiertas + pileta) ' + plata(PRECIOS.socio.pileta) + ' al alias + ' + plata(PRECIOS.socio.pileta) + ' de pileta en secretaría.</li>' +
       '<li>Solo aguas abiertas se abona completo al alias. En híbrido se transfieren al alias los primeros ' + plata(PRECIOS.socio.pileta) + ' (aguas abiertas) y los otros ' + plata(PRECIOS.socio.pileta) + ', que corresponden a la pileta, se pagan en la secretaría del Club Sol de Mayo. El híbrido incluye los profesores de pileta si vas a la pileta.</li>' +
@@ -205,7 +217,7 @@
 
     var $ = function (s) { return host.querySelector(s); };
     var form = $('#ows-form'), out = $('#ows-out'), go = $('#ows-go'), falta = $('#ows-falta'), pan = $('#ows-pan'), chk = $('#ows-chk');
-    var tok = 0, transf = false, transf2 = false, enviando = false, vid = '', verificando = false;
+    var tok = 0, transf = false, transf2 = false, enviando = false, vid = '', verificando = false, grupo = false, vmonto = 0, xn = 0;
 
     function val(id) { return $(id).value.replace(/\s+/g, ' ').trim(); }
     function radio(n) {
@@ -222,71 +234,143 @@
     function baseSel() { var c = radio('ows-cond'), m = radio('ows-mod'); return (c && m && PRECIOS[c] && PRECIOS[c][m]) ? PRECIOS[c][m] : 0; }
     function periodoSel() { if (radio('ows-mod') === 'solopileta') return 'mes'; var r = host.querySelector('input[name=ows-per]:checked'); return r && r.value === 'medio' ? 'medio' : 'mes'; }
     function precioSel() { var b = baseSel(); return (b && periodoSel() === 'medio') ? MEDIO[radio('ows-mod')] : b; }
+    var PLANX = {solopileta: 'Solo pileta', rio: 'Solo aguas abiertas', pileta: 'Híbrido (aguas abiertas + pileta)'};
+    function xHtml() {
+      var tl = TALLES.map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('');
+      return '<div class="ows-xp"><div class="ows-xph"><span class="x-tit">PERSONA</span><button type="button" class="ows-xq">Quitar</button></div><div class="ows-xg">' +
+        '<label class="ows-f full">Opción de cuota<select class="x-plan"><option value="">Elegí una opción…</option><option value="solopileta">Solo pileta · ' + plata(PRECIOS.socio.solopileta) + '</option><option value="rio">Solo aguas abiertas · ' + plata(PRECIOS.socio.rio) + '</option><option value="pileta">Híbrido · ' + plata(PRECIOS.socio.pileta) + ' al alias (+ ' + plata(PRECIOS.socio.pileta) + ' en secretaría)</option></select></label>' +
+        '<label class="ows-f full x-perw" style="display:none">Período<select class="x-per"><option value="mes">Mes completo</option><option value="medio">Medio mes (no incluye remera)</option></select></label>' +
+        '<label class="ows-f">Nombre<input type="text" class="x-nom" maxlength="60" autocomplete="off"></label>' +
+        '<label class="ows-f">Apellido<input type="text" class="x-ape" maxlength="60" autocomplete="off"></label>' +
+        '<label class="ows-f x-fi">DNI<input type="text" class="x-dni" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Solo números"></label>' +
+        '<label class="ows-f x-fi">CUIL<input type="text" class="x-cuil" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="11 números"></label>' +
+        '<label class="ows-f x-fi">Fecha de nacimiento<input type="date" class="x-nac" min="1920-01-01" max="' + hoy() + '"></label>' +
+        '<label class="ows-f x-fi">WhatsApp<input type="tel" class="x-wa" inputmode="tel" maxlength="20" autocomplete="off" placeholder="Ej: 2920 123456"></label>' +
+        '<label class="ows-f full x-fi">Email<input type="email" class="x-mail" maxlength="120" autocomplete="off" placeholder="correo@gmail.com"></label>' +
+        '<label class="ows-f full x-tw" style="display:none">Talle de remera<select class="x-talle"><option value="">Elegí el talle…</option>' + tl + '</select></label>' +
+        '</div><div class="ows-xm x-monto"></div></div>';
+    }
+    function xs() {
+      return [].map.call(host.querySelectorAll('.ows-xp'), function (c) {
+        var g = function (k) { var e = c.querySelector(k); return e ? e.value.replace(/\s+/g, ' ').trim() : ''; };
+        return {el: c, plan: g('.x-plan'), per: g('.x-per') === 'medio' ? 'medio' : 'mes', nom: g('.x-nom'), ape: g('.x-ape'), dni: g('.x-dni').replace(/\D/g, ''), cuil: g('.x-cuil').replace(/\D/g, ''), nac: g('.x-nac'), wa: g('.x-wa'), mail: g('.x-mail'), talle: g('.x-talle')};
+      });
+    }
+    function precioX(x) { if (!x.plan) return 0; if (x.plan === 'solopileta') return PRECIOS.socio.solopileta; return x.per === 'medio' ? MEDIO[x.plan] : PRECIOS.socio[x.plan]; }
+    function totalSel() { var t = precioSel(); if (grupo) xs().forEach(function (x) { t += precioX(x); }); return t; }
+    function extrasListos() { return !grupo || (xs().length > 0 && xs().every(function (x) { return !!x.plan; })); }
+    function agregarX() {
+      if (host.querySelectorAll('.ows-xp').length >= 7) return;
+      var d = document.createElement('div'); d.innerHTML = xHtml(); $('#ows-gcards').appendChild(d.firstChild);
+    }
     function refrescar() {
       var c = radio('ows-cond'), m = radio('ows-mod'), tb = $('#ows-talle-box');
       var medioSel = periodoSel() === 'medio';
       var solo = (m === 'solopileta');
+      var xl = xs(), anyNS = grupo && xl.some(function (x) { return x.plan && x.plan !== 'solopileta'; });
+      xl.forEach(function (x, i) {
+        var ns = x.plan && x.plan !== 'solopileta';
+        x.el.querySelector('.x-tit').textContent = 'PERSONA ' + (i + 2);
+        x.el.querySelector('.x-perw').style.display = ns ? '' : 'none';
+        [].forEach.call(x.el.querySelectorAll('.x-fi'), function (e) { e.style.display = ns ? '' : 'none'; });
+        x.el.querySelector('.x-tw').style.display = (ns && x.per !== 'medio') ? '' : 'none';
+        x.el.querySelector('.x-monto').textContent = x.plan ? ('Corresponde ' + plata(precioX(x)) + ' al alias' + (x.plan === 'pileta' ? ' (la parte de pileta se paga en la secretaría del club)' : '') + '.') : '';
+      });
       [].forEach.call(host.querySelectorAll('.ows-fi'), function (e) { e.style.display = solo ? 'none' : ''; });
+      host.querySelector('.ows-ft').style.display = (!solo || anyNS) ? '' : 'none';
+      $('#ows-gpanel').style.display = grupo ? '' : 'none'; $('#ows-gtog').className = 'ows-gtog' + (grupo ? ' on' : ''); $('#ows-gtog').setAttribute('aria-expanded', grupo ? 'true' : 'false');
+      $('#ows-gtx').textContent = grupo ? '✕ Quitar «Pago por otros / familiares»' : '＋ Pago por otros / familiares';
+      $('#ows-gadd').style.display = xl.length >= 7 ? 'none' : '';
       $('#ows-solop').style.display = solo ? '' : 'none';
       $('#ows-perbox').style.display = solo ? 'none' : '';
       var hib = (m === 'pileta');
-      $('#ows-fh1').textContent = solo ? 'Completá tus datos:' : 'Ahora completá tu ficha:';
+      var f1 = solo ? 'Completá tus datos:' : 'Ahora completá tu ficha:'; $('#ows-fh1').textContent = grupo ? 'Persona 1 · ' + f1.charAt(0).toLowerCase() + f1.slice(1) : f1;
       $('#ows-fh2').textContent = solo ? 'Solo para identificar tu pago de pileta.' : 'Estos datos se piden exclusivamente para la cobertura del seguro de Open Water (aguas abiertas e híbrido).';
-      if (!enviando) go.textContent = solo ? 'AVISAR MI PAGO' : 'INSCRIBIRME';
+      if (!enviando) go.textContent = grupo ? 'INSCRIBIR A LAS ' + (1 + xl.length) + ' PERSONAS' : (solo ? 'AVISAR MI PAGO' : 'INSCRIBIRME');
       tb.style.display = (c === 'socio' && !medioSel && !solo) ? '' : 'none';
       $('#ows-nrem').style.display = (c === 'socio' && medioSel && !solo) ? 'block' : 'none';
       var pr = precioSel(), sel = $('#ows-mes');
-      [].forEach.call(sel.options, function (o) { var x = listaMeses().filter(function (q) { return q.clave === o.value; })[0]; o.textContent = (x ? x.texto : o.value) + (pr ? ' · ' + plata(pr) : ''); });
-      $('#ows-tbox').style.display = pr ? '' : 'none';
-      $('#ows-tmonto').textContent = pr ? plata(pr) : '$0';
+      [].forEach.call(sel.options, function (o) { var x = listaMeses().filter(function (q) { return q.clave === o.value; })[0]; o.textContent = (x ? x.texto : o.value) + (pr && !grupo ? ' · ' + plata(pr) : ''); });
+      var tot = totalSel();
+      if (transf && vmonto !== tot) { transf = false; vid = ''; $('#ows-vmsg').className = 'ows-vmsg'; $('#ows-vmsg').textContent = 'Cambió el total a transferir: volvé a verificar la transferencia.'; }
+      $('#ows-tbox').style.display = (pr && extrasListos()) ? '' : 'none';
+      $('#ows-tmonto').textContent = pr ? plata(tot) : '$0';
+      var gl = '<div><span>Persona 1' + (val('#ows-nom') ? ' · ' + esc(val('#ows-nom')) : '') + (m ? ' · ' + PLANX[m] + (periodoSel() === 'medio' ? ' (medio mes)' : '') : '') + '</span><span>' + (pr ? plata(pr) : '—') + '</span></div>';
+      xl.forEach(function (x, i) { gl += '<div><span>Persona ' + (i + 2) + (x.nom ? ' · ' + esc(x.nom) : '') + (x.plan ? ' · ' + PLANX[x.plan] + (x.per === 'medio' && x.plan !== 'solopileta' ? ' (medio mes)' : '') : ' · elegí su opción') + '</span><span>' + (x.plan ? plata(precioX(x)) : '—') + '</span></div>'; });
+      $('#ows-gres').innerHTML = gl + '<div class="tot"><span>TOTAL A TRANSFERIR</span><span>' + plata(tot) + '</span></div>';
       var md = radio('ows-mod'), nsal = '';
       if (md === 'pileta') nsal = medioSel ? 'El medio mes solo reduce el monto que va a PROFESDEPILETA. El resto, correspondiente a la pileta, lo define la secretaría del Club Sol de Mayo.' : 'Los restantes ' + plata(PRECIOS.socio.pileta) + ' corresponden a la pileta y se pagan en la secretaría del Club Sol de Mayo.';
       if (md === 'solopileta') nsal = 'Esto es solo una parte de la cuota: la otra parte se paga en la secretaría del Club Sol de Mayo, según tu frecuencia de asistencia.';
-      $('#ows-tsub').textContent = pr ? ((medioSel ? 'Medio mes' + (md === 'pileta' ? ' híbrido (aguas abiertas + pileta)' : ' de aguas abiertas') + ' (el mes completo vale ' + plata(baseSel()) + '). ' : '') + nsal) : '';
-      var c2 = $('#ows-chk2'); c2.style.display = hib ? '' : 'none';
-      $('#ows-chktx').innerHTML = transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : (hib ? 'Verificar mi pago a OW<small>' + plata(pr || PRECIOS.socio.pileta) + ' al alias ' + ALIAS + '</small>' : 'Verificar mi transferencia<small>tocá cuando ya hayas transferido</small>'));
+      $('#ows-tsub').textContent = grupo ? 'Es el total de las ' + (1 + xl.length) + ' personas (ver el detalle arriba). En el híbrido, lo de la pileta se paga en la secretaría del Club Sol de Mayo.' : pr ? ((medioSel ? 'Medio mes' + (md === 'pileta' ? ' híbrido (aguas abiertas + pileta)' : ' de aguas abiertas') + ' (el mes completo vale ' + plata(baseSel()) + '). ' : '') + nsal) : '';
+      var c2 = $('#ows-chk2'); c2.style.display = (hib && !grupo) ? '' : 'none';
+      $('#ows-chktx').innerHTML = transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : (hib && !grupo ? 'Verificar mi pago a OW<small>' + plata(pr || PRECIOS.socio.pileta) + ' al alias ' + ALIAS + '</small>' : 'Verificar mi transferencia<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tocá cuando ya hayas transferido') + '</small>'));
       chk.disabled = verificando; $('#ows-pag').disabled = transf || verificando;
       $('#ows-chk2tx').innerHTML = 'Ya pagué al club SDM<small>' + (medioSel ? 'la parte de pileta, en la secretaría' : plata(PRECIOS.socio.pileta) + ' de pileta, en la secretaría') + ' (opcional: podés hacerlo después)</small>';
       c2.className = 'ows-chk' + (transf2 ? ' on' : ''); c2.setAttribute('aria-pressed', transf2 ? 'true' : 'false'); $('#ows-chk2bx').textContent = transf2 ? '✔' : '';
       chk.className = 'ows-chk' + (transf ? ' on' : ''); chk.setAttribute('aria-pressed', transf ? 'true' : 'false'); $('#ows-chkbx').textContent = transf ? '✔' : '';
       var fl = faltante();
       go.disabled = !!fl || enviando; go.className = 'ows-btn' + (fl ? ' off' : '');
-      falta.className = 'ows-falta' + (fl ? '' : ' ok'); var bt = solo ? 'Avisar mi pago' : 'Inscribirme';
+      falta.className = 'ows-falta' + (fl ? '' : ' ok'); var bt = grupo ? 'Inscribir a todas' : (solo ? 'Avisar mi pago' : 'Inscribirme');
       falta.textContent = fl ? '👆 Para activar «' + bt + '»: ' + fl[1] : '✔ Todo listo: apretá «' + bt + '».';
       var e = edadDe($('#ows-nac').value);
       $('#ows-edad').textContent = (e >= 0 && e < 110) ? 'Edad: ' + e + ' años' : '';
     }
     function faltante() {
       if (!radio('ows-cond') || !radio('ows-mod')) return ['#ows-planes', 'elegí tu opción de cuota (tocá una de las tres).'];
-      if (!transf) return ['#ows-chk', 'transferí la suma indicada, escribí quién transfiere y tocá «Verificar»: revisamos en Mercado Pago que haya llegado y recién ahí podés enviar la ficha.'];
-      if (val('#ows-nom').length < 2) return ['#ows-nom', 'escribí tu nombre.'];
-      if (val('#ows-ape').length < 2) return ['#ows-ape', 'escribí tu apellido.'];
-      if (radio('ows-mod') === 'solopileta') return null;
-      if (val('#ows-dni').replace(/\D/g, '').length < 6) return ['#ows-dni', 'revisá el DNI (solo números).'];
-      if (val('#ows-cuil').replace(/\D/g, '').length !== 11) return ['#ows-cuil', 'revisá el CUIL: tiene 11 números.'];
-      var n = $('#ows-nac').value;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(n) || n > hoy() || n < '1920-01-01') return ['#ows-nac', 'completá tu fecha de nacimiento.'];
-      if (val('#ows-wa').replace(/\D/g, '').length < 8) return ['#ows-wa', 'revisá el WhatsApp: con característica, sin 0 ni 15.'];
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('#ows-mail'))) return ['#ows-mail', 'revisá el email.'];
-      if (radio('ows-cond') === 'socio' && periodoSel() !== 'medio' && !radio('ows-talle')) return ['#ows-talles', 'elegí el talle de remera.'];
-      if (!$('#ows-ter').checked) return ['#ows-ter', 'aceptá los términos.'];
+      var ex = xs(), solo = radio('ows-mod') === 'solopileta';
+      if (grupo && !ex.length) return ['#ows-gadd', 'agregá al menos una persona más (o quitá «Pago por otros / familiares»).'];
+      for (var a = 0; a < ex.length; a++) if (!ex[a].plan) return [ex[a].el, 'elegí la opción de cuota de la Persona ' + (a + 2) + '.'];
+      if (!transf) return ['#ows-chk', 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ', escribí quién transfiere y tocá «Verificar»: revisamos en Mercado Pago que haya llegado y recién ahí podés enviar la ficha.'];
+      var P1 = grupo ? 'la Persona 1' : 'tu';
+      if (val('#ows-nom').length < 2) return ['#ows-nom', 'escribí ' + (grupo ? 'el nombre de la Persona 1.' : 'tu nombre.')];
+      if (val('#ows-ape').length < 2) return ['#ows-ape', 'escribí ' + (grupo ? 'el apellido de la Persona 1.' : 'tu apellido.')];
+      if (!solo) {
+        if (val('#ows-dni').replace(/\D/g, '').length < 6) return ['#ows-dni', 'revisá el DNI ' + (grupo ? 'de la Persona 1' : '') + ' (solo números).'];
+        if (val('#ows-cuil').replace(/\D/g, '').length !== 11) return ['#ows-cuil', 'revisá el CUIL ' + (grupo ? 'de la Persona 1' : '') + ': tiene 11 números.'];
+        var n = $('#ows-nac').value;
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(n) || n > hoy() || n < '1920-01-01') return ['#ows-nac', 'completá la fecha de nacimiento ' + (grupo ? 'de la Persona 1.' : '.')];
+        if (val('#ows-wa').replace(/\D/g, '').length < 8) return ['#ows-wa', 'revisá el WhatsApp ' + (grupo ? 'de la Persona 1' : '') + ': con característica, sin 0 ni 15.'];
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('#ows-mail'))) return ['#ows-mail', 'revisá el email ' + (grupo ? 'de la Persona 1.' : '.')];
+        if (radio('ows-cond') === 'socio' && periodoSel() !== 'medio' && !radio('ows-talle')) return ['#ows-talles', 'elegí el talle de remera' + (grupo ? ' de la Persona 1.' : '.')];
+      }
+      for (var k = 0; k < ex.length; k++) {
+        var x = ex[k], q = 'la Persona ' + (k + 2) + ': ';
+        if (x.nom.length < 2) return [x.el, q + 'falta el nombre.'];
+        if (x.ape.length < 2) return [x.el, q + 'falta el apellido.'];
+        if (x.plan === 'solopileta') continue;
+        if (x.dni.length < 6) return [x.el, q + 'revisá el DNI (solo números).'];
+        if (x.cuil.length !== 11) return [x.el, q + 'revisá el CUIL: tiene 11 números.'];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(x.nac) || x.nac > hoy() || x.nac < '1920-01-01') return [x.el, q + 'completá la fecha de nacimiento.'];
+        if (x.wa.replace(/\D/g, '').length < 8) return [x.el, q + 'revisá el WhatsApp (con característica, sin 0 ni 15).'];
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.mail)) return [x.el, q + 'revisá el email.'];
+        if (x.per !== 'medio' && !x.talle) return [x.el, q + 'elegí el talle de remera.'];
+      }
+      var pideTer = !solo || ex.some(function (x) { return x.plan !== 'solopileta'; });
+      if (pideTer && !$('#ows-ter').checked) return ['#ows-ter', 'aceptá los términos.'];
       return null;
     }
     form.addEventListener('input', refrescar); form.addEventListener('change', function (ev) { if (ev.target && (ev.target.name === 'ows-plan' || ev.target.name === 'ows-per')) { transf = false; transf2 = false; vid = ''; $('#ows-vmsg').textContent = ''; $('#ows-vmsg').className = 'ows-vmsg'; } refrescar(); });
     chk.addEventListener('click', function () {
       if (transf || verificando) return;
-      if (!precioSel()) { refrescar(); return; }
-      var pg = val('#ows-pag'), vm = $('#ows-vmsg');
+      if (!precioSel() || !extrasListos()) { refrescar(); return; }
+      var pg = val('#ows-pag'), vm = $('#ows-vmsg'), mto = totalSel();
       if (pg.split(' ').filter(function (x) { return x.length >= 2; }).length < 2) { vm.className = 'ows-vmsg'; vm.textContent = 'Escribí nombre y apellido de quien hizo la transferencia.'; $('#ows-pag').focus(); return; }
       verificando = true; vm.className = 'ows-vmsg'; vm.textContent = 'Buscando tu transferencia en Mercado Pago…'; refrescar();
-      post({accion: 'verificarPago', monto: precioSel(), pagador: pg}).then(function (j) {
+      post({accion: 'verificarPago', monto: mto, pagador: pg}).then(function (j) {
         verificando = false;
-        if (j && j.ok) { transf = true; vid = j.vid || ''; vm.className = 'ows-vmsg ok'; vm.textContent = '✔ Encontramos tu transferencia. Ahora completá tu ficha y enviala.'; }
+        if (j && j.ok) { transf = true; vid = j.vid || ''; vmonto = mto; vm.className = 'ows-vmsg ok'; vm.textContent = '✔ Encontramos tu transferencia. Ahora completá tu ficha y enviala.'; }
         else { vm.className = 'ows-vmsg'; vm.textContent = (j && j.error) || 'No pudimos verificar el pago. Probá de nuevo en un momento.'; }
         refrescar();
       }).catch(function () { verificando = false; vm.className = 'ows-vmsg'; vm.textContent = 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'; refrescar(); });
     });
     $('#ows-chk2').addEventListener('click', function () { if (!precioSel()) { refrescar(); return; } transf2 = !transf2; refrescar(); });
+    $('#ows-gtog').addEventListener('click', function () {
+      grupo = !grupo;
+      if (grupo) { if (!host.querySelectorAll('.ows-xp').length) agregarX(); } else { $('#ows-gcards').innerHTML = ''; }
+      refrescar();
+    });
+    $('#ows-gadd').addEventListener('click', function () { agregarX(); refrescar(); });
+    $('#ows-gcards').addEventListener('click', function (ev) { var b = ev.target.closest ? ev.target.closest('.ows-xq') : null; if (b) { var c = b.closest('.ows-xp'); c.parentNode.removeChild(c); refrescar(); } });
     $('#ows-copiar').addEventListener('click', function () {
       var b = this, ok = function () { b.textContent = '¡Alias copiado!'; setTimeout(function () { b.textContent = 'Copiar alias'; }, 2200); };
       function sel() { try { var t = document.createElement('textarea'); t.value = ALIAS; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); ok(); } catch (e) { b.textContent = 'Alias: ' + ALIAS; } }
@@ -317,6 +401,18 @@
       pan.querySelector('#ows-volver').addEventListener('click', volver);
     }
 
+    function pantallaGrupo(j) {
+      var ps = j.personas || [], malas = ps.filter(function (p) { return !p.ok; }), wa = (j.telefonos && j.telefonos.length ? j.telefonos : ['+54 9 2920 650486', '+54 9 2920 352579']).join(' o ');
+      final('<div class="ows-ok"><div class="big">' + (j.verificado ? '¡PAGO VERIFICADO!' : '¡INSCRIPCIÓN ENVIADA!') + '</div>' +
+        '<p>Gracias. Recibimos tu transferencia por <b>' + plata(j.total) + '</b> y quedaron anotadas <b>' + (ps.length - malas.length) + ' de ' + ps.length + '</b> personas:</p>' +
+        '<div class="ows-gres" style="text-align:left;margin:0 auto 12px;max-width:520px">' + ps.map(function (p) { return '<div><span>' + (p.ok ? '✔ ' : '⚠ ') + esc(p.nombre) + ' · ' + esc(p.tipo) + (p.mes ? ' · ' + esc(p.mes) : '') + (p.yaPagado ? ' (ya tenía esa cuota paga)' : '') + '</span><span>' + (p.ok ? plata(p.monto) : '—') + '</span></div>'; }).join('') + '</div>' +
+        (ps.some(function (p) { return p.remera; }) ? '<p>La primera cuota de cada socio nuevo incluye la <b>remera oficial</b>: te avisamos por WhatsApp cuándo retirarla.</p>' : '') +
+        (ps.some(function (p) { return p.tipo === 'Híbrido'; }) ? '<p>En el híbrido, lo correspondiente a la pileta se paga en la secretaría del <b>Club Sol de Mayo</b>.</p>' : '') +
+        (malas.length ? '<p style="color:#ffd58a;font-weight:700;">⚠ No se pudo anotar a: ' + malas.map(function (p) { return esc(p.nombre); }).join(', ') + '. Tu transferencia ya quedó registrada: escribinos a openwaterrionegro@gmail.com o por WhatsApp (' + esc(wa) + ').</p>' : (j.verificado ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: las cuotas ya quedaron activas y cada persona recibe su mail de confirmación.</p>' : '')) +
+        '</div><button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
+      pan.querySelector('#ows-volver').addEventListener('click', volver);
+    }
+
     function pantallaListo(p) {
       var wa = (p.tel && p.tel.length ? p.tel : ['+54 9 2920 650486', '+54 9 2920 352579']).join(' o ');
       final('<div class="ows-ok"><div class="big">¡INSCRIPCIÓN ENVIADA!</div>' +
@@ -337,6 +433,18 @@
       var f = faltante();
       if (f) { refrescar(); return; }
       out.innerHTML = '';
+      if (grupo) {
+        var it1 = radio('ows-mod') === 'solopileta' ? {tipo: 'solopileta', nombre: val('#ows-nom'), apellido: val('#ows-ape')} : {tipo: 'alta', nombre: val('#ows-nom'), apellido: val('#ows-ape'), dni: val('#ows-dni').replace(/\D/g, ''), cuil: val('#ows-cuil').replace(/\D/g, ''), nacimiento: $('#ows-nac').value, whatsapp: val('#ows-wa'), email: val('#ows-mail'), modalidad: radio('ows-mod'), periodo: periodoSel(), talle: periodoSel() === 'medio' ? '' : radio('ows-talle')};
+        var its = [it1].concat(xs().map(function (x) { return x.plan === 'solopileta' ? {tipo: 'solopileta', nombre: x.nom, apellido: x.ape} : {tipo: 'alta', nombre: x.nom, apellido: x.ape, dni: x.dni, cuil: x.cuil, nacimiento: x.nac, whatsapp: x.wa, email: x.mail, modalidad: x.plan, periodo: x.per, talle: x.per === 'medio' ? '' : x.talle}; }));
+        enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
+        post({accion: 'socioGrupo', ingreso: vid, mes: $('#ows-mes').value, items: its}).then(function (j) {
+          enviando = false; refrescar();
+          if (!j || !j.ok) return error((j && j.error) || 'No se pudo enviar. Probá de nuevo en un rato o escribinos a openwaterrionegro@gmail.com.');
+          pantallaGrupo(j);
+          try { host.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
+        }).catch(function () { enviando = false; refrescar(); error('No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'); });
+        return;
+      }
       if (radio('ows-mod') === 'solopileta') {
         var dp = {accion: 'socioPileta', periodo: periodoSel(), transferido: true, ingreso: vid, nombre: val('#ows-nom'), apellido: val('#ows-ape'), mes: $('#ows-mes').value};
         enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
