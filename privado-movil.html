@@ -38,6 +38,7 @@
       <button onClick="{{ verEclipseBtn }}" style="{{ stEclipse }}">Clasificador · OWeclipse 2027</button>
       <button onClick="{{ verCuponesBtn }}" style="{{ stCupones }}">Cupones de descuento</button>
       <button onClick="{{ verSociosBtn }}" style="{{ stSocios }}">Socios de OW</button>
+      <button onClick="{{ verPagosBtn }}" style="{{ stPagos }}">Pagos a PROFESDEPILETA</button>
       <a href="seguro-summer.html" target="_blank" rel="noopener" onClick="{{ abrirCrono }}" style="text-decoration:none;cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;background:transparent;color:#5ACBE0;border:1px solid #5ACBE0;">🛟 Seguro · lista de inscriptos Summer</a>
     </div>
 
@@ -365,6 +366,99 @@
       </div>
     </div>
     </sc-if>
+    <sc-if value="{{ verPagos }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+      <div style="margin-top:36px;background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:18px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.05em;">PAGOS A PROFESDEPILETA</div>
+        <p style="color:#a9c6d6;font-size:14px;margin:2px 0 14px;max-width:760px;">Todo lo que los socios pagaron (o avisaron que transfirieron) al alias <b>PROFESDEPILETA</b>, con el N° de socio. Incluye las cuotas por alias de «Nada con OW» y los avisos de <b>Solo pileta</b> (que no tienen N° de socio). «Por confirmar» = avisaron que transfirieron y todavía no está acreditado.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div style="background:#10303f;border:1px solid #16455f;border-radius:10px;padding:10px 14px;"><div style="font:800 26px 'Barlow',sans-serif;color:#fff;">{{ paCant }}</div><div style="font-size:12px;color:#a9c6d6;">pagos en la lista</div></div>
+          <div style="background:#10303f;border:1px solid #16455f;border-radius:10px;padding:10px 14px;"><div style="font:800 26px 'Barlow',sans-serif;color:#86efac;">{{ paTotAcre }}</div><div style="font-size:12px;color:#a9c6d6;">acreditado</div></div>
+          <div style="background:#10303f;border:1px solid #16455f;border-radius:10px;padding:10px 14px;"><div style="font:800 26px 'Barlow',sans-serif;color:#ffd58a;">{{ paTotPend }}</div><div style="font-size:12px;color:#a9c6d6;">por confirmar</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;">
+          <label style="font-size:13px;color:#a9c6d6;flex:1 1 200px;">Buscar (nombre, apellido, N°)<input value="{{ paQ }}" onInput="{{ onPaQ }}" placeholder="Escribí para filtrar" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;flex:1 1 200px;">Mostrar
+            <select value="{{ paEst }}" onChange="{{ onPaEst }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+              <option value="todos">Todos</option>
+              <option value="Acreditado">Solo acreditados</option>
+              <option value="Por confirmar">Solo por confirmar</option>
+              <option value="solopileta">Solo pileta (sin N° de socio)</option>
+            </select>
+          </label>
+          <button onClick="{{ paCargar }}" style="background:transparent;color:#7dd3fc;border:1px solid #38bdf8;border-radius:9px;padding:11px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">↻ Actualizar</button>
+          <button onClick="{{ paAbrirForm }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:9px;padding:12px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">＋ Agregar pago a mano</button>
+          <button onClick="{{ paExcel }}" style="background:#86efac;color:#052e16;border:0;border-radius:9px;padding:12px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">⬇ Descargar Excel</button>
+          <button onClick="{{ paPlanilla }}" style="background:transparent;color:#c9a24d;border:1px solid #c9a24d;border-radius:9px;padding:11px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Abrir planilla ↗</button>
+        </div>
+        <div style="color:#ffd58a;font-weight:600;margin:12px 0 8px;min-height:20px;">{{ paMsg }}</div>
+        <sc-if value="{{ paAbierto }}" hint-placeholder-val="{{ false }}">
+        <div style="margin:4px 0 14px;background:#0f3550;border:1px solid #c9a24d;border-radius:12px;padding:16px;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;color:#c9a24d;">AGREGAR UN PAGO A MANO</div>
+          <div style="color:#a9c6d6;font-size:12.5px;margin:2px 0 6px;">Si ponés el N° de socio, el nombre, el apellido y el modo se completan solos (podés cambiarlos). Esto solo deja constancia en la lista: no acredita la cuota ni cambia el estado del socio.</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:8px;">
+          <label style="font-size:13px;color:#a9c6d6;">N° de socio (opcional)<input type="text" value="{{ pf_n }}" onInput="{{ onPf_n }}" placeholder="Ej.: 12" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Nombre<input type="text" value="{{ pf_nombre }}" onInput="{{ onPf_nombre }}" placeholder="" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Apellido<input type="text" value="{{ pf_apellido }}" onInput="{{ onPf_apellido }}" placeholder="" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Modo
+            <select value="{{ pf_modo }}" onChange="{{ onPf_modo }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+              <option value="">(el del socio)</option>
+              <option value="Pileta + aguas abiertas">Híbrido: aguas abiertas + pileta</option>
+              <option value="Solo aguas abiertas">Solo aguas abiertas</option>
+              <option value="Solo pileta">Solo pileta</option>
+            </select>
+          </label>
+          <label style="font-size:13px;color:#a9c6d6;">Monto ($)<input type="number" value="{{ pf_monto }}" onInput="{{ onPf_monto }}" placeholder="Ej.: 40000" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Mes que paga
+            <select value="{{ pf_mes }}" onChange="{{ onPf_mes }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+              <option value="2026-11">Noviembre 2026</option>
+              <option value="2026-12">Diciembre 2026</option>
+              <option value="2027-01">Enero 2027</option>
+              <option value="2027-02">Febrero 2027</option>
+              <option value="2027-03">Marzo 2027</option>
+            </select>
+          </label>
+          <label style="font-size:13px;color:#a9c6d6;">Período
+            <select value="{{ pf_periodo }}" onChange="{{ onPf_periodo }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+              <option value="mes">Mes completo</option>
+              <option value="medio">Medio mes</option>
+            </select>
+          </label>
+          <label style="font-size:13px;color:#a9c6d6;">Estado
+            <select value="{{ pf_estado }}" onChange="{{ onPf_estado }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+              <option value="Acreditado">Acreditado (ya lo cobré)</option>
+              <option value="Por confirmar">Por confirmar</option>
+            </select>
+          </label>
+          <label style="font-size:13px;color:#a9c6d6;">Nota (opcional)<input type="text" value="{{ pf_nota }}" onInput="{{ onPf_nota }}" placeholder="Ej.: efectivo, transferencia del 2/12" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;">
+            <button onClick="{{ paGuardarManual }}" style="background:#86efac;color:#052e16;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Guardar pago</button>
+            <button onClick="{{ paCerrarForm }}" style="background:transparent;color:#a9c6d6;border:1px solid #3b5a6b;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Cancelar</button>
+            <span style="color:#ffd58a;font-weight:600;">{{ paFMsg }}</span>
+          </div>
+        </div>
+        </sc-if>
+        <sc-for list="{{ paTablas }}" as="g" hint-placeholder-count="0">
+        <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #16455f;border-radius:10px;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:760px;">
+            <thead><tr style="background:#0f3550;text-align:left;color:#a9c6d6;text-transform:uppercase;font-size:11px;letter-spacing:.04em;">
+              <sc-for list="{{ g.heads }}" as="h" hint-placeholder-count="0"><th style="padding:9px 12px;">{{ h }}</th></sc-for>
+            </tr></thead>
+            <tbody>
+              <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="0">
+                <tr style="border-top:1px solid #16455f;">
+                  <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="0"><td style="padding:8px 12px;{{ c.st }}">{{ c.v }}</td></sc-for>
+                  <td style="padding:8px 12px;"><sc-if value="{{ r.puedeBorrar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.borrar }}" style="background:transparent;color:#ff9a90;border:1px solid #ff9a90;border-radius:7px;padding:5px 10px;font:800 12px 'Barlow',sans-serif;cursor:pointer;">Borrar</button></sc-if></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
   </sc-if>
 </div>
 </x-dc>
@@ -373,7 +467,7 @@ class Component extends DCLogic {
   static T5_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHgr5X2OhmL9Vc2B1WRXMK2iMLp2DV0PJObVQVLEX4r0VTRCA-2iMElq_nyChlInVVWMWfiTD717vz/pub?output=csv';
   static ET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM0m6la5kw-CtnL6Xe5Yy2GMFJyrTAq2GQzCR24maohzwDsNwfXllU_Q1wOX2941TIi8Qr36jjolXp/pub?output=csv';
   static T10_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsvrGuJociaZAOtCQ9KvpIlmHTJ4vqH2YKbAIyuE6czWurUH1NDnBhXmNTtwAYoL0hwTJEmapelsrm/pub?output=csv';
-  state = { soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
+  state = { paAbierto: false, paFMsg: '', paF: null, paList: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
   componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} }
   norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
   tsec(v) {
@@ -571,6 +665,48 @@ class Component extends DCLogic {
       const k = Object.keys(data[0]), q = v => '"' + String(v).replace(/"/g, '""') + '"';
       const csv = '\ufeff' + [k.map(q).join(';')].concat(data.map(r => k.map(c => q(r[c])).join(';'))).join('\r\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'socios-open-water.csv'; a.click();
+    }
+  };
+  paCargar = () => {
+    this.setState({ paMsg: 'Leyendo los pagos al alias…' });
+    this.post({ accion: 'pagosAlias' }).then(r => {
+      if (!r.ok) throw new Error(r.error || 'error');
+      this.setState({ paList: r.pagos, paPlanilla: r.planilla, paAcre: r.totalAcreditado, paPend: r.totalPorConfirmar, paMsg: r.pagos.length ? '' : 'Todavía no hay pagos al alias.' });
+    }).catch(err => this.setState({ paMsg: 'No se pudo leer la lista: ' + (err && err.message ? err.message : err) + '. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
+  };
+  paAbrirForm = () => this.setState({ paAbierto: true, paFMsg: '', paF: { n: '', nombre: '', apellido: '', modo: '', monto: '', mes: '2026-12', periodo: 'mes', estado: 'Acreditado', nota: '' } });
+  paGuardarManual = () => {
+    const f = this.state.paF, monto = Number(f.monto);
+    if (!(monto > 0)) { this.setState({ paFMsg: 'Poné el monto.' }); return; }
+    if (!f.n.trim() && (f.nombre.trim().length < 2 || f.apellido.trim().length < 2 || !f.modo)) { this.setState({ paFMsg: 'Poné el N° de socio, o bien nombre, apellido y modo.' }); return; }
+    this.setState({ paFMsg: 'Guardando…' });
+    this.post(Object.assign({ accion: 'pagoAliasManual' }, f, { monto })).then(r => {
+      if (!r.ok) { this.setState({ paFMsg: r.error || 'No se pudo guardar.' }); return; }
+      this.setState({ paAbierto: false, paFMsg: '', paMsg: 'Pago agregado.' }); this.paCargar();
+    }).catch(() => this.setState({ paFMsg: 'No se pudo guardar. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
+  };
+  paBorrar = x => {
+    if (!window.confirm('¿Borrar el pago a mano de ' + (x.nombre + ' ' + x.apellido).trim() + ' (' + x.mes + ')?')) return;
+    this.post({ accion: 'pagoAliasBorrar', id: x.id }).then(r => { this.setState({ paMsg: r.ok ? 'Pago borrado.' : (r.error || 'No se pudo borrar.') }); if (r.ok) this.paCargar(); }).catch(() => this.setState({ paMsg: 'No se pudo borrar.' }));
+  };
+  paFiltrados() {
+    const s = this.state, q = this.norm(s.paQ), f = s.paEst;
+    return (s.paList || []).filter(x => {
+      if (q && !this.norm([x.nombre, x.apellido, x.n].join(' ')).includes(q)) return false;
+      if (f === 'Acreditado' || f === 'Por confirmar') return x.estado === f;
+      if (f === 'solopileta') return x.origen === 'Solo pileta';
+      return true;
+    });
+  }
+  paExcel = () => {
+    const rows = this.paFiltrados(); if (!rows.length) { this.setState({ paMsg: 'No hay filas para descargar.' }); return; }
+    const data = rows.map(x => ({ 'N° de socio': x.n || 'sin N° (Solo pileta)', 'Nombre': x.nombre, 'Apellido': x.apellido, 'Modo': x.modo, 'Monto': x.monto, 'Mes': x.mes, 'Estado': x.estado, 'Fecha del aviso': x.fecha }));
+    try {
+      const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data), 'Pagos PROFESDEPILETA'); XLSX.writeFile(wb, 'pagos-profesdepileta.xlsx');
+    } catch (e) {
+      const k = Object.keys(data[0]), q = v => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = '\ufeff' + [k.map(q).join(';')].concat(data.map(r => k.map(c => q(r[c])).join(';'))).join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'pagos-profesdepileta.csv'; a.click();
     }
   };
   listarCup = () => {
@@ -779,6 +915,13 @@ class Component extends DCLogic {
       soMsg: s.soMsg, soMes: s.soMes || '…', soQ: s.soQ, onSoQ: e => this.setState({ soQ: e.target.value }), soFiltro: s.soFiltro, onSoFiltro: e => this.setState({ soFiltro: e.target.value }), soCargar: this.soCargar, soExcel: this.soExcel, soPad: '14px',
       soTot: (s.soList || []).length, soSocios: (s.soList || []).filter(x => x.cond === 'Socio').length, soNoSocios: (s.soList || []).filter(x => x.cond !== 'Socio').length, soAlDia: (s.soList || []).filter(x => x.alDia).length, soCobrado: '$' + Number(s.soCobrado || 0).toLocaleString('es-AR'),
       soTablas: [{ heads: ['N°', 'Nombre y apellido', 'DNI', 'Condición', 'Modalidad', 'Talle', 'Estado', 'Último mes pagado', 'Mes actual', 'Remera', 'WhatsApp', 'Email', ''], rows: this.soFiltrados().map(x => ({ cells: [{ v: x.n }, { v: (x.nombre + ' ' + x.apellido).trim(), st: 'font-weight:700;' }, { v: x.dni }, { v: x.cond, st: x.cond === 'Socio' ? 'color:#c9a24d;font-weight:700;' : 'color:#7dd3fc;' }, { v: x.mod }, { v: x.talle || '—' }, { v: x.estado + (x.alias && x.alias.length ? ' · ⏳ alias por confirmar' : ''), st: (x.alias && x.alias.length) || /pendiente/i.test(x.estado) ? 'color:#ffd58a;' : 'color:#86efac;' }, { v: x.ultimo || '—' }, { v: x.alDia ? '✔ Pagó' : '✖ No pagó', st: x.alDia ? 'color:#86efac;font-weight:700;' : 'color:#ff9a90;' }, { v: x.cond === 'Socio' ? (x.remera || '—') : 'no corresponde', st: 'color:#a9c6d6;' }, { v: x.whatsapp }, { v: x.email, st: 'color:#a9c6d6;' }], edit: () => this.soAbrir(x) })) }],
+      verPagos: s.seccion === 'pagos', verPagosBtn: () => { this.setState({ seccion: 'pagos' }); this.paCargar(); }, stPagos: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'pagos' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      paMsg: s.paMsg, paQ: s.paQ, onPaQ: e => this.setState({ paQ: e.target.value }), paEst: s.paEst, onPaEst: e => this.setState({ paEst: e.target.value }), paCargar: this.paCargar, paExcel: this.paExcel,
+      paPlanilla: () => { if (s.paPlanilla) window.open(s.paPlanilla, '_blank'); else this.setState({ paMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
+      paAbierto: !!s.paAbierto, paAbrirForm: this.paAbrirForm, paCerrarForm: () => this.setState({ paAbierto: false, paFMsg: '' }), paGuardarManual: this.paGuardarManual, paFMsg: s.paFMsg,
+      ...Object.fromEntries(['n', 'nombre', 'apellido', 'modo', 'monto', 'mes', 'periodo', 'estado', 'nota'].flatMap(k => [['pf_' + k, s.paF ? s.paF[k] : ''], ['onPf_' + k, e => this.setState({ paF: Object.assign({}, this.state.paF, { [k]: e.target.value }) })]])),
+      paCant: (s.paList || []).length, paTotAcre: '$' + Number(s.paAcre || 0).toLocaleString('es-AR'), paTotPend: '$' + Number(s.paPend || 0).toLocaleString('es-AR'),
+      paTablas: [{ heads: ['N° de socio', 'Nombre', 'Apellido', 'Modo', 'Monto', 'Mes', 'Estado', ''], rows: this.paFiltrados().map(x => ({ puedeBorrar: !!x.id, borrar: () => this.paBorrar(x), cells: [{ v: x.n || '— (Solo pileta)', st: x.n ? 'font-weight:700;' : 'color:#a9c6d6;' }, { v: x.nombre, st: 'font-weight:700;' }, { v: x.apellido, st: 'font-weight:700;' }, { v: x.modo }, { v: '$' + Number(x.monto || 0).toLocaleString('es-AR'), st: 'font-weight:700;' }, { v: x.mes }, { v: x.estado + (x.origen === 'Manual' ? ' · a mano' : ''), st: x.estado === 'Acreditado' ? 'color:#86efac;font-weight:700;' : 'color:#ffd58a;font-weight:700;' }] })) }],
       verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       verSummerBtn: () => this.setState({ seccion: 'summer' }), verEclipseBtn: () => this.setState({ seccion: 'eclipse' }),
       stSummer: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
