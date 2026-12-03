@@ -21,6 +21,10 @@
   function listaMeses() { return MESES_OK; }
   function opcionesMes() { return MESES_OK.map(function (x, i) { return '<option value="' + x.clave + '"' + (i === 0 ? ' selected' : '') + '>' + x.texto + '</option>'; }).join(''); }
   var ALIAS = 'PROFESDEPILETA';
+  /* true  = «Verificar mi transferencia»: el sistema busca el ingreso en Mercado Pago (lee los mails de MP del Gmail de OW) y recién ahí deja enviar la ficha.
+     false = casilla «Ya hice la transferencia»: la persona tilda y puede enviar la ficha (el pago se confirma a mano en PRIVADO).
+     Tiene que coincidir con EXIGIR_VERIFICACION_MP del Apps Script. */
+  var VERIFICAR_PAGO = false;
 
   var CSS = '' +
     '.ows-k{font-family:"Bebas Neue",sans-serif;letter-spacing:4px;font-size:14px;color:#c9a24d}' +
@@ -292,7 +296,7 @@
       var pr = precioSel(), sel = $('#ows-mes');
       [].forEach.call(sel.options, function (o) { var x = listaMeses().filter(function (q) { return q.clave === o.value; })[0]; o.textContent = (x ? x.texto : o.value) + (pr && !grupo ? ' · ' + plata(pr) : ''); });
       var tot = totalSel();
-      if (transf && vmonto !== tot) { transf = false; vid = ''; $('#ows-vmsg').className = 'ows-vmsg'; $('#ows-vmsg').textContent = 'Cambió el total a transferir: volvé a verificar la transferencia.'; }
+      if (transf && vmonto !== tot) { transf = false; vid = ''; $('#ows-vmsg').className = 'ows-vmsg'; $('#ows-vmsg').textContent = VERIFICAR_PAGO ? 'Cambió el total a transferir: volvé a verificar la transferencia.' : 'Cambió el total a transferir: volvé a tildar la casilla cuando hayas transferido.'; }
       $('#ows-tbox').style.display = (pr && extrasListos()) ? '' : 'none';
       $('#ows-tmonto').textContent = pr ? plata(tot) : '$0';
       var gl = '<div><span>Persona 1' + (val('#ows-nom') ? ' · ' + esc(val('#ows-nom')) : '') + (m ? ' · ' + PLANX[m] + (periodoSel() === 'medio' ? ' (medio mes)' : '') : '') + '</span><span>' + (pr ? plata(pr) : '—') + '</span></div>';
@@ -303,8 +307,8 @@
       if (md === 'solopileta') nsal = 'Esto es solo una parte de la cuota: la otra parte se paga en la secretaría del Club Sol de Mayo, según tu frecuencia de asistencia.';
       $('#ows-tsub').textContent = grupo ? 'Es el total de las ' + (1 + xl.length) + ' personas (ver el detalle arriba). En el híbrido, lo de la pileta se paga en la secretaría del Club Sol de Mayo.' : pr ? ((medioSel ? 'Medio mes' + (md === 'pileta' ? ' híbrido (aguas abiertas + pileta)' : ' de aguas abiertas') + ' (el mes completo vale ' + plata(baseSel()) + '). ' : '') + nsal) : '';
       var c2 = $('#ows-chk2'); c2.style.display = (hib && !grupo) ? '' : 'none';
-      $('#ows-chktx').innerHTML = transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : (hib && !grupo ? 'Verificar mi pago a OW<small>' + plata(pr || PRECIOS.socio.pileta) + ' al alias ' + ALIAS + '</small>' : 'Verificar mi transferencia<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tocá cuando ya hayas transferido') + '</small>'));
-      chk.disabled = verificando; $('#ows-pag').disabled = transf || verificando;
+      $('#ows-chktx').innerHTML = !VERIFICAR_PAGO ? (transf ? 'Ya hice la transferencia' : 'Ya hice la transferencia<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tildá cuando ya hayas transferido') + '</small>') : transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : (hib && !grupo ? 'Verificar mi pago a OW<small>' + plata(pr || PRECIOS.socio.pileta) + ' al alias ' + ALIAS + '</small>' : 'Verificar mi transferencia<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tocá cuando ya hayas transferido') + '</small>'));
+      chk.disabled = verificando; $('#ows-pag').disabled = transf || verificando; $('#ows-pag').parentNode.style.display = VERIFICAR_PAGO ? '' : 'none';
       $('#ows-chk2tx').innerHTML = 'Ya pagué al club SDM<small>' + (medioSel ? 'la parte de pileta, en la secretaría' : plata(PRECIOS.socio.pileta) + ' de pileta, en la secretaría') + ' (opcional: podés hacerlo después)</small>';
       c2.className = 'ows-chk' + (transf2 ? ' on' : ''); c2.setAttribute('aria-pressed', transf2 ? 'true' : 'false'); $('#ows-chk2bx').textContent = transf2 ? '✔' : '';
       chk.className = 'ows-chk' + (transf ? ' on' : ''); chk.setAttribute('aria-pressed', transf ? 'true' : 'false'); $('#ows-chkbx').textContent = transf ? '✔' : '';
@@ -320,7 +324,7 @@
       var ex = xs(), solo = radio('ows-mod') === 'solopileta';
       if (grupo && !ex.length) return ['#ows-gadd', 'agregá al menos una persona más (o quitá «Pago por otros / familiares»).'];
       for (var a = 0; a < ex.length; a++) if (!ex[a].plan) return [ex[a].el, 'elegí la opción de cuota de la Persona ' + (a + 2) + '.'];
-      if (!transf) return ['#ows-chk', 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ', escribí quién transfiere y tocá «Verificar»: revisamos en Mercado Pago que haya llegado y recién ahí podés enviar la ficha.'];
+      if (!transf) return ['#ows-chk', VERIFICAR_PAGO ? 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ', escribí quién transfiere y tocá «Verificar»: revisamos en Mercado Pago que haya llegado y recién ahí podés enviar la ficha.' : 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ' al alias y tildá «Ya hice la transferencia».'];
       var P1 = grupo ? 'la Persona 1' : 'tu';
       if (val('#ows-nom').length < 2) return ['#ows-nom', 'escribí ' + (grupo ? 'el nombre de la Persona 1.' : 'tu nombre.')];
       if (val('#ows-ape').length < 2) return ['#ows-ape', 'escribí ' + (grupo ? 'el apellido de la Persona 1.' : 'tu apellido.')];
@@ -351,6 +355,7 @@
     }
     form.addEventListener('input', refrescar); form.addEventListener('change', function (ev) { if (ev.target && (ev.target.name === 'ows-plan' || ev.target.name === 'ows-per')) { transf = false; transf2 = false; vid = ''; $('#ows-vmsg').textContent = ''; $('#ows-vmsg').className = 'ows-vmsg'; } refrescar(); });
     chk.addEventListener('click', function () {
+      if (!VERIFICAR_PAGO) { if (!precioSel() || !extrasListos()) { refrescar(); return; } transf = !transf; vid = ''; vmonto = totalSel(); refrescar(); return; }
       if (transf || verificando) return;
       if (!precioSel() || !extrasListos()) { refrescar(); return; }
       var pg = val('#ows-pag'), vm = $('#ows-vmsg'), mto = totalSel();
@@ -420,7 +425,7 @@
         '<p>Cuota de <b>' + esc(p.mes) + (p.periodo === 'medio' ? ' (medio mes)' : '') + '</b> · ' + esc(p.cond === 'socio' ? 'Socio' : 'No socio') + ' · ' + esc(p.mod === 'rio' ? 'Solo aguas abiertas' : (p.mod === 'solopileta' ? 'Solo pileta' : 'Híbrido (aguas abiertas + pileta)')) + ' · <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
         (p.mod === 'pileta' ? '<p>' + (p.periodo === 'medio' ? 'El medio mes solo reduce el monto a PROFESDEPILETA: la parte de pileta la define la secretaría del <b>Club Sol de Mayo</b>.' : 'Los restantes ' + plata(PRECIOS.socio.pileta) + ' corresponden a la pileta y se pagan en la secretaría del <b>Club Sol de Mayo</b>.') + (p.pagoClub ? ' Anotamos que ya pagaste en el club.' : ' Cuando pagues en el club, la secretaría te lo confirma.') + '</p>' : (p.mod !== 'rio' ? '<p>El saldo restante de la cuota se arregla con el <b>Club Sol de Mayo</b> en secretaría, según tu frecuencia de asistencia.</p>' : '')) +
         (p.remera ? '<p>Tu primera cuota incluye la <b>remera oficial</b>' + (p.talle ? ' (talle <b>' + esc(p.talle) + '</b>)' : '') + ': te avisamos por WhatsApp cuándo retirarla.</p>' : '') +
-        (p.ver ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: tu cuota ya quedó activa y te llega un mail de confirmación.</p></div>' : '<p style="font-size:14.5px;color:#cfe4ee;">Verificamos tu transferencia y te llega un mail cuando tu cuota queda activa. Para agilizarlo, podés mandarnos el comprobante por WhatsApp (' + esc(wa) + ') con tu nombre y DNI.</p></div>') +
+        (p.ver ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: tu cuota ya quedó activa y te llega un mail de confirmación.</p></div>' : '<p style="font-size:14.5px;color:#cfe4ee;">Controlamos tu transferencia y te llega un mail cuando tu cuota queda activa. Para agilizarlo, podés mandarnos el comprobante por WhatsApp (' + esc(wa) + ') con tu nombre y DNI.</p></div>') +
         '<button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
       pan.querySelector('#ows-volver').addEventListener('click', volver);
     }
