@@ -22,7 +22,7 @@
   function opcionesMes() { return MESES_OK.map(function (x, i) { return '<option value="' + x.clave + '"' + (i === 0 ? ' selected' : '') + '>' + x.texto + '</option>'; }).join(''); }
   var ALIAS = 'PROFESDEPILETA';
   /* true  = «Verificar mi transferencia»: el sistema busca el ingreso en Mercado Pago (lee los mails de MP del Gmail de OW) y recién ahí deja enviar la ficha.
-     false = casilla «Ya hice la transferencia»: la persona tilda y puede enviar la ficha (el pago se confirma a mano en PRIVADO).
+     false = casilla de juramento de la transferencia: la persona tilda y puede enviar la ficha (el pago se confirma a mano en PRIVADO).
      Tiene que coincidir con EXIGIR_VERIFICACION_MP del Apps Script. */
   var VERIFICAR_PAGO = false;
 
@@ -138,6 +138,7 @@
     '.ows-chk .bx{flex:0 0 auto;width:28px;height:28px;border-radius:8px;border:2px solid #1BCCCE;display:flex;align-items:center;justify-content:center;font-size:20px;color:#04212e;background:transparent}' +
     '.ows-chkcol{flex:0 1 320px;display:flex;flex-direction:column;gap:10px;min-width:0}.ows-chkcol .ows-chk{flex:0 0 auto;width:100%}.ows-chk small{display:block;font-weight:500;font-size:12px;line-height:1.3;opacity:.9;margin-top:2px}' +
     '.ows-chk.on{background:#1f7a4d;border-color:#7ee0a4;color:#fff}' +
+    '.ows-fire{display:inline-block;font-size:.95em;margin-right:5px;transform-origin:50% 90%;animation:owfire 1.3s ease-in-out infinite}@keyframes owfire{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.14) rotate(3deg)}}@media (prefers-reduced-motion:reduce){.ows-fire{animation:none}}' +
     '.ows-chk:disabled{opacity:.7;cursor:wait}' +
     '.ows-vp{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8fd4f5}.ows-vp small{font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;color:#a9c6d6;line-height:1.35}' +
     '.ows-vmsg{font-size:14px;line-height:1.45;font-weight:600;color:#ffd58a;text-transform:none;letter-spacing:0}.ows-vmsg:empty{display:none}.ows-vmsg.ok{color:#7ee0a4}' +
@@ -298,6 +299,12 @@
       var tot = totalSel();
       if (transf && vmonto !== tot) { transf = false; vid = ''; $('#ows-vmsg').className = 'ows-vmsg'; $('#ows-vmsg').textContent = VERIFICAR_PAGO ? 'Cambió el total a transferir: volvé a verificar la transferencia.' : 'Cambió el total a transferir: volvé a tildar la casilla cuando hayas transferido.'; }
       $('#ows-tbox').style.display = (pr && extrasListos()) ? '' : 'none';
+      /* la ficha (datos personales) queda bloqueada hasta que la persona confirma la transferencia */
+      var bloq = !transf;
+      if (bloq) $('#ows-fh1').textContent = '🔒 ' + (VERIFICAR_PAGO ? 'La ficha se activa cuando se verifica tu transferencia.' : 'La ficha se activa cuando tildás la casilla de la transferencia.');
+      ['#ows-nom', '#ows-ape', '#ows-dni', '#ows-cuil', '#ows-nac', '#ows-wa', '#ows-mail', '#ows-ter'].forEach(function (q) { var e = $(q); if (!e) return; e.disabled = bloq; var l = e.closest('label'); if (l) l.style.opacity = bloq ? '.45' : ''; });
+      [].forEach.call(host.querySelectorAll('.x-nom,.x-ape,.x-dni,.x-cuil,.x-nac,.x-wa,.x-mail,.x-talle'), function (e) { e.disabled = bloq; var l = e.closest('label'); if (l) l.style.opacity = bloq ? '.45' : ''; });
+      var tb2 = $('#ows-talle-box'); if (tb2) { tb2.style.opacity = bloq ? '.45' : ''; tb2.style.pointerEvents = bloq ? 'none' : ''; }
       $('#ows-tmonto').textContent = pr ? plata(tot) : '$0';
       var gl = '<div><span>Persona 1' + (val('#ows-nom') ? ' · ' + esc(val('#ows-nom')) : '') + (m ? ' · ' + PLANX[m] + (periodoSel() === 'medio' ? ' (medio mes)' : '') : '') + '</span><span>' + (pr ? plata(pr) : '—') + '</span></div>';
       xl.forEach(function (x, i) { gl += '<div><span>Persona ' + (i + 2) + (x.nom ? ' · ' + esc(x.nom) : '') + (x.plan ? ' · ' + PLANX[x.plan] + (x.per === 'medio' && x.plan !== 'solopileta' ? ' (medio mes)' : '') : ' · elegí su opción') + '</span><span>' + (x.plan ? plata(precioX(x)) : '—') + '</span></div>'; });
@@ -307,7 +314,7 @@
       if (md === 'solopileta') nsal = 'Esto es solo una parte de la cuota: la otra parte se paga en la secretaría del Club Sol de Mayo, según tu frecuencia de asistencia.';
       $('#ows-tsub').textContent = grupo ? 'Es el total de las ' + (1 + xl.length) + ' personas (ver el detalle arriba). En el híbrido, lo de la pileta se paga en la secretaría del Club Sol de Mayo.' : pr ? ((medioSel ? 'Medio mes' + (md === 'pileta' ? ' híbrido (aguas abiertas + pileta)' : ' de aguas abiertas') + ' (el mes completo vale ' + plata(baseSel()) + '). ' : '') + nsal) : '';
       var c2 = $('#ows-chk2'); c2.style.display = (hib && !grupo) ? '' : 'none';
-      $('#ows-chktx').innerHTML = !VERIFICAR_PAGO ? (transf ? 'Ya hice la transferencia' : 'Ya hice la transferencia<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tildá cuando ya hayas transferido') + '</small>') : transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : (hib && !grupo ? 'Verificar mi pago a OW<small>' + plata(pr || PRECIOS.socio.pileta) + ' al alias ' + ALIAS + '</small>' : 'Verificar mi transferencia<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tocá cuando ya hayas transferido') + '</small>'));
+      $('#ows-chktx').innerHTML = !VERIFICAR_PAGO ? (transf ? '<span class="ows-fire" aria-hidden="true">🔥</span>Juro ante el señor que realicé la transferencia a PROFESDEPILETA, o que el infierno me lleve' : '<span class="ows-fire" aria-hidden="true">🔥</span>Juro ante el señor que realicé la transferencia a PROFESDEPILETA, o que el infierno me lleve<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tildá cuando ya hayas transferido') + '</small>') : transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : (hib && !grupo ? 'Verificar mi pago a OW<small>' + plata(pr || PRECIOS.socio.pileta) + ' al alias ' + ALIAS + '</small>' : 'Verificar mi transferencia<small>' + (grupo ? 'por el total de ' + plata(tot) : 'tocá cuando ya hayas transferido') + '</small>'));
       chk.disabled = verificando; $('#ows-pag').disabled = transf || verificando; $('#ows-pag').parentNode.style.display = VERIFICAR_PAGO ? '' : 'none';
       $('#ows-chk2tx').innerHTML = 'Ya pagué al club SDM<small>' + (medioSel ? 'la parte de pileta, en la secretaría' : plata(PRECIOS.socio.pileta) + ' de pileta, en la secretaría') + ' (opcional: podés hacerlo después)</small>';
       c2.className = 'ows-chk' + (transf2 ? ' on' : ''); c2.setAttribute('aria-pressed', transf2 ? 'true' : 'false'); $('#ows-chk2bx').textContent = transf2 ? '✔' : '';
@@ -324,7 +331,7 @@
       var ex = xs(), solo = radio('ows-mod') === 'solopileta';
       if (grupo && !ex.length) return ['#ows-gadd', 'agregá al menos una persona más (o quitá «Pago por otros / familiares»).'];
       for (var a = 0; a < ex.length; a++) if (!ex[a].plan) return [ex[a].el, 'elegí la opción de cuota de la Persona ' + (a + 2) + '.'];
-      if (!transf) return ['#ows-chk', VERIFICAR_PAGO ? 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ', escribí quién transfiere y tocá «Verificar»: revisamos en Mercado Pago que haya llegado y recién ahí podés enviar la ficha.' : 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ' al alias y tildá «Ya hice la transferencia».'];
+      if (!transf) return ['#ows-chk', VERIFICAR_PAGO ? 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ', escribí quién transfiere y tocá «Verificar»: revisamos en Mercado Pago que haya llegado y recién ahí podés enviar la ficha.' : 'transferí ' + (grupo ? 'el total indicado' : 'la suma indicada') + ' al alias y tildá la casilla de la transferencia.'];
       var P1 = grupo ? 'la Persona 1' : 'tu';
       if (val('#ows-nom').length < 2) return ['#ows-nom', 'escribí ' + (grupo ? 'el nombre de la Persona 1.' : 'tu nombre.')];
       if (val('#ows-ape').length < 2) return ['#ows-ape', 'escribí ' + (grupo ? 'el apellido de la Persona 1.' : 'tu apellido.')];
