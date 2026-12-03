@@ -406,7 +406,7 @@
     }
 
     function pantallaPileta(p) {
-      final('<div class="ows-ok"><div class="big">' + (p.ver ? '¡PAGO VERIFICADO!' : '¡AVISO RECIBIDO!') + '</div>' +
+      final('<div class="ows-ok"><div class="big">' + (p.ver ? '¡PAGO VERIFICADO!' : (p.conf ? '¡PAGO REGISTRADO!' : '¡AVISO RECIBIDO!')) + '</div>' +
         '<p>Gracias, <b>' + esc(p.nombre.split(' ')[0]) + '</b>. ' + (p.ver ? 'Verificamos tu transferencia y anotamos' : 'Anotamos') + ' tu pago de pileta de <b>' + esc(p.mes) + (p.periodo === 'medio' ? ' (medio mes)' : '') + '</b>: <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
         '<p>Recordá que eso es <b>solo una parte</b> de la cuota: la otra parte se paga en la <b>secretaría del Club Sol de Mayo</b>, según tu frecuencia de asistencia.</p></div>' +
         '<button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
@@ -415,24 +415,24 @@
 
     function pantallaGrupo(j) {
       var ps = j.personas || [], malas = ps.filter(function (p) { return !p.ok; }), wa = (j.telefonos && j.telefonos.length ? j.telefonos : ['+54 9 2920 650486', '+54 9 2920 352579']).join(' o ');
-      final('<div class="ows-ok"><div class="big">' + (j.verificado ? '¡PAGO VERIFICADO!' : '¡INSCRIPCIÓN ENVIADA!') + '</div>' +
+      final('<div class="ows-ok"><div class="big">' + (j.verificado ? '¡PAGO VERIFICADO!' : (j.confiado ? '¡LISTO!' : '¡INSCRIPCIÓN ENVIADA!')) + '</div>' +
         '<p>Gracias. Recibimos tu transferencia por <b>' + plata(j.total) + '</b> y quedaron anotadas <b>' + (ps.length - malas.length) + ' de ' + ps.length + '</b> personas:</p>' +
         '<div class="ows-gres" style="text-align:left;margin:0 auto 12px;max-width:520px">' + ps.map(function (p) { return '<div><span>' + (p.ok ? '✔ ' : '⚠ ') + esc(p.nombre) + ' · ' + esc(p.tipo) + (p.mes ? ' · ' + esc(p.mes) : '') + (p.yaPagado ? ' (ya tenía esa cuota paga)' : '') + '</span><span>' + (p.ok ? plata(p.monto) : '—') + '</span></div>'; }).join('') + '</div>' +
         (ps.some(function (p) { return p.remera; }) ? '<p>La primera cuota de cada socio nuevo incluye la <b>remera oficial</b>: te avisamos por WhatsApp cuándo retirarla.</p>' : '') +
         (ps.some(function (p) { return p.tipo === 'Híbrido'; }) ? '<p>En el híbrido, lo correspondiente a la pileta se paga en la secretaría del <b>Club Sol de Mayo</b>.</p>' : '') +
-        (malas.length ? '<p style="color:#ffd58a;font-weight:700;">⚠ No se pudo anotar a: ' + malas.map(function (p) { return esc(p.nombre); }).join(', ') + '. Tu transferencia ya quedó registrada: escribinos a openwaterrionegro@gmail.com o por WhatsApp (' + esc(wa) + ').</p>' : (j.verificado ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: las cuotas ya quedaron activas y cada persona recibe su mail de confirmación.</p>' : '')) +
+        (malas.length ? '<p style="color:#ffd58a;font-weight:700;">⚠ No se pudo anotar a: ' + malas.map(function (p) { return esc(p.nombre); }).join(', ') + '. Tu transferencia ya quedó registrada: escribinos a openwaterrionegro@gmail.com o por WhatsApp (' + esc(wa) + ').</p>' : (j.verificado ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: las cuotas ya quedaron activas y cada persona recibe su mail de confirmación.</p>' : (j.confiado ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Las cuotas ya quedaron registradas como pagas y cada persona recibe su mail de confirmación.</p>' : ''))) +
         '</div><button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
       pan.querySelector('#ows-volver').addEventListener('click', volver);
     }
 
     function pantallaListo(p) {
       var wa = (p.tel && p.tel.length ? p.tel : ['+54 9 2920 650486', '+54 9 2920 352579']).join(' o ');
-      final('<div class="ows-ok"><div class="big">¡INSCRIPCIÓN ENVIADA!</div>' +
+      final('<div class="ows-ok"><div class="big">' + (p.conf ? '¡LISTO!' : '¡INSCRIPCIÓN ENVIADA!') + '</div>' +
         '<p>Gracias, <b>' + esc(p.nombre.split(' ')[0]) + '</b>. Tu ficha quedó guardada en la planilla de socios.</p>' +
         '<p>Cuota de <b>' + esc(p.mes) + (p.periodo === 'medio' ? ' (medio mes)' : '') + '</b> · ' + esc(p.cond === 'socio' ? 'Socio' : 'No socio') + ' · ' + esc(p.mod === 'rio' ? 'Solo aguas abiertas' : (p.mod === 'solopileta' ? 'Solo pileta' : 'Híbrido (aguas abiertas + pileta)')) + ' · <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
         (p.mod === 'pileta' ? '<p>' + (p.periodo === 'medio' ? 'El medio mes solo reduce el monto a PROFESDEPILETA: la parte de pileta la define la secretaría del <b>Club Sol de Mayo</b>.' : 'Los restantes ' + plata(PRECIOS.socio.pileta) + ' corresponden a la pileta y se pagan en la secretaría del <b>Club Sol de Mayo</b>.') + (p.pagoClub ? ' Anotamos que ya pagaste en el club.' : ' Cuando pagues en el club, la secretaría te lo confirma.') + '</p>' : (p.mod !== 'rio' ? '<p>El saldo restante de la cuota se arregla con el <b>Club Sol de Mayo</b> en secretaría, según tu frecuencia de asistencia.</p>' : '')) +
         (p.remera ? '<p>Tu primera cuota incluye la <b>remera oficial</b>' + (p.talle ? ' (talle <b>' + esc(p.talle) + '</b>)' : '') + ': te avisamos por WhatsApp cuándo retirarla.</p>' : '') +
-        (p.ver ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: tu cuota ya quedó activa y te llega un mail de confirmación.</p></div>' : '<p style="font-size:14.5px;color:#cfe4ee;">Controlamos tu transferencia y te llega un mail cuando tu cuota queda activa. Para agilizarlo, podés mandarnos el comprobante por WhatsApp (' + esc(wa) + ') con tu nombre y DNI.</p></div>') +
+        (p.ver ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: tu cuota ya quedó activa y te llega un mail de confirmación.</p></div>' : (p.conf ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu cuota quedó registrada como paga y tu inscripción está activa. Te llega un mail de confirmación.</p></div>' : '<p style="font-size:14.5px;color:#cfe4ee;">Controlamos tu transferencia y te llega un mail cuando tu cuota queda activa. Para agilizarlo, podés mandarnos el comprobante por WhatsApp (' + esc(wa) + ') con tu nombre y DNI.</p></div>')) +
         '<button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
       pan.querySelector('#ows-volver').addEventListener('click', volver);
     }
@@ -463,7 +463,7 @@
         post(dp).then(function (j) {
           enviando = false; refrescar();
           if (!j || !j.ok) return error((j && j.error) || 'No se pudo enviar el aviso. Probá de nuevo en un rato o escribinos a openwaterrionegro@gmail.com.');
-          pantallaPileta({ver: !!j.verificado, nombre: dp.nombre + ' ' + dp.apellido, mes: j.mes, periodo: dp.periodo, monto: j.monto || precioSel(), alias: j.alias || ALIAS});
+          pantallaPileta({ver: !!j.verificado, conf: !!j.confiado, nombre: dp.nombre + ' ' + dp.apellido, mes: j.mes, periodo: dp.periodo, monto: j.monto || precioSel(), alias: j.alias || ALIAS});
           try { host.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
         }).catch(function () { enviando = false; refrescar(); error('No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'); });
         return;
@@ -474,7 +474,7 @@
         enviando = false; go.textContent = 'INSCRIBIRME'; refrescar();
         if (!j || !j.ok) return error((j && j.error) || 'No se pudo enviar la ficha. Probá de nuevo en un rato o escribinos a openwaterrionegro@gmail.com.');
         if (j.yaPagado) return ya(j);
-        pantallaListo({ver: !!j.verificado, periodo: datos.periodo, monto: precioSel(), nombre: datos.nombre + ' ' + datos.apellido, mes: j.mes, remera: !!j.remera, cond: datos.condicion, mod: datos.modalidad, pagoClub: !!datos.pagoClub, talle: datos.talle, alias: j.alias || ALIAS, tel: j.telefonos || []});
+        pantallaListo({ver: !!j.verificado, conf: !!j.confiado, periodo: datos.periodo, monto: precioSel(), nombre: datos.nombre + ' ' + datos.apellido, mes: j.mes, remera: !!j.remera, cond: datos.condicion, mod: datos.modalidad, pagoClub: !!datos.pagoClub, talle: datos.talle, alias: j.alias || ALIAS, tel: j.telefonos || []});
         try { host.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
       }).catch(function () {
         enviando = false; go.textContent = 'INSCRIBIRME'; refrescar();
