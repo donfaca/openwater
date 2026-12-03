@@ -62,6 +62,11 @@
     '.ows-planes label.ows-s:hover span{border-color:#2d9d5f}' +
     '.ows-planes label.ows-s input:checked+span{background:#b7e4c7;border-color:#14633a;box-shadow:0 0 0 3px #14633a;color:#0b3d20}' +
     '.ows-planes label.ows-s input:checked+span em{color:#14633a}.ows-planes label.ows-s input:checked+span b{color:#0b3d20}.ows-planes label.ows-s input:checked+span small{color:#1f4a31}' +
+    '.ows-planes label.ows-y span{background:#fff3bf;border-color:#f2c230;color:#4a3b00}' +
+    '.ows-planes label.ows-y em{color:#8a6a00}.ows-planes label.ows-y b{color:#4a3b00}.ows-planes label.ows-y small{color:#6b5500}' +
+    '.ows-planes label.ows-y:hover span{border-color:#d9a400}' +
+    '.ows-planes label.ows-y input:checked+span{background:#ffe066;border-color:#8a6a00;box-shadow:0 0 0 3px #8a6a00;color:#4a3b00}' +
+    '.ows-planes label.ows-y input:checked+span em{color:#6b5500}.ows-planes label.ows-y input:checked+span b{color:#3a2d00}.ows-planes label.ows-y input:checked+span small{color:#4a3b00}' +
     '.ows-planes label.ows-n span{background:#a94a0e;border-color:#d9742c;color:#fff}' +
     '.ows-planes label.ows-n em{color:#ffd9b8}.ows-planes label.ows-n b{color:#fff}.ows-planes label.ows-n small{color:#fff0e0}' +
     '.ows-planes label.ows-n:hover span{border-color:#ffb27a}' +
@@ -147,7 +152,7 @@
       '<div class="ows-g">' +
       '<div class="ows-f full">Elegí tu opción de cuota <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(tocá la que quieras)</span><div class="ows-planes" id="ows-planes">' +
       '<div class="ows-gh ows-gs">SOCIO <i>· Con remera de regalo en aguas abiertas e híbrido (pagando el mes completo)</i></div>' +
-      '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:solopileta"><span><strong>Solo pileta</strong><b>' + plata(PRECIOS.socio.solopileta) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.solopileta) + ' (igual)</small></span></label>' +
+      '<label class="ows-s ows-y"><input type="radio" name="ows-plan" value="socio:solopileta"><span><strong>Solo pileta</strong><b>' + plata(PRECIOS.socio.solopileta) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.solopileta) + ' (igual)</small><small class="md">No implica ser socio de OW</small></span></label>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:rio"><span><strong>Solo aguas abiertas</strong><b>' + plata(PRECIOS.socio.rio) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.rio) + '</small></span></label>' +
       '<label class="ows-s"><input type="radio" name="ows-plan" value="socio:pileta"><span><strong>Híbrido: aguas abiertas + pileta</strong><b>' + plata(PRECIOS.socio.pileta) + '</b><small>por mes, al alias</small><small class="md">o medio mes: ' + plata(MEDIO.pileta) + '</small></span></label>' +
       '</div><div class="ows-pnote" style="text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:8px">Solo aguas abiertas se abona completo al alias. En <b>Solo pileta</b> y en <b>Híbrido</b> transferís al alias el monto indicado y el saldo restante de la cuota se arregla con el Club Sol de Mayo en secretaría, según tu frecuencia de asistencia.</div></div>' +
