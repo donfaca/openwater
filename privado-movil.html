@@ -387,11 +387,26 @@
             </select>
           </label>
           <button onClick="{{ paCargar }}" style="background:transparent;color:#7dd3fc;border:1px solid #38bdf8;border-radius:9px;padding:11px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">↻ Actualizar</button>
+          <button onClick="{{ paRevisar }}" style="background:#009ee3;color:#fff;border:0;border-radius:9px;padding:12px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">🔄 Revisar Mercado Pago</button>
           <button onClick="{{ paAbrirForm }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:9px;padding:12px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">＋ Agregar pago a mano</button>
           <button onClick="{{ paExcel }}" style="background:#86efac;color:#052e16;border:0;border-radius:9px;padding:12px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">⬇ Descargar Excel</button>
           <button onClick="{{ paPlanilla }}" style="background:transparent;color:#c9a24d;border:1px solid #c9a24d;border-radius:9px;padding:11px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Abrir planilla ↗</button>
         </div>
         <div style="color:#ffd58a;font-weight:600;margin:12px 0 8px;min-height:20px;">{{ paMsg }}</div>
+        <sc-if value="{{ paHayIng }}" hint-placeholder-val="{{ false }}">
+        <div style="border:1px solid #009ee3;background:#082a40;border-radius:12px;padding:14px 16px;margin:0 0 16px;">
+          <div style="font:800 15px 'Barlow',sans-serif;color:#7dd3fc;margin-bottom:4px;">Ingresos de Mercado Pago sin asignar</div>
+          <div style="color:#a9c6d6;font-size:13px;margin-bottom:10px;">Llegó plata al alias pero no pude emparejarla sola con un solo aviso de pago. Revisá y cargala a mano.</div>
+          <sc-for list="{{ paIngresos }}" as="i" hint-placeholder-count="0">
+          <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border-top:1px solid #16455f;padding:9px 0;">
+            <div style="min-width:120px;color:#a9c6d6;font-size:12px;">{{ i.fecha }}</div>
+            <div style="font-weight:800;font-size:15px;">{{ i.monto }}</div>
+            <div style="flex:1;min-width:200px;font-size:13px;"><div>{{ i.asunto }}</div><div style="color:#ffd58a;font-size:12px;">{{ i.estado }} · {{ i.nota }}</div></div>
+            <button onClick="{{ i.cargar }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:7px;padding:7px 12px;font:800 12px 'Barlow',sans-serif;cursor:pointer;">Cargar como pago</button>
+          </div>
+          </sc-for>
+        </div>
+        </sc-if>
         <sc-if value="{{ paAbierto }}" hint-placeholder-val="{{ false }}">
         <div style="margin:4px 0 14px;background:#0f3550;border:1px solid #c9a24d;border-radius:12px;padding:16px;">
           <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;color:#c9a24d;">AGREGAR UN PAGO A MANO</div>
@@ -450,7 +465,7 @@
                 <tr style="border-top:1px solid #16455f;">
                   <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="0"><td style="padding:8px 12px;{{ c.st }}">{{ c.v }}</td></sc-for>
                   <td style="padding:8px 12px;white-space:nowrap;"><sc-if value="{{ r.puedeAcreditar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.acreditar }}" style="background:#86efac;color:#052e16;border:0;border-radius:7px;padding:6px 12px;font:800 12px 'Barlow',sans-serif;cursor:pointer;">✔ Marcar pagado</button></sc-if><sc-if value="{{ r.puedeDesmarcar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.desmarcar }}" style="background:transparent;color:#a9c6d6;border:1px solid #3b5a6b;border-radius:7px;padding:5px 10px;font:800 12px 'Barlow',sans-serif;cursor:pointer;">↩ Desmarcar</button></sc-if></td>
-                  <td style="padding:8px 12px;"><sc-if value="{{ r.puedeBorrar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.borrar }}" style="background:transparent;color:#ff9a90;border:1px solid #ff9a90;border-radius:7px;padding:5px 10px;font:800 12px 'Barlow',sans-serif;cursor:pointer;">Borrar</button></sc-if></td>
+                  <td style="padding:8px 12px;"><sc-if value="{{ r.puedeBorrar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ r.borrar }}" style="background:transparent;color:#ff9a90;border:1px solid #ff9a90;border-radius:7px;padding:5px 10px;font:800 12px 'Barlow',sans-serif;cursor:pointer;">Eliminar</button></sc-if></td>
                 </tr>
               </sc-for>
             </tbody>
@@ -468,7 +483,7 @@ class Component extends DCLogic {
   static T5_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHgr5X2OhmL9Vc2B1WRXMK2iMLp2DV0PJObVQVLEX4r0VTRCA-2iMElq_nyChlInVVWMWfiTD717vz/pub?output=csv';
   static ET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM0m6la5kw-CtnL6Xe5Yy2GMFJyrTAq2GQzCR24maohzwDsNwfXllU_Q1wOX2941TIi8Qr36jjolXp/pub?output=csv';
   static T10_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsvrGuJociaZAOtCQ9KvpIlmHTJ4vqH2YKbAIyuE6czWurUH1NDnBhXmNTtwAYoL0hwTJEmapelsrm/pub?output=csv';
-  state = { paAbierto: false, paFMsg: '', paF: null, paList: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
+  state = { paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
   componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} }
   norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
   tsec(v) {
@@ -668,14 +683,22 @@ class Component extends DCLogic {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'socios-open-water.csv'; a.click();
     }
   };
-  paCargar = () => {
-    this.setState({ paMsg: 'Leyendo los pagos al alias…' });
+  paCargar = (aviso) => {
+    this.setState({ paMsg: typeof aviso === 'string' ? aviso : 'Leyendo los pagos al alias…' });
     this.post({ accion: 'pagosAlias' }).then(r => {
       if (!r.ok) throw new Error(r.error || 'error');
-      this.setState({ paList: r.pagos, paPlanilla: r.planilla, paAcre: r.totalAcreditado, paPend: r.totalPorConfirmar, paMsg: r.pagos.length ? '' : 'Todavía no hay pagos al alias.' });
+      this.setState({ paList: r.pagos, paIng: r.ingresos || [], paPlanilla: r.planilla, paAcre: r.totalAcreditado, paPend: r.totalPorConfirmar, paMsg: typeof aviso === 'string' ? aviso : (r.pagos.length ? '' : 'Todavía no hay pagos al alias.') });
     }).catch(err => this.setState({ paMsg: 'No se pudo leer la lista: ' + (err && err.message ? err.message : err) + '. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
   };
-  paAbrirForm = () => this.setState({ paAbierto: true, paFMsg: '', paF: { n: '', nombre: '', apellido: '', modo: '', monto: '', mes: '2026-12', periodo: 'mes', estado: 'Acreditado', nota: '' } });
+  paAbrirForm = () => this.setState({ paAbierto: true, paFMsg: '', paF: { n: '', nombre: '', apellido: '', modo: '', monto: '', mes: '2026-12', periodo: 'mes', estado: 'Acreditado', nota: '', ingreso: '' } });
+  paCargarIngreso = (i) => this.setState({ paAbierto: true, paFMsg: 'Completá el nombre, apellido y modo (o el N° de socio) de quien pagó.', paF: { n: '', nombre: '', apellido: '', modo: '', monto: String(i.monto), mes: '2026-12', periodo: 'mes', estado: 'Acreditado', nota: ('MP: ' + i.asunto).slice(0, 190), ingreso: i.id } });
+  paRevisar = () => {
+    this.setState({ paMsg: 'Revisando los mails de Mercado Pago…' });
+    this.post({ accion: 'revisarIngresos' }).then(r => {
+      if (!r.ok) { this.setState({ paMsg: r.error || 'No se pudo revisar.' }); return; }
+      this.paCargar(r.mensaje);
+    }).catch(() => this.setState({ paMsg: 'No se pudo revisar. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
+  };
   paGuardarManual = () => {
     const f = this.state.paF, monto = Number(f.monto);
     if (!(monto > 0)) { this.setState({ paFMsg: 'Poné el monto.' }); return; }
@@ -696,8 +719,10 @@ class Component extends DCLogic {
     }).catch(() => this.setState({ paMsg: 'No se pudo cambiar. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
   };
   paBorrar = x => {
-    if (!window.confirm('¿Borrar el pago a mano de ' + (x.nombre + ' ' + x.apellido).trim() + ' (' + x.mes + ')?')) return;
-    this.post({ accion: 'pagoAliasBorrar', id: x.id }).then(r => { this.setState({ paMsg: r.ok ? 'Pago borrado.' : (r.error || 'No se pudo borrar.') }); if (r.ok) this.paCargar(); }).catch(() => this.setState({ paMsg: 'No se pudo borrar.' }));
+    const quien = (x.nombre + ' ' + x.apellido).trim() + ' (' + x.mes + ', ' + '$' + Number(x.monto || 0).toLocaleString('es-AR') + ')';
+    const txt = x.estado === 'Acreditado' ? 'Este pago figura como ACREDITADO.\n¿Eliminar igual el pago de ' + quien + '?\nNo se puede deshacer.' : '¿Eliminar el aviso de pago de ' + quien + '?\nUsalo cuando la plata no llegó. No se puede deshacer.';
+    if (!window.confirm(txt)) return;
+    this.post({ accion: 'pagoAliasBorrar', origen: x.origen, id: x.id, dni: x.dni, mes: x.origen === 'Socio' ? x.mesClave : (x.origen === 'Solo pileta' ? x.mesClave : x.mes), fila: x.fila, nombre: x.nombre, apellido: x.apellido }).then(r => { this.setState({ paMsg: r.ok ? 'Pago eliminado.' : (r.error || 'No se pudo eliminar.') }); if (r.ok) this.paCargar(r.ok ? 'Pago eliminado.' : undefined); }).catch(() => this.setState({ paMsg: 'No se pudo eliminar. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
   };
   paFiltrados() {
     const s = this.state, q = this.norm(s.paQ), f = s.paEst;
@@ -930,8 +955,8 @@ class Component extends DCLogic {
       paPlanilla: () => { if (s.paPlanilla) window.open(s.paPlanilla, '_blank'); else this.setState({ paMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
       paAbierto: !!s.paAbierto, paAbrirForm: this.paAbrirForm, paCerrarForm: () => this.setState({ paAbierto: false, paFMsg: '' }), paGuardarManual: this.paGuardarManual, paFMsg: s.paFMsg,
       ...Object.fromEntries(['n', 'nombre', 'apellido', 'modo', 'monto', 'mes', 'periodo', 'estado', 'nota'].flatMap(k => [['pf_' + k, s.paF ? s.paF[k] : ''], ['onPf_' + k, e => this.setState({ paF: Object.assign({}, this.state.paF, { [k]: e.target.value }) })]])),
-      paCant: (s.paList || []).length, paTotAcre: '$' + Number(s.paAcre || 0).toLocaleString('es-AR'), paTotPend: '$' + Number(s.paPend || 0).toLocaleString('es-AR'),
-      paTablas: [{ heads: ['N° de socio', 'Nombre', 'Apellido', 'Modo', 'Monto', 'Mes', 'Estado', 'Control de pago', ''], rows: this.paFiltrados().map(x => ({ puedeAcreditar: x.estado === 'Por confirmar', acreditar: () => this.paEstado(x, 'Acreditado'), puedeDesmarcar: x.estado === 'Acreditado' && x.origen !== 'Socio', desmarcar: () => this.paEstado(x, 'Por confirmar'), puedeBorrar: !!x.id, borrar: () => this.paBorrar(x), cells: [{ v: x.n || '— (Solo pileta)', st: x.n ? 'font-weight:700;' : 'color:#a9c6d6;' }, { v: x.nombre, st: 'font-weight:700;' }, { v: x.apellido, st: 'font-weight:700;' }, { v: x.modo }, { v: '$' + Number(x.monto || 0).toLocaleString('es-AR'), st: 'font-weight:700;' }, { v: x.mes }, { v: x.estado + (x.origen === 'Manual' ? ' · a mano' : ''), st: x.estado === 'Acreditado' ? 'color:#86efac;font-weight:700;' : 'color:#ffd58a;font-weight:700;' }] })) }],
+      paRevisar: this.paRevisar, paHayIng: (s.paIng || []).length > 0, paIngresos: (s.paIng || []).map(i => ({ fecha: i.fecha, asunto: i.asunto, estado: i.estado, nota: i.nota, monto: '$' + Number(i.monto || 0).toLocaleString('es-AR'), cargar: () => this.paCargarIngreso(i) })), paCant: (s.paList || []).length, paTotAcre: '$' + Number(s.paAcre || 0).toLocaleString('es-AR'), paTotPend: '$' + Number(s.paPend || 0).toLocaleString('es-AR'),
+      paTablas: [{ heads: ['N° de socio', 'Nombre', 'Apellido', 'Modo', 'Monto', 'Mes', 'Estado', 'Control de pago', ''], rows: this.paFiltrados().map(x => ({ puedeAcreditar: x.estado === 'Por confirmar', acreditar: () => this.paEstado(x, 'Acreditado'), puedeDesmarcar: x.estado === 'Acreditado' && x.origen !== 'Socio', desmarcar: () => this.paEstado(x, 'Por confirmar'), puedeBorrar: !(x.origen === 'Socio' && x.estado === 'Acreditado'), borrar: () => this.paBorrar(x), cells: [{ v: x.n || '— (Solo pileta)', st: x.n ? 'font-weight:700;' : 'color:#a9c6d6;' }, { v: x.nombre, st: 'font-weight:700;' }, { v: x.apellido, st: 'font-weight:700;' }, { v: x.modo }, { v: '$' + Number(x.monto || 0).toLocaleString('es-AR'), st: 'font-weight:700;' }, { v: x.mes }, { v: x.estado + (x.origen === 'Manual' ? ' · a mano' : ''), st: x.estado === 'Acreditado' ? 'color:#86efac;font-weight:700;' : 'color:#ffd58a;font-weight:700;' }] })) }],
       verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       verSummerBtn: () => this.setState({ seccion: 'summer' }), verEclipseBtn: () => this.setState({ seccion: 'eclipse' }),
       stSummer: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
