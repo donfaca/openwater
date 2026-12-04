@@ -192,14 +192,14 @@
       '<button type="button" class="ows-chk" id="ows-chk" aria-pressed="false"><span class="bx" id="ows-chkbx"></span><span id="ows-chktx">Verificar mi transferencia</span></button><div class="ows-vmsg" id="ows-vmsg" role="status"></div>' +
       '<button type="button" class="ows-chk" id="ows-chk2" aria-pressed="false" style="display:none"><span class="bx" id="ows-chk2bx"></span><span id="ows-chk2tx"></span></button></div>' +
       '</div></div>' +
-      '<div class="ows-f full" id="ows-solop" style="display:none;text-transform:none;letter-spacing:0;font-weight:500;font-size:15px;line-height:1.5;color:#eaf3f8;background:rgba(27,204,206,.10);border:1px solid #1BCCCE;border-radius:12px;padding:12px 14px"><span><b>Solo pileta:</b> lo que transferís al alias <b>PROFESDEPILETA</b> es solo una parte de la cuota. La otra parte se paga en la <b>secretaría del Club Sol de Mayo</b>, según tu frecuencia de asistencia. Acá solo te pedimos tu nombre, apellido y el mes que pagás.</span></span></div>' +
+      '<div class="ows-f full" id="ows-solop" style="display:none;text-transform:none;letter-spacing:0;font-weight:500;font-size:15px;line-height:1.5;color:#eaf3f8;background:rgba(27,204,206,.10);border:1px solid #1BCCCE;border-radius:12px;padding:12px 14px"><span><b>Solo pileta:</b> lo que transferís al alias <b>PROFESDEPILETA</b> es solo una parte de la cuota. La otra parte se paga en la <b>secretaría del Club Sol de Mayo</b>, según tu frecuencia de asistencia. Acá solo te pedimos tu nombre, apellido, WhatsApp y el mes que pagás.</span></span></div>' +
       '<div class="ows-f full" style="text-transform:none;letter-spacing:0;font-weight:700;color:#eaf3f8;font-size:15px;margin-top:6px;"><span id="ows-fh1">Ahora completá tu ficha:</span><span id="ows-fh2" style="display:block;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:3px">Estos datos se piden exclusivamente para la cobertura del seguro de Open Water (aguas abiertas e híbrido).</span></div>' +
       '<label class="ows-f">Nombre<input type="text" id="ows-nom" autocomplete="given-name" maxlength="60" placeholder="Tu nombre"></label>' +
       '<label class="ows-f">Apellido<input type="text" id="ows-ape" autocomplete="family-name" maxlength="60" placeholder="Tu apellido"></label>' +
       '<label class="ows-f ows-fi">DNI<input type="text" id="ows-dni" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Solo números"></label>' +
       '<label class="ows-f ows-fi">CUIL<input type="text" id="ows-cuil" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="11 números (con o sin guiones)"></label>' +
       '<label class="ows-f ows-fi">Fecha de nacimiento<input type="date" id="ows-nac" min="1920-01-01" max="' + hoy() + '"><span class="ows-edad" id="ows-edad"></span></label>' +
-      '<label class="ows-f ows-fi">WhatsApp<input type="tel" id="ows-wa" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 2920 123456 (sin 0 ni 15)"></label>' +
+      '<label class="ows-f">WhatsApp<input type="tel" id="ows-wa" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 2920 123456 (sin 0 ni 15)"></label>' +
       '<label class="ows-f full ows-fi">Email<input type="email" id="ows-mail" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com"></label>' +
       '<div class="ows-f full" id="ows-talle-box" style="display:none">Talle de remera <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(obligatorio · regalo en la primera cuota, pagando el mes completo)</span><div class="ows-ch" id="ows-talles">' + talles + '</div></div>' +
       '<div class="ows-f full ows-fi ows-ft"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
@@ -250,7 +250,7 @@
         '<label class="ows-f x-fi">DNI<input type="text" class="x-dni" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Solo números"></label>' +
         '<label class="ows-f x-fi">CUIL<input type="text" class="x-cuil" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="11 números"></label>' +
         '<label class="ows-f x-fi">Fecha de nacimiento<input type="date" class="x-nac" min="1920-01-01" max="' + hoy() + '"></label>' +
-        '<label class="ows-f x-fi">WhatsApp<input type="tel" class="x-wa" inputmode="tel" maxlength="20" autocomplete="off" placeholder="Ej: 2920 123456"></label>' +
+        '<label class="ows-f">WhatsApp<input type="tel" class="x-wa" inputmode="tel" maxlength="20" autocomplete="off" placeholder="Ej: 2920 123456"></label>' +
         '<label class="ows-f full x-fi">Email<input type="email" class="x-mail" maxlength="120" autocomplete="off" placeholder="correo@gmail.com"></label>' +
         '<label class="ows-f full x-tw" style="display:none">Talle de remera<select class="x-talle"><option value="">Elegí el talle…</option>' + tl + '</select></label>' +
         '</div><div class="ows-xm x-monto"></div></div>';
@@ -290,7 +290,7 @@
       $('#ows-perbox').style.display = solo ? 'none' : '';
       var hib = (m === 'pileta');
       var f1 = solo ? 'Completá tus datos:' : 'Ahora completá tu ficha:'; $('#ows-fh1').textContent = grupo ? 'Persona 1 · ' + f1.charAt(0).toLowerCase() + f1.slice(1) : f1;
-      $('#ows-fh2').textContent = solo ? 'Solo para identificar tu pago de pileta.' : 'Estos datos se piden exclusivamente para la cobertura del seguro de Open Water (aguas abiertas e híbrido).';
+      $('#ows-fh2').textContent = solo ? 'Para identificar tu pago de pileta y poder contactarte por WhatsApp.' : 'Estos datos se piden exclusivamente para la cobertura del seguro de Open Water (aguas abiertas e híbrido).';
       if (!enviando) go.textContent = grupo ? 'INSCRIBIR A LAS ' + (1 + xl.length) + ' PERSONAS' : (solo ? 'AVISAR MI PAGO' : 'INSCRIBIRME');
       tb.style.display = (c === 'socio' && !medioSel && !solo) ? '' : 'none';
       $('#ows-nrem').style.display = (c === 'socio' && medioSel && !solo) ? 'block' : 'none';
@@ -335,12 +335,12 @@
       var P1 = grupo ? 'la Persona 1' : 'tu';
       if (val('#ows-nom').length < 2) return ['#ows-nom', 'escribí ' + (grupo ? 'el nombre de la Persona 1.' : 'tu nombre.')];
       if (val('#ows-ape').length < 2) return ['#ows-ape', 'escribí ' + (grupo ? 'el apellido de la Persona 1.' : 'tu apellido.')];
+      if (val('#ows-wa').replace(/\D/g, '').length < 8) return ['#ows-wa', 'revisá el WhatsApp' + (grupo ? ' de la Persona 1' : '') + ': con característica, sin 0 ni 15.'];
       if (!solo) {
         if (val('#ows-dni').replace(/\D/g, '').length < 6) return ['#ows-dni', 'revisá el DNI ' + (grupo ? 'de la Persona 1' : '') + ' (solo números).'];
         if (val('#ows-cuil').replace(/\D/g, '').length !== 11) return ['#ows-cuil', 'revisá el CUIL ' + (grupo ? 'de la Persona 1' : '') + ': tiene 11 números.'];
         var n = $('#ows-nac').value;
         if (!/^\d{4}-\d{2}-\d{2}$/.test(n) || n > hoy() || n < '1920-01-01') return ['#ows-nac', 'completá la fecha de nacimiento ' + (grupo ? 'de la Persona 1.' : '.')];
-        if (val('#ows-wa').replace(/\D/g, '').length < 8) return ['#ows-wa', 'revisá el WhatsApp ' + (grupo ? 'de la Persona 1' : '') + ': con característica, sin 0 ni 15.'];
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('#ows-mail'))) return ['#ows-mail', 'revisá el email ' + (grupo ? 'de la Persona 1.' : '.')];
         if (radio('ows-cond') === 'socio' && periodoSel() !== 'medio' && !radio('ows-talle')) return ['#ows-talles', 'elegí el talle de remera' + (grupo ? ' de la Persona 1.' : '.')];
       }
@@ -348,11 +348,11 @@
         var x = ex[k], q = 'la Persona ' + (k + 2) + ': ';
         if (x.nom.length < 2) return [x.el, q + 'falta el nombre.'];
         if (x.ape.length < 2) return [x.el, q + 'falta el apellido.'];
+        if (x.wa.replace(/\D/g, '').length < 8) return [x.el, q + 'revisá el WhatsApp (con característica, sin 0 ni 15).'];
         if (x.plan === 'solopileta') continue;
         if (x.dni.length < 6) return [x.el, q + 'revisá el DNI (solo números).'];
         if (x.cuil.length !== 11) return [x.el, q + 'revisá el CUIL: tiene 11 números.'];
         if (!/^\d{4}-\d{2}-\d{2}$/.test(x.nac) || x.nac > hoy() || x.nac < '1920-01-01') return [x.el, q + 'completá la fecha de nacimiento.'];
-        if (x.wa.replace(/\D/g, '').length < 8) return [x.el, q + 'revisá el WhatsApp (con característica, sin 0 ni 15).'];
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.mail)) return [x.el, q + 'revisá el email.'];
         if (x.per !== 'medio' && !x.talle) return [x.el, q + 'elegí el talle de remera.'];
       }
@@ -446,8 +446,8 @@
       if (f) { refrescar(); return; }
       out.innerHTML = '';
       if (grupo) {
-        var it1 = radio('ows-mod') === 'solopileta' ? {tipo: 'solopileta', nombre: val('#ows-nom'), apellido: val('#ows-ape')} : {tipo: 'alta', nombre: val('#ows-nom'), apellido: val('#ows-ape'), dni: val('#ows-dni').replace(/\D/g, ''), cuil: val('#ows-cuil').replace(/\D/g, ''), nacimiento: $('#ows-nac').value, whatsapp: val('#ows-wa'), email: val('#ows-mail'), modalidad: radio('ows-mod'), periodo: periodoSel(), talle: periodoSel() === 'medio' ? '' : radio('ows-talle')};
-        var its = [it1].concat(xs().map(function (x) { return x.plan === 'solopileta' ? {tipo: 'solopileta', nombre: x.nom, apellido: x.ape} : {tipo: 'alta', nombre: x.nom, apellido: x.ape, dni: x.dni, cuil: x.cuil, nacimiento: x.nac, whatsapp: x.wa, email: x.mail, modalidad: x.plan, periodo: x.per, talle: x.per === 'medio' ? '' : x.talle}; }));
+        var it1 = radio('ows-mod') === 'solopileta' ? {tipo: 'solopileta', nombre: val('#ows-nom'), apellido: val('#ows-ape'), whatsapp: val('#ows-wa')} : {tipo: 'alta', nombre: val('#ows-nom'), apellido: val('#ows-ape'), dni: val('#ows-dni').replace(/\D/g, ''), cuil: val('#ows-cuil').replace(/\D/g, ''), nacimiento: $('#ows-nac').value, whatsapp: val('#ows-wa'), email: val('#ows-mail'), modalidad: radio('ows-mod'), periodo: periodoSel(), talle: periodoSel() === 'medio' ? '' : radio('ows-talle')};
+        var its = [it1].concat(xs().map(function (x) { return x.plan === 'solopileta' ? {tipo: 'solopileta', nombre: x.nom, apellido: x.ape, whatsapp: x.wa} : {tipo: 'alta', nombre: x.nom, apellido: x.ape, dni: x.dni, cuil: x.cuil, nacimiento: x.nac, whatsapp: x.wa, email: x.mail, modalidad: x.plan, periodo: x.per, talle: x.per === 'medio' ? '' : x.talle}; }));
         enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
         post({accion: 'socioGrupo', ingreso: vid, mes: $('#ows-mes').value, items: its}).then(function (j) {
           enviando = false; refrescar();
@@ -458,7 +458,7 @@
         return;
       }
       if (radio('ows-mod') === 'solopileta') {
-        var dp = {accion: 'socioPileta', periodo: periodoSel(), transferido: true, ingreso: vid, nombre: val('#ows-nom'), apellido: val('#ows-ape'), mes: $('#ows-mes').value};
+        var dp = {accion: 'socioPileta', periodo: periodoSel(), transferido: true, ingreso: vid, nombre: val('#ows-nom'), apellido: val('#ows-ape'), whatsapp: val('#ows-wa'), mes: $('#ows-mes').value};
         enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
         post(dp).then(function (j) {
           enviando = false; refrescar();
