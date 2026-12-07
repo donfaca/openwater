@@ -38,6 +38,16 @@ li .n{font-size:1.5rem;font-weight:800;min-width:72px}
 li .t{flex:1;color:#cfe3f1}
 li .st{font-size:.78rem}
 li button{border:0;background:#33141a;color:#ffb4b4;border-radius:8px;padding:8px 10px;font-weight:700}
+.falta{margin:10px 0 0;background:#0d2536;border:1px solid #234a66;border-radius:14px;padding:10px 14px;text-align:center}
+.falta .fl{letter-spacing:.14em;font-size:.78rem;color:#9bb6c9;text-transform:uppercase;font-weight:700}
+.falta .fn{font-size:3.6rem;font-weight:900;color:#c9a24d;line-height:1.05;font-variant-numeric:tabular-nums}
+.falta.listo .fn{color:#4ade80}
+.falta .fs{font-size:.92rem;color:#cfe3f1;margin-top:2px}
+.falta .fa{font-size:.8rem;color:#ffd58a;margin-top:4px}
+.falta .fb{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.falta .fb button{border:1px solid #234a66;background:#17344a;color:#cfe3f1;border-radius:10px;padding:8px 12px;font-size:.85rem;font-weight:700}
+.falta details{margin-top:8px;text-align:left}.falta summary{color:#9bb6c9;font-size:.82rem;cursor:pointer}
+.falta .tm{display:flex;gap:8px;margin-top:6px}.falta .tm input{padding:10px;font-size:1rem}
 .msg{min-height:1.3em;color:#ffb4b4;margin:8px 0}
 .hint{color:#9bb6c9;font-size:.85rem;line-height:1.4}
 </style>
@@ -57,6 +67,19 @@ li button{border:0;background:#33141a;color:#ffb4b4;border-radius:8px;padding:8p
   <div class="row" style="margin:10px 0 0;justify-content:space-between">
     <span class="pill" id="estado">Cámara apagada</span>
     <span class="pill" id="pend">Sin copiar a Drive: 0</span>
+  </div>
+
+  <div class="falta" id="falta">
+    <div class="fl">Faltan llegar a la meta</div>
+    <div class="fn" id="fnum">–</div>
+    <div class="fs" id="fsub">Leyendo la lista de inscriptos…</div>
+    <div class="fa" id="faviso"></div>
+    <div class="hint" id="fcon" style="margin-top:4px"></div>
+    <div class="fb"><button id="finsc" type="button">↻ Actualizar lista de inscriptos</button></div>
+    <details><summary>Corregir el total de la largada</summary>
+      <div class="hint" style="margin-top:6px">Por defecto el total son los inscriptos de esta prueba que no figuran como «no se presentó». Si largaron más o menos, escribí cuántos se tiraron al agua (vacío = volver a la lista).</div>
+      <div class="tm"><input id="totman" type="number" inputmode="numeric" placeholder="Total que largó"><button class="btn" id="totok" type="button" style="flex:0 0 auto">Guardar</button></div>
+    </details>
   </div>
 
   <div class="row" style="margin:8px 0 0;flex-wrap:nowrap">
@@ -113,7 +136,7 @@ const API = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5
 const $ = s => document.querySelector(s);
 const ls = { get(k,d){ try{ const v = localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 /*CFG*/
-const CFG = {ev:'summer', pruebas:['5','10'], nom:{'5':'5K','10':'10K'}, pref:'OW27', arch:'lectura-summer-2027', hoja:{'5':'Tiempos 5K','10':'Tiempos 10K'}, k:'owc', pl:'Llegada '};
+const CFG = {ev:'summer', pruebas:['5','10'], nom:{'5':'5K','10':'10K'}, pref:'OW27', arch:'lectura-summer-2027', hoja:{'5':'Tiempos 5K','10':'Tiempos 10K'}, k:'owc', pl:'Llegada ', insc:'https://docs.google.com/spreadsheets/d/e/2PACX-1vT507x3wpH4DTq6hUT-PkeI9P-dIe8aZXYMh0qVvM-f6SVKzeRbWpZRAGriHov5GozZLHNvZ_DA2fXp/pub?output=csv', ipr:{'5':'5K','10':'10K'}};
 /*/CFG*/
 const NOM = pr => CFG.nom[pr] || pr;
 let clave = '', prueba = ls.get(CFG.k+'-prueba', CFG.pruebas[0]); if(CFG.pruebas.indexOf(prueba)<0) prueba = CFG.pruebas[0];
@@ -137,12 +160,12 @@ function entrar(){
 }
 function ok(){ try{ sessionStorage.setItem('owc-clave', clave); localStorage.setItem('ow-crono-ok', JSON.stringify({t:Date.now(), c:clave})); }catch(e){} abrir(); }
 $('#entrar').onclick = entrar; $('#clave').addEventListener('keydown',e=>{ if(e.key==='Enter') entrar(); });
-function abrir(){ $('#gate').style.display='none'; $('#app').style.display='block'; marcarPrueba(); render(); }
+function abrir(){ $('#gate').style.display='none'; $('#app').style.display='block'; marcarPrueba(); render(); leerInsc(); }
 
 /* ---- prueba ---- */
 function marcarPrueba(){ document.querySelectorAll('#segp button').forEach(b=>b.classList.toggle('on', b.dataset.p===prueba)); }
 (function(){ const c = $('#segp'); if(CFG.pruebas.length<2){ c.style.display='none'; return; }
-  CFG.pruebas.forEach(pr=>{ const b = document.createElement('button'); b.className='btn sec'; b.dataset.p = pr; b.textContent = CFG.pl+NOM(pr); b.onclick = ()=>{ prueba=pr; ls.set(CFG.k+'-prueba',prueba); marcarPrueba(); $('#larg').value=(largada&&largada[prueba])||''; }; c.appendChild(b); }); })();
+  CFG.pruebas.forEach(pr=>{ const b = document.createElement('button'); b.className='btn sec'; b.dataset.p = pr; b.textContent = CFG.pl+NOM(pr); b.onclick = ()=>{ prueba=pr; ls.set(CFG.k+'-prueba',prueba); marcarPrueba(); $('#larg').value=(largada&&largada[prueba])||''; render(); }; c.appendChild(b); }); })();
 
 /* ---- sonido / vibración ---- */
 let ac = null;
@@ -179,7 +202,8 @@ function registrar(dorsal, origen, tsFijo){
   hist.unshift(it); guardar();
   const pos = hist.filter(x=>x.estado==='ok' && x.prueba===prueba).sort((a,b)=>a.ts-b.ts).findIndex(x=>x===it)+1;
   it.orden = pos; guardar();
-  beep(true); flash('ok', {l:'✓ LEÍDO', d:'Nº '+dorsal, p:'PUESTO '+pos, h:it.hora, t:tiempoDe(it.hora)?'Tiempo '+tiempoDe(it.hora):'', s:NOM(prueba)+' · ✓ guardado en el teléfono'}, 3500);
+  let fc = null; try{ fc = calcFalta(); }catch(e){}
+  beep(true); flash('ok', {l:'✓ LEÍDO', d:'Nº '+dorsal, p:'PUESTO '+pos, h:it.hora, t:tiempoDe(it.hora)?'Tiempo '+tiempoDe(it.hora):'', s:NOM(prueba)+' · ✓ guardado en el teléfono'+(fc ? ' · FALTAN '+fc.faltan : '')}, 3500);
   render();
 }
 $('#mbtn').onclick = ()=>{ const v = parseInt($('#manual').value,10); if(!(v>0)){ $('#msg').textContent='Escribí un dorsal válido.'; return; } $('#msg').textContent=''; $('#manual').value=''; registrar(v,'manual'); };
@@ -193,6 +217,7 @@ window.owDeshacer = function(id){
 };
 function vivas(){ return hist.filter(x=>x.estado==='ok'); }
 function render(){
+  try{ renderFalta(); }catch(e){}
   const sin = vivas().filter(x=>!x.up).length;
   $('#pend').textContent = 'Sin copiar a Drive: '+sin; $('#pend').className = 'pill'+(sin?' warn':' ok');
   $('#lista').innerHTML = vivas().slice(0,12).map(it=>{
@@ -200,6 +225,71 @@ function render(){
     return '<li><span class="n">'+it.dorsal+'</span><span class="t">'+NOM(it.prueba)+' · '+it.hora+(tp?' · '+tp:'')+'<br><span class="st">'+(it.up?'✓ ya copiada a Drive':'● guardada en el teléfono')+'</span></span><button onclick="owDeshacer(\''+it.id+'\')">Deshacer</button></li>';
   }).join('');
 }
+
+
+/* ---- cuántos faltan llegar a la meta ----
+   Total = inscriptos de la prueba (planilla de inscriptos de Drive) sin los marcados «no se presentó». Se baja la lista al abrir y queda guardada
+   en el teléfono, así sigue funcionando sin señal. Faltan = esos inscriptos que todavía no se leyeron. */
+let insc = ls.get(CFG.k+'-insc', null);            // {t, lista:{prueba:{n, ids:[...]}}}
+let totman = ls.get(CFG.k+'-totman', {});          // total corregido a mano por prueba
+function cidn(v){ return String(v==null?'':v).replace(/\D/g,'').replace(/^0+/,''); }
+function normt(s){ return String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim(); }
+function csvFilas(t){
+  const rows = []; let row = [], f = '', q = false; t = String(t).replace(/\r\n?/g,'\n');
+  for(let i=0;i<t.length;i++){ const c = t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===','){ row.push(f); f=''; } else if(c==='\n'){ row.push(f); rows.push(row); row=[]; f=''; } else f+=c; }
+  if(f||row.length){ row.push(f); rows.push(row); }
+  return rows;
+}
+function armarLista(t){
+  const rows = csvFilas(t); if(!rows.length) return null;
+  const H = rows[0].map(normt), ix = re => H.findIndex(h=>re.test(h));
+  const iI = ix(/numero de inscripto/), iP = ix(/^prueba/), iNo = ix(/^notas/), iN = ix(/nombre/);
+  if(iN < 0) return null;
+  const lista = {};
+  CFG.pruebas.forEach(pr=>{
+    const L = {n:0, ids:[]};
+    rows.slice(1).filter(r=>r.join('').trim()).forEach(r=>{
+      if(iNo>=0 && /NO SE PRESENT/i.test(r[iNo]||'')) return;
+      const p = iP>=0 ? String(r[iP]||'').toUpperCase().replace(/\s/g,'') : '';
+      if(CFG.ipr && p && p.indexOf(CFG.ipr[pr])<0) return;
+      L.n++; const id = iI>=0 ? cidn(r[iI]) : ''; if(id) L.ids.push(id);
+    });
+    lista[pr] = L;
+  });
+  return lista;
+}
+function leerInsc(){
+  $('#finsc').disabled = true;
+  return fetch(CFG.insc, {cache:'no-store'}).then(r=>{ if(!r.ok) throw 0; return r.text(); }).then(t=>{
+    const lista = armarLista(t); if(!lista) throw 0;
+    insc = {t:Date.now(), lista}; ls.set(CFG.k+'-insc', insc);
+  }).catch(()=>{ $('#fcon').textContent = insc ? 'Sin señal: uso la lista de inscriptos guardada en el teléfono.' : 'No pude leer la lista de inscriptos (¿sin señal?).'; return 1; }).then(e=>{ if(!e) $('#fcon').textContent = ''; $('#finsc').disabled = false; render(); });
+}
+function calcFalta(){
+  const L = insc && insc.lista && insc.lista[prueba]; if(!L) return null;
+  const dors = new Set(vivas().filter(x=>x.prueba===prueba).map(x=>x.dorsal)); let llegaron = dors.size;
+  const man = +totman[prueba] > 0 ? +totman[prueba] : 0;
+  let total, faltan, ajenos = [];
+  if(man){ total = man; faltan = Math.max(0, man - llegaron); }
+  else if(L.ids.length){ const ids = new Set(L.ids); let propios = 0; dors.forEach(d=>{ if(ids.has(String(d))) propios++; else ajenos.push(d); }); llegaron = propios; total = L.n; faltan = Math.max(0, L.ids.length - propios) + Math.max(0, L.n - L.ids.length); }
+  else { total = L.n; faltan = Math.max(0, L.n - llegaron); }
+  return {faltan, total, llegaron, ajenos, man};
+}
+function renderFalta(){
+  const box = $('#falta'), c = calcFalta();
+  if(!c){ $('#fnum').textContent = '–'; $('#fsub').textContent = 'Leyendo la lista de inscriptos…'; box.className = 'falta'; return; }
+  const {faltan, total, llegaron, ajenos, man} = c;
+  $('#fnum').textContent = faltan;
+  box.className = 'falta' + (faltan===0 && total>0 ? ' listo' : '');
+  $('#fsub').textContent = (faltan===0 && total>0 ? '¡Llegaron todos! ' : '') + 'Llegaron ' + llegaron + ' de ' + total + (man ? ' (total corregido a mano)' : ' que largaron');
+  const av = []; if(ajenos.length) av.push('Dorsales leídos que no figuran entre los inscriptos de esta prueba: ' + ajenos.sort((a,b)=>a-b).slice(0,8).join(', ') + (ajenos.length>8?'…':'') + '.');
+  $('#faviso').textContent = av.join(' ');
+}
+$('#finsc').onclick = ()=>{ leerInsc(); };
+$('#totok').onclick = ()=>{ const v = parseInt($('#totman').value,10); if(v>0) totman[prueba]=v; else delete totman[prueba]; ls.set(CFG.k+'-totman', totman); $('#totman').value=''; render(); };
+setInterval(()=>{ if(document.visibilityState!=='hidden' && $('#app').style.display==='block') leerInsc(); }, 600000);
 
 /* ---- cámara + lectura de QR ---- */
 let stream = null, activo = false, wl = null, ocupado = false;
