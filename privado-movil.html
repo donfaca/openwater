@@ -33,13 +33,44 @@
   </sc-if>
 
   <sc-if value="{{ unlocked }}">
-    <div style="max-width:1100px;margin:0 auto;padding:22px 24px 0;display:flex;gap:10px;flex-wrap:wrap;">
-      <button onClick="{{ verSummerBtn }}" style="{{ stSummer }}">Clasificador · Summer Open Water 2027</button>
-      <button onClick="{{ verEclipseBtn }}" style="{{ stEclipse }}">Clasificador · OWeclipse 2027</button>
-      <button onClick="{{ verCuponesBtn }}" style="{{ stCupones }}">Cupones de descuento</button>
-      <button onClick="{{ verSociosBtn }}" style="{{ stSocios }}">Socios de OW</button>
-      <button onClick="{{ verPagosBtn }}" style="{{ stPagos }}">Pagos a PROFESDEPILETA</button>
-      <a href="seguro-summer.html" target="_blank" rel="noopener" onClick="{{ abrirCrono }}" style="text-decoration:none;cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;background:transparent;color:#5ACBE0;border:1px solid #5ACBE0;">🛟 Seguro · lista de inscriptos Summer</a>
+    <div style="max-width:1100px;margin:0 auto;padding:22px 24px 0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;">
+      <div style="background:#0a2438;border:1px solid #16455f;border-radius:14px;padding:14px 14px 16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:#fff;line-height:1;">🏁 COMPETENCIAS</div>
+        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Clasificar nadadores y descuentos.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button onClick="{{ verSummerBtn }}" style="{{ stSummer }}">Clasificador · Summer Open Water 2027</button>
+          <button onClick="{{ verEclipseBtn }}" style="{{ stEclipse }}">Clasificador · OWeclipse 2027</button>
+          <button onClick="{{ verCuponesBtn }}" style="{{ stCupones }}">Cupones de descuento</button>
+        </div>
+      </div>
+      <div style="background:#0a2438;border:1px solid #16455f;border-radius:14px;padding:14px 14px 16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:#fff;line-height:1;">🏊 SOCIOS Y PAGOS</div>
+        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Cuotas, socios y transferencias.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button onClick="{{ verSociosBtn }}" style="{{ stSocios }}">Socios de OW</button>
+          <button onClick="{{ verPagosBtn }}" style="{{ stPagos }}">Pagos a PROFESDEPILETA</button>
+        </div>
+      </div>
+      <div style="background:#0a2438;border:1px solid #16455f;border-radius:14px;padding:14px 14px 16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:#fff;line-height:1;">⏱ DÍA DE COMPETENCIA</div>
+        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Se abren en otra pestaña.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="cronometraje.html" target="_blank" rel="noopener" onClick="{{ abrirCrono }}" style="text-decoration:none;display:block;box-sizing:border-box;text-align:left;cursor:pointer;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;background:transparent;color:#5ACBE0;border:1px solid #2a6f86;">Cronometraje · Summer ↗</a>
+          <a href="cronometraje-eclipse.html" target="_blank" rel="noopener" onClick="{{ abrirCrono }}" style="text-decoration:none;display:block;box-sizing:border-box;text-align:left;cursor:pointer;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;background:transparent;color:#5ACBE0;border:1px solid #2a6f86;">Cronometraje · OWeclipse ↗</a>
+          <a href="qr-dorsales.html" target="_blank" rel="noopener" onClick="{{ abrirCrono }}" style="text-decoration:none;display:block;box-sizing:border-box;text-align:left;cursor:pointer;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;background:transparent;color:#5ACBE0;border:1px solid #2a6f86;">QR de dorsales · Summer ↗</a>
+          <a href="qr-dorsales-eclipse.html" target="_blank" rel="noopener" onClick="{{ abrirCrono }}" style="text-decoration:none;display:block;box-sizing:border-box;text-align:left;cursor:pointer;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;background:transparent;color:#5ACBE0;border:1px solid #2a6f86;">QR de dorsales · OWeclipse ↗</a>
+          <a href="seguro-summer.html" target="_blank" rel="noopener" onClick="{{ abrirCrono }}" style="text-decoration:none;display:block;box-sizing:border-box;text-align:left;cursor:pointer;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;background:transparent;color:#5ACBE0;border:1px solid #2a6f86;">🛟 Seguro · lista Summer ↗</a>
+        </div>
+      </div>
+      <div style="background:#0a2438;border:1px solid #16455f;border-radius:14px;padding:14px 14px 16px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:#fff;line-height:1;">📚 BIBLIOTECA</div>
+        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Todos los archivos, notas y contratos.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button onClick="{{ verBibliotecaBtn }}" style="{{ stBiblioteca }}">Biblioteca de archivos</button>
+        </div>
+      </div>
+      </div>
     </div>
 
     <sc-if value="{{ verSummer }}" hint-placeholder-val="{{ true }}">
@@ -366,6 +397,72 @@
       </div>
     </div>
     </sc-if>
+    <sc-if value="{{ verBiblioteca }}" hint-placeholder-val="{{ false }}">
+    <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+      <div style="margin-top:28px;background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:18px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.05em;">BIBLIOTECA DE ARCHIVOS</div>
+        <p style="color:#a9c6d6;font-size:14px;margin:2px 0 14px;max-width:760px;">Todos los archivos del sistema en un solo lugar: notas presentadas, contratos, dossiers, reglamentos, planillas, resultados, carpetas del Drive y páginas del sitio. Los de Drive se abren con la cuenta que tenga acceso. Podés sumar los nuevos con <b>＋ Agregar archivo</b>.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;">
+          <label style="font-size:13px;color:#a9c6d6;flex:1 1 240px;">Buscar<input value="{{ bQ }}" onInput="{{ onBQ }}" placeholder="Nombre, tipo o tema (ej.: sponsor, nota, reglamento)" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <button onClick="{{ bCargar }}" style="background:transparent;color:#7dd3fc;border:1px solid #38bdf8;border-radius:9px;padding:11px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">↻ Actualizar</button>
+          <button onClick="{{ bAbrirForm }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:9px;padding:12px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">＋ Agregar archivo</button>
+          <button onClick="{{ bPlanilla }}" style="background:transparent;color:#c9a24d;border:1px solid #c9a24d;border-radius:9px;padding:11px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Abrir lista en planilla ↗</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;">
+          <sc-for list="{{ bCatBtns }}" as="c" hint-placeholder-count="0"><button onClick="{{ c.on }}" style="{{ c.st }}">{{ c.txt }}</button></sc-for>
+        </div>
+        <div style="color:#ffd58a;font-weight:600;margin:10px 0 10px;min-height:20px;">{{ bMsg }}</div>
+        <sc-if value="{{ bAbierto }}" hint-placeholder-val="{{ false }}">
+        <div style="margin:4px 0 16px;background:#0f3550;border:1px solid #c9a24d;border-radius:12px;padding:16px;">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;color:#c9a24d;">AGREGAR UN ARCHIVO A LA BIBLIOTECA</div>
+          <div style="color:#a9c6d6;font-size:12.5px;margin:2px 0 6px;">Pegá el enlace del archivo (Drive, el sitio u otro). Solo queda anotado en la lista: no copia ni mueve el archivo.</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px;">
+            <label style="font-size:13px;color:#a9c6d6;">Categoría
+              <select value="{{ bf_cat }}" onChange="{{ onBf_cat }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+                <option value="Notas presentadas">Notas presentadas</option>
+                <option value="Contratos, sponsors y dossiers">Contratos, sponsors y dossiers</option>
+                <option value="Reglamentos y deslindes">Reglamentos y deslindes</option>
+                <option value="Inscripciones y planillas">Inscripciones y planillas</option>
+                <option value="Resultados">Resultados</option>
+                <option value="Comunicación y diseño">Comunicación y diseño</option>
+                <option value="Carpetas del Drive">Carpetas del Drive</option>
+                <option value="Archivos del sitio">Archivos del sitio</option>
+                <option value="Otros">Otros</option>
+              </select>
+            </label>
+            <label style="font-size:13px;color:#a9c6d6;">Título<input type="text" value="{{ bf_titulo }}" onInput="{{ onBf_titulo }}" placeholder="Ej.: Nota a la Municipalidad · Summer 2027" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+            <label style="font-size:13px;color:#a9c6d6;">Enlace (https://…)<input type="text" value="{{ bf_url }}" onInput="{{ onBf_url }}" placeholder="Pegá el link del archivo" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+            <label style="font-size:13px;color:#a9c6d6;">Descripción (opcional)<input type="text" value="{{ bf_desc }}" onInput="{{ onBf_desc }}" placeholder="Qué es y para qué sirve" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button onClick="{{ bGuardar }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:9px;padding:12px 18px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Guardar</button>
+            <button onClick="{{ bCerrarForm }}" style="background:transparent;color:#a9c6d6;border:1px solid #3b5a6b;border-radius:9px;padding:11px 16px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Cancelar</button>
+          </div>
+          <div style="color:#ffd58a;font-weight:600;margin-top:10px;min-height:18px;">{{ bFMsg }}</div>
+        </div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;">
+          <sc-for list="{{ bItems }}" as="it" hint-placeholder-count="0">
+          <div style="background:#10303f;border:1px solid #16455f;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <div style="font-size:26px;line-height:1;">{{ it.icono }}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font:800 15px 'Barlow',sans-serif;color:#fff;line-height:1.25;">{{ it.titulo }}</div>
+                <div style="font-size:12px;color:#c9a24d;margin-top:2px;">{{ it.cat }} · {{ it.tipo }}{{ it.fecha }}</div>
+              </div>
+            </div>
+            <div style="font-size:13px;color:#a9c6d6;line-height:1.4;flex:1;">{{ it.desc }}</div>
+            <div style="display:flex;gap:8px;margin-top:4px;">
+              <a href="{{ it.url }}" target="_blank" rel="noopener" style="flex:1;text-align:center;text-decoration:none;background:#c9a24d;color:#1b1405;border-radius:8px;padding:9px 12px;font:800 14px 'Barlow',sans-serif;">Abrir ↗</a>
+              <button onClick="{{ it.borrar }}" title="Quitar de la lista (no borra el archivo)" style="background:transparent;color:#ff9a90;border:1px solid #7a3a34;border-radius:8px;padding:9px 12px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">✕</button>
+            </div>
+          </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
     <sc-if value="{{ verPagos }}" hint-placeholder-val="{{ false }}">
     <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
       <div style="margin-top:36px;background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:18px;">
@@ -484,7 +581,7 @@ class Component extends DCLogic {
   static T5_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHgr5X2OhmL9Vc2B1WRXMK2iMLp2DV0PJObVQVLEX4r0VTRCA-2iMElq_nyChlInVVWMWfiTD717vz/pub?output=csv';
   static ET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM0m6la5kw-CtnL6Xe5Yy2GMFJyrTAq2GQzCR24maohzwDsNwfXllU_Q1wOX2941TIi8Qr36jjolXp/pub?output=csv';
   static T10_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsvrGuJociaZAOtCQ9KvpIlmHTJ4vqH2YKbAIyuE6czWurUH1NDnBhXmNTtwAYoL0hwTJEmapelsrm/pub?output=csv';
-  state = { paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
+  state = { bList: [], bCats: [], bMsg: '', bQ: '', bCat: 'Todas', bAbierto: false, bF: null, bFMsg: '', bPlanilla: '', bCargado: false, paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
   componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} this.paTimer = setInterval(this.paAuto, 30000); }
   componentWillUnmount() { if (this.paTimer) clearInterval(this.paTimer); }
   /* cada 30 s, con la pestaña de pagos abierta, vuelve a leer la lista para que se vean los cambios hechos en la planilla */
@@ -947,6 +1044,36 @@ class Component extends DCLogic {
     w.document.close(); setTimeout(() => w.print(), 400);
   };
   abrirCrono = () => { try { localStorage.setItem('ow-crono-ok', JSON.stringify({ t: Date.now(), c: '129430' })); } catch (e) {} };
+  bCargar = () => {
+    this.setState({ bMsg: 'Leyendo la biblioteca…' });
+    this.post({ accion: 'bibListar' }).then(r => {
+      if (!r.ok) throw new Error(r.error || 'error');
+      this.setState({ bList: r.items || [], bCats: r.cats || [], bPlanilla: r.planilla || '', bCargado: true, bMsg: (r.items || []).length ? '' : 'La biblioteca está vacía.' });
+    }).catch(err => this.setState({ bMsg: 'No se pudo leer la biblioteca: ' + (err && err.message ? err.message : err) + '. ¿Pegaste la nueva versión del Apps Script y la implementaste como «Nueva versión»?' }));
+  };
+  bGuardar = () => {
+    const f = this.state.bF || {};
+    if ((f.titulo || '').trim().length < 3) { this.setState({ bFMsg: 'Poné un título.' }); return; }
+    if (!/^https?:\/\//i.test((f.url || '').trim())) { this.setState({ bFMsg: 'El enlace tiene que empezar con https:// (pegá el link del archivo).' }); return; }
+    this.setState({ bFMsg: 'Guardando…' });
+    this.post({ accion: 'bibGuardar', cat: f.cat, titulo: f.titulo, desc: f.desc, url: f.url }).then(r => {
+      if (!r.ok) { this.setState({ bFMsg: r.error || 'No se pudo guardar.' }); return; }
+      this.setState({ bAbierto: false, bFMsg: '', bMsg: 'Archivo agregado.' }); this.bCargar();
+    }).catch(() => this.setState({ bFMsg: 'No se pudo guardar. ¿Pegaste la nueva versión del Apps Script?' }));
+  };
+  bBorrar = (it) => {
+    if (!window.confirm('¿Quitar «' + it.titulo + '» de la biblioteca?\nSolo se saca de la lista: el archivo original no se borra.')) return;
+    this.post({ accion: 'bibBorrar', id: it.id }).then(r => {
+      if (!r.ok) { this.setState({ bMsg: r.error || 'No se pudo quitar.' }); return; }
+      this.setState({ bMsg: 'Quitado de la lista.' }); this.bCargar();
+    }).catch(() => this.setState({ bMsg: 'No se pudo quitar.' }));
+  };
+  bFiltrados = () => {
+    const s = this.state, q = (s.bQ || '').toLowerCase().trim();
+    const orden = s.bCats || [];
+    return (s.bList || []).filter(x => (s.bCat === 'Todas' || x.cat === s.bCat) && (!q || (x.titulo + ' ' + x.desc + ' ' + x.cat + ' ' + x.tipo).toLowerCase().indexOf(q) >= 0))
+      .sort((a, b) => (orden.indexOf(a.cat) - orden.indexOf(b.cat)) || String(b.fecha).localeCompare(String(a.fecha)) || a.titulo.localeCompare(b.titulo));
+  };
   unlock = () => { if (this.state.pin.trim() === '129430') { this.abrirCrono(); this.setState({ unlocked: true, pin: '', pinErr: '' }); this.leerPub(); } else this.setState({ pinErr: 'Código incorrecto.' }); };
   lock = () => { try { sessionStorage.removeItem('ow-privado'); localStorage.removeItem('ow-crono-ok'); } catch (e) {} this.setState({ unlocked: false }); };
   renderVals() {
@@ -955,24 +1082,31 @@ class Component extends DCLogic {
       locked: !s.unlocked, unlocked: s.unlocked, pin: s.pin, pinErr: s.pinErr, ev: s.ev, modo: s.modo, text: s.text, msg: s.msg, groups: s.groups,
       onPin: e => this.setState({ pin: e.target.value }), onPinKey: e => { if (e.key === 'Enter') this.unlock(); },
       onEv: e => this.setState({ ev: e.target.value }), onModo: e => this.setState({ modo: e.target.value }), onText: e => this.setState({ text: e.target.value, manual: true }), inscInfo: s.inscInfo, tiemInfo: s.tiemInfo, cTipo: s.cTipo, onCTipo: e => this.setState({ cTipo: e.target.value, cLista: [], cCodigo: '', cMsg: '' }), cNombre: s.cNombre, onCNombre: e => this.setState({ cNombre: e.target.value }), cEmail: s.cEmail, onCEmail: e => this.setState({ cEmail: e.target.value }), cUsos: s.cUsos, onCUsos: e => this.setState({ cUsos: e.target.value }), cMsg: s.cMsg, cCodigo: s.cCodigo, cLista: s.cLista, cEsWinter: s.cTipo === 'winter', cEsEquipo: s.cTipo !== 'winter', cUsosLbl: 'Cantidad de nadadores (usos permitidos del c\u00f3digo)', cNombreLbl: s.cTipo === 'winter' ? 'Nombre del nadador' : 'Equipo (igual a \u00abClub o equipo\u00bb de la ficha)', generarCup: this.generarCup, listarCup: this.listarCup, onTiempos: this.onTiempos, largada: s.largada, onLargada: e => this.setState({ largada: e.target.value }), plantilla: this.plantilla,
-      verSocios: s.seccion === 'socios', verSociosBtn: () => { this.setState({ seccion: 'socios' }); this.soCargar(); }, stSocios: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'socios' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      verSocios: s.seccion === 'socios', verSociosBtn: () => { this.setState({ seccion: 'socios' }); this.soCargar(); }, stSocios: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'socios' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       soHayAlias: (s.soAlias || []).length > 0, soAlias: (s.soAlias || []).map(a => ({ texto: a.texto + ' · $' + Number(a.monto || 0).toLocaleString('es-AR'), onAcreditar: () => this.soAcreditar(a) })),
       soEditando: !!s.soEd, soEdDni: s.soEd ? s.soEd.dni : '', soEdMsg: s.soEdMsg, soGuardar: this.soGuardar, soCancelar: () => this.setState({ soEd: null, soEdMsg: '' }), soPlanilla: () => { if (s.soPlanilla) window.open(s.soPlanilla, '_blank'); else this.setState({ soMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
       ...Object.fromEntries(['nombre', 'apellido', 'cuil', 'nacimiento', 'whatsapp', 'email', 'condicion', 'modalidad', 'talle', 'estado', 'remera', 'notas'].flatMap(k => [['ed_' + k, s.soEd ? s.soEd[k] : ''], ['onEd_' + k, e => this.setState({ soEd: Object.assign({}, this.state.soEd, { [k]: e.target.value }) })]])),
       soMsg: s.soMsg, soMes: s.soMes || '…', soQ: s.soQ, onSoQ: e => this.setState({ soQ: e.target.value }), soFiltro: s.soFiltro, onSoFiltro: e => this.setState({ soFiltro: e.target.value }), soCargar: this.soCargar, soExcel: this.soExcel, soPad: '14px',
       soTot: (s.soList || []).length, soSocios: (s.soList || []).filter(x => x.cond === 'Socio').length, soNoSocios: (s.soList || []).filter(x => x.cond !== 'Socio').length, soAlDia: (s.soList || []).filter(x => x.alDia).length, soCobrado: '$' + Number(s.soCobrado || 0).toLocaleString('es-AR'),
       soTablas: [{ heads: ['N°', 'Nombre y apellido', 'DNI', 'Condición', 'Modalidad', 'Talle', 'Estado', 'Último mes pagado', 'Mes actual', 'Remera', 'WhatsApp', 'Email', ''], rows: this.soFiltrados().map(x => ({ cells: [{ v: x.n }, { v: (x.nombre + ' ' + x.apellido).trim(), st: 'font-weight:700;' }, { v: x.dni }, { v: x.cond, st: x.cond === 'Socio' ? 'color:#c9a24d;font-weight:700;' : 'color:#7dd3fc;' }, { v: x.mod }, { v: x.talle || '—' }, { v: x.estado + (x.alias && x.alias.length ? ' · ⏳ alias por confirmar' : ''), st: (x.alias && x.alias.length) || /pendiente/i.test(x.estado) ? 'color:#ffd58a;' : 'color:#86efac;' }, { v: x.ultimo || '—' }, { v: x.alDia ? '✔ Pagó' : '✖ No pagó', st: x.alDia ? 'color:#86efac;font-weight:700;' : 'color:#ff9a90;' }, { v: x.cond === 'Socio' ? (x.remera || '—') : 'no corresponde', st: 'color:#a9c6d6;' }, { v: x.whatsapp }, { v: x.email, st: 'color:#a9c6d6;' }], edit: () => this.soAbrir(x) })) }],
-      verPagos: s.seccion === 'pagos', verPagosBtn: () => { this.setState({ seccion: 'pagos' }); this.paCargar(); }, stPagos: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'pagos' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      verPagos: s.seccion === 'pagos', verPagosBtn: () => { this.setState({ seccion: 'pagos' }); this.paCargar(); }, stPagos: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'pagos' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       paMsg: s.paMsg, paQ: s.paQ, onPaQ: e => this.setState({ paQ: e.target.value }), paEst: s.paEst, onPaEst: e => this.setState({ paEst: e.target.value }), paCargar: this.paCargar, paExcel: this.paExcel,
       paPlanilla: () => { if (s.paPlanilla) window.open(s.paPlanilla, '_blank'); else this.setState({ paMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
       paAbierto: !!s.paAbierto, paAbrirForm: this.paAbrirForm, paCerrarForm: () => this.setState({ paAbierto: false, paFMsg: '' }), paGuardarManual: this.paGuardarManual, paFMsg: s.paFMsg,
       ...Object.fromEntries(['n', 'nombre', 'apellido', 'modo', 'monto', 'mes', 'periodo', 'estado', 'whatsapp', 'nota'].flatMap(k => [['pf_' + k, s.paF ? s.paF[k] : ''], ['onPf_' + k, e => this.setState({ paF: Object.assign({}, this.state.paF, { [k]: e.target.value }) })]])),
       paRevisar: this.paRevisar, paHayIng: (s.paIng || []).length > 0, paIngresos: (s.paIng || []).map(i => ({ fecha: i.fecha, asunto: i.asunto, estado: i.estado, nota: i.nota, monto: '$' + Number(i.monto || 0).toLocaleString('es-AR'), cargar: () => this.paCargarIngreso(i) })), paCant: (s.paList || []).length, paTotAcre: '$' + Number(s.paAcre || 0).toLocaleString('es-AR'), paTotPend: '$' + Number(s.paPend || 0).toLocaleString('es-AR'),
       paTablas: [{ heads: ['N° de socio', 'Nombre', 'Apellido', 'Modo', 'Monto', 'Mes', 'WhatsApp', 'Estado', 'Control de pago', ''], rows: this.paFiltrados().map(x => ({ puedeAcreditar: x.estado === 'Por confirmar', acreditar: () => this.paEstado(x, 'Acreditado'), puedeDesmarcar: x.estado === 'Acreditado' && x.origen !== 'Socio', desmarcar: () => this.paEstado(x, 'Por confirmar'), puedeBorrar: !(x.origen === 'Socio' && x.estado === 'Acreditado'), borrar: () => this.paBorrar(x), cells: [{ v: x.n || '— (Solo pileta)', st: x.n ? 'font-weight:700;' : 'color:#a9c6d6;' }, { v: x.nombre, st: 'font-weight:700;' }, { v: x.apellido, st: 'font-weight:700;' }, { v: x.modo }, { v: '$' + Number(x.monto || 0).toLocaleString('es-AR'), st: 'font-weight:700;' }, { v: x.mes }, { v: x.wa || '—', st: x.wa ? '' : 'color:#a9c6d6;' }, { v: x.estado + (x.origen === 'Manual' ? ' · a mano' : ''), st: x.estado === 'Acreditado' ? 'color:#86efac;font-weight:700;' : 'color:#ffd58a;font-weight:700;' }] })) }],
-      verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      verBiblioteca: s.seccion === 'biblioteca', verBibliotecaBtn: () => { this.setState({ seccion: 'biblioteca' }); if (!this.state.bCargado) this.bCargar(); }, stBiblioteca: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'biblioteca' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      bQ: s.bQ, onBQ: e => this.setState({ bQ: e.target.value }), bMsg: s.bMsg, bCargar: this.bCargar, bGuardar: this.bGuardar, bFMsg: s.bFMsg, bAbierto: !!s.bAbierto,
+      bAbrirForm: () => this.setState({ bAbierto: true, bFMsg: '', bF: { cat: s.bCat !== 'Todas' && (s.bCats || []).indexOf(s.bCat) >= 0 ? s.bCat : 'Otros', titulo: '', desc: '', url: '' } }), bCerrarForm: () => this.setState({ bAbierto: false, bFMsg: '' }),
+      bPlanilla: () => { if (s.bPlanilla) window.open(s.bPlanilla, '_blank'); else this.setState({ bMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
+      ...Object.fromEntries(['cat', 'titulo', 'desc', 'url'].flatMap(k => [['bf_' + k, s.bF ? s.bF[k] : ''], ['onBf_' + k, e => this.setState({ bF: Object.assign({}, this.state.bF, { [k]: e.target.value }) })]])),
+      bCatBtns: ['Todas'].concat(s.bCats || []).map(c => ({ txt: c + ' (' + (c === 'Todas' ? (s.bList || []).length : (s.bList || []).filter(x => x.cat === c).length) + ')', on: () => this.setState({ bCat: c }), st: 'cursor:pointer;border-radius:999px;padding:7px 14px;font:700 13px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.bCat === c ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;') })),
+      bItems: this.bFiltrados().map(x => ({ id: x.id, titulo: x.titulo, desc: x.desc || '', cat: x.cat, tipo: x.tipo, fecha: x.fecha ? ' · ' + x.fecha.split('-').reverse().join('/') : '', url: x.url, icono: ({ 'Documento': '📄', 'Planilla': '📊', 'Formulario': '📝', 'PDF': '📕', 'Carpeta': '📁', 'Página': '🌐', 'Enlace': '🔗', 'Presentación': '🖼️', 'Archivo ZIP': '🗜️' })[x.tipo] || '📎', borrar: () => this.bBorrar(x) })),
+      verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       verSummerBtn: () => this.setState({ seccion: 'summer' }), verEclipseBtn: () => this.setState({ seccion: 'eclipse' }),
-      stSummer: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
-      stEclipse: 'cursor:pointer;border-radius:999px;padding:10px 18px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'eclipse' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      stSummer: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
+      stEclipse: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'eclipse' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       sInscInfo: s.sInscInfo, sInfo5: s.sInfo5, sInfo10: s.sInfo10, sMsg: s.sMsg, sGroups: s.sGroups, sLarg5: s.sLarg5, sLarg10: s.sLarg10,
       sOnLarg5: e => this.setState({ sLarg5: e.target.value }), sOnLarg10: e => this.setState({ sLarg10: e.target.value }),
       sUrl5: s.sUrl5, sUrl10: s.sUrl10, sOnUrl5: e => { const v = e.target.value; try { localStorage.setItem('ow-t5-url', v); } catch (x) {} this.setState({ sUrl5: v }); }, sOnUrl10: e => { const v = e.target.value; try { localStorage.setItem('ow-t10-url', v); } catch (x) {} this.setState({ sUrl10: v }); }, sLeer5: () => this.sLeerT('5'), sLeer10: () => this.sLeerT('10'),
