@@ -37,19 +37,19 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;">
       <div style="background:#0a2438;border:1px solid #16455f;border-radius:14px;padding:14px 14px 16px;">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:#fff;line-height:1;">🏁 COMPETENCIAS</div>
-        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Clasificar nadadores y descuentos.</div>
+        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Clasificar nadadores.</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button onClick="{{ verSummerBtn }}" style="{{ stSummer }}">Clasificador · Summer Open Water 2027</button>
           <button onClick="{{ verEclipseBtn }}" style="{{ stEclipse }}">Clasificador · OWeclipse 2027</button>
-          <button onClick="{{ verCuponesBtn }}" style="{{ stCupones }}">Cupones de descuento</button>
         </div>
       </div>
       <div style="background:#0a2438;border:1px solid #16455f;border-radius:14px;padding:14px 14px 16px;">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;color:#fff;line-height:1;">🏊 SOCIOS Y PAGOS</div>
-        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Cuotas, socios y transferencias.</div>
+        <div style="font-size:12px;color:#a9c6d6;margin:3px 0 10px;min-height:30px;">Cuotas, transferencias y descuentos.</div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button onClick="{{ verSociosBtn }}" style="{{ stSocios }}">Socios de OW</button>
           <button onClick="{{ verPagosBtn }}" style="{{ stPagos }}">Pagos a PROFESDEPILETA</button>
+          <button onClick="{{ verCuponesBtn }}" style="{{ stCupones }}">Cupones de descuento</button>
         </div>
       </div>
       <div style="background:#0a2438;border:1px solid #16455f;border-radius:14px;padding:14px 14px 16px;">
@@ -411,6 +411,10 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;">
           <sc-for list="{{ bCatBtns }}" as="c" hint-placeholder-count="0"><button onClick="{{ c.on }}" style="{{ c.st }}">{{ c.txt }}</button></sc-for>
         </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;">
+          <span style="font-size:12px;color:#a9c6d6;letter-spacing:.08em;">COLOR:</span>
+          <sc-for list="{{ bTagBtns }}" as="g" hint-placeholder-count="0"><button onClick="{{ g.on }}" style="{{ g.st }}">{{ g.txt }}</button></sc-for>
+        </div>
         <div style="color:#ffd58a;font-weight:600;margin:10px 0 10px;min-height:20px;">{{ bMsg }}</div>
         <sc-if value="{{ bAbierto }}" hint-placeholder-val="{{ false }}">
         <div style="margin:4px 0 16px;background:#0f3550;border:1px solid #c9a24d;border-radius:12px;padding:16px;">
@@ -430,6 +434,17 @@
                 <option value="Otros">Otros</option>
               </select>
             </label>
+            <label style="font-size:13px;color:#a9c6d6;">Color
+              <select value="{{ bf_tag }}" onChange="{{ onBf_tag }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+                <option value="">Automático (según el nombre)</option>
+                <option value="Winter">Winter</option>
+                <option value="Summer">Summer</option>
+                <option value="Eclipse">Eclipse</option>
+                <option value="Pileta">Pileta</option>
+                <option value="NAF">NAF</option>
+                <option value="ninguna">Sin color</option>
+              </select>
+            </label>
             <label style="font-size:13px;color:#a9c6d6;">Título<input type="text" value="{{ bf_titulo }}" onInput="{{ onBf_titulo }}" placeholder="Ej.: Nota a la Municipalidad · Summer 2027" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
             <label style="font-size:13px;color:#a9c6d6;">Enlace (https://…)<input type="text" value="{{ bf_url }}" onInput="{{ onBf_url }}" placeholder="Pegá el link del archivo" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
             <label style="font-size:13px;color:#a9c6d6;">Descripción (opcional)<input type="text" value="{{ bf_desc }}" onInput="{{ onBf_desc }}" placeholder="Qué es y para qué sirve" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
@@ -443,12 +458,15 @@
         </sc-if>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;">
           <sc-for list="{{ bItems }}" as="it" hint-placeholder-count="0">
-          <div style="background:#10303f;border:1px solid #16455f;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;">
+          <div style="{{ it.cardSt }}">
             <div style="display:flex;gap:10px;align-items:flex-start;">
               <div style="font-size:26px;line-height:1;">{{ it.icono }}</div>
               <div style="flex:1;min-width:0;">
                 <div style="font:800 15px 'Barlow',sans-serif;color:#fff;line-height:1.25;">{{ it.titulo }}</div>
-                <div style="font-size:12px;color:#c9a24d;margin-top:2px;">{{ it.cat }} · {{ it.tipo }}{{ it.fecha }}</div>
+                <div style="font-size:12px;color:#a9c6d6;margin-top:2px;">{{ it.cat }} · {{ it.tipo }}{{ it.fecha }}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">
+                  <sc-for list="{{ it.tags }}" as="t" hint-placeholder-count="0"><span style="{{ t.st }}">{{ t.txt }}</span></sc-for>
+                </div>
               </div>
             </div>
             <div style="font-size:13px;color:#a9c6d6;line-height:1.4;flex:1;">{{ it.desc }}</div>
@@ -581,7 +599,7 @@ class Component extends DCLogic {
   static T5_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHgr5X2OhmL9Vc2B1WRXMK2iMLp2DV0PJObVQVLEX4r0VTRCA-2iMElq_nyChlInVVWMWfiTD717vz/pub?output=csv';
   static ET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM0m6la5kw-CtnL6Xe5Yy2GMFJyrTAq2GQzCR24maohzwDsNwfXllU_Q1wOX2941TIi8Qr36jjolXp/pub?output=csv';
   static T10_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsvrGuJociaZAOtCQ9KvpIlmHTJ4vqH2YKbAIyuE6czWurUH1NDnBhXmNTtwAYoL0hwTJEmapelsrm/pub?output=csv';
-  state = { bList: [], bCats: [], bMsg: '', bQ: '', bCat: 'Todas', bAbierto: false, bF: null, bFMsg: '', bPlanilla: '', bCargado: false, paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
+  state = { bList: [], bCats: [], bMsg: '', bQ: '', bCat: 'Todas', bTag: 'Todos', bAbierto: false, bF: null, bFMsg: '', bPlanilla: '', bCargado: false, paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
   componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} this.paTimer = setInterval(this.paAuto, 30000); }
   componentWillUnmount() { if (this.paTimer) clearInterval(this.paTimer); }
   /* cada 30 s, con la pestaña de pagos abierta, vuelve a leer la lista para que se vean los cambios hechos en la planilla */
@@ -1056,7 +1074,7 @@ class Component extends DCLogic {
     if ((f.titulo || '').trim().length < 3) { this.setState({ bFMsg: 'Poné un título.' }); return; }
     if (!/^https?:\/\//i.test((f.url || '').trim())) { this.setState({ bFMsg: 'El enlace tiene que empezar con https:// (pegá el link del archivo).' }); return; }
     this.setState({ bFMsg: 'Guardando…' });
-    this.post({ accion: 'bibGuardar', cat: f.cat, titulo: f.titulo, desc: f.desc, url: f.url }).then(r => {
+    this.post({ accion: 'bibGuardar', cat: f.cat, titulo: f.titulo, desc: f.desc, url: f.url, etiquetas: f.tag || '' }).then(r => {
       if (!r.ok) { this.setState({ bFMsg: r.error || 'No se pudo guardar.' }); return; }
       this.setState({ bAbierto: false, bFMsg: '', bMsg: 'Archivo agregado.' }); this.bCargar();
     }).catch(() => this.setState({ bFMsg: 'No se pudo guardar. ¿Pegaste la nueva versión del Apps Script?' }));
@@ -1068,11 +1086,11 @@ class Component extends DCLogic {
       this.setState({ bMsg: 'Quitado de la lista.' }); this.bCargar();
     }).catch(() => this.setState({ bMsg: 'No se pudo quitar.' }));
   };
+  static BCOL = { Winter: '#60a5fa', Summer: '#fb923c', Eclipse: '#c084fc', Pileta: '#2dd4bf', NAF: '#f472b6' };
   bFiltrados = () => {
     const s = this.state, q = (s.bQ || '').toLowerCase().trim();
-    const orden = s.bCats || [];
-    return (s.bList || []).filter(x => (s.bCat === 'Todas' || x.cat === s.bCat) && (!q || (x.titulo + ' ' + x.desc + ' ' + x.cat + ' ' + x.tipo).toLowerCase().indexOf(q) >= 0))
-      .sort((a, b) => (orden.indexOf(a.cat) - orden.indexOf(b.cat)) || String(b.fecha).localeCompare(String(a.fecha)) || a.titulo.localeCompare(b.titulo));
+    return (s.bList || []).filter(x => (s.bCat === 'Todas' || x.cat === s.bCat) && (s.bTag === 'Todos' || (x.etiquetas || []).indexOf(s.bTag) >= 0) && (!q || (x.titulo + ' ' + x.desc + ' ' + x.cat + ' ' + x.tipo + ' ' + (x.etiquetas || []).join(' ')).toLowerCase().indexOf(q) >= 0))
+      .sort((a, b) => (a.fecha ? 0 : 1) - (b.fecha ? 0 : 1) || String(b.fecha).localeCompare(String(a.fecha)) || a.titulo.localeCompare(b.titulo));
   };
   unlock = () => { if (this.state.pin.trim() === '129430') { this.abrirCrono(); this.setState({ unlocked: true, pin: '', pinErr: '' }); this.leerPub(); } else this.setState({ pinErr: 'Código incorrecto.' }); };
   lock = () => { try { sessionStorage.removeItem('ow-privado'); localStorage.removeItem('ow-crono-ok'); } catch (e) {} this.setState({ unlocked: false }); };
@@ -1098,11 +1116,12 @@ class Component extends DCLogic {
       paTablas: [{ heads: ['N° de socio', 'Nombre', 'Apellido', 'Modo', 'Monto', 'Mes', 'WhatsApp', 'Estado', 'Control de pago', ''], rows: this.paFiltrados().map(x => ({ puedeAcreditar: x.estado === 'Por confirmar', acreditar: () => this.paEstado(x, 'Acreditado'), puedeDesmarcar: x.estado === 'Acreditado' && x.origen !== 'Socio', desmarcar: () => this.paEstado(x, 'Por confirmar'), puedeBorrar: !(x.origen === 'Socio' && x.estado === 'Acreditado'), borrar: () => this.paBorrar(x), cells: [{ v: x.n || '— (Solo pileta)', st: x.n ? 'font-weight:700;' : 'color:#a9c6d6;' }, { v: x.nombre, st: 'font-weight:700;' }, { v: x.apellido, st: 'font-weight:700;' }, { v: x.modo }, { v: '$' + Number(x.monto || 0).toLocaleString('es-AR'), st: 'font-weight:700;' }, { v: x.mes }, { v: x.wa || '—', st: x.wa ? '' : 'color:#a9c6d6;' }, { v: x.estado + (x.origen === 'Manual' ? ' · a mano' : ''), st: x.estado === 'Acreditado' ? 'color:#86efac;font-weight:700;' : 'color:#ffd58a;font-weight:700;' }] })) }],
       verBiblioteca: s.seccion === 'biblioteca', verBibliotecaBtn: () => { this.setState({ seccion: 'biblioteca' }); if (!this.state.bCargado) this.bCargar(); }, stBiblioteca: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'biblioteca' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       bQ: s.bQ, onBQ: e => this.setState({ bQ: e.target.value }), bMsg: s.bMsg, bCargar: this.bCargar, bGuardar: this.bGuardar, bFMsg: s.bFMsg, bAbierto: !!s.bAbierto,
-      bAbrirForm: () => this.setState({ bAbierto: true, bFMsg: '', bF: { cat: s.bCat !== 'Todas' && (s.bCats || []).indexOf(s.bCat) >= 0 ? s.bCat : 'Otros', titulo: '', desc: '', url: '' } }), bCerrarForm: () => this.setState({ bAbierto: false, bFMsg: '' }),
+      bAbrirForm: () => this.setState({ bAbierto: true, bFMsg: '', bF: { cat: s.bCat !== 'Todas' && (s.bCats || []).indexOf(s.bCat) >= 0 ? s.bCat : 'Otros', titulo: '', desc: '', url: '', tag: '' } }), bCerrarForm: () => this.setState({ bAbierto: false, bFMsg: '' }),
       bPlanilla: () => { if (s.bPlanilla) window.open(s.bPlanilla, '_blank'); else this.setState({ bMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
-      ...Object.fromEntries(['cat', 'titulo', 'desc', 'url'].flatMap(k => [['bf_' + k, s.bF ? s.bF[k] : ''], ['onBf_' + k, e => this.setState({ bF: Object.assign({}, this.state.bF, { [k]: e.target.value }) })]])),
+      ...Object.fromEntries(['cat', 'titulo', 'desc', 'url', 'tag'].flatMap(k => [['bf_' + k, s.bF ? s.bF[k] : ''], ['onBf_' + k, e => this.setState({ bF: Object.assign({}, this.state.bF, { [k]: e.target.value }) })]])),
+      bTagBtns: ['Todos', 'Winter', 'Summer', 'Eclipse', 'Pileta', 'NAF'].map(g => { const c = Component.BCOL[g] || '#a9c6d6', on = s.bTag === g; return { txt: (g === 'Todos' ? 'Todos' : g) + (g === 'Todos' ? '' : ' (' + (s.bList || []).filter(x => (x.etiquetas || []).indexOf(g) >= 0).length + ')'), on: () => this.setState({ bTag: g }), st: 'cursor:pointer;border-radius:999px;padding:6px 14px;font:800 13px Barlow,sans-serif;border:2px solid ' + c + ';' + (on ? 'background:' + c + ';color:#08202f;' : 'background:transparent;color:' + c + ';') }; }),
       bCatBtns: ['Todas'].concat(s.bCats || []).map(c => ({ txt: c + ' (' + (c === 'Todas' ? (s.bList || []).length : (s.bList || []).filter(x => x.cat === c).length) + ')', on: () => this.setState({ bCat: c }), st: 'cursor:pointer;border-radius:999px;padding:7px 14px;font:700 13px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.bCat === c ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;') })),
-      bItems: this.bFiltrados().map(x => ({ id: x.id, titulo: x.titulo, desc: x.desc || '', cat: x.cat, tipo: x.tipo, fecha: x.fecha ? ' · ' + x.fecha.split('-').reverse().join('/') : '', url: x.url, icono: ({ 'Documento': '📄', 'Planilla': '📊', 'Formulario': '📝', 'PDF': '📕', 'Carpeta': '📁', 'Página': '🌐', 'Enlace': '🔗', 'Presentación': '🖼️', 'Archivo ZIP': '🗜️' })[x.tipo] || '📎', borrar: () => this.bBorrar(x) })),
+      bItems: this.bFiltrados().map(x => ({ cardSt: 'background:#10303f;border:1px solid #16455f;border-left:6px solid ' + (Component.BCOL[(x.etiquetas || [])[0]] || '#475569') + ';border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;', tags: (x.etiquetas || []).map(g => ({ txt: g, st: 'font:800 11px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:' + (Component.BCOL[g] || '#475569') + ';color:#08202f;' })), id: x.id, titulo: x.titulo, desc: x.desc || '', cat: x.cat, tipo: x.tipo, fecha: x.fecha ? ' · ' + x.fecha.split('-').reverse().join('/') : '', url: x.url, icono: ({ 'Documento': '📄', 'Planilla': '📊', 'Formulario': '📝', 'PDF': '📕', 'Carpeta': '📁', 'Página': '🌐', 'Enlace': '🔗', 'Presentación': '🖼️', 'Archivo ZIP': '🗜️' })[x.tipo] || '📎', borrar: () => this.bBorrar(x) })),
       verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       verSummerBtn: () => this.setState({ seccion: 'summer' }), verEclipseBtn: () => this.setState({ seccion: 'eclipse' }),
       stSummer: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
