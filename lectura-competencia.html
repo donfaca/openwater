@@ -122,8 +122,9 @@ li button{border:0;background:#33141a;color:#ffb4b4;border-radius:8px;padding:8p
   <button class="btn big" id="fin" style="margin-top:8px;background:#8a1f2b" >■ Finalizar cronómetro de lectura</button>
   <div id="finpanel" style="display:none;margin-top:12px;background:#0d2536;border:1px solid #234a66;border-radius:14px;padding:14px">
     <div style="font-weight:800;font-size:1.05rem;margin-bottom:6px">Lectura finalizada</div>
+    <div id="listo" style="border-radius:12px;padding:12px 14px;margin-bottom:10px;font-weight:700;line-height:1.35;display:none"></div>
     <div class="hint" id="finres" style="margin-bottom:10px"></div>
-    <div style="font-weight:700;margin:4px 0">Cuando la lectura esté cerrada:</div>
+    <div style="font-weight:700;margin:4px 0">Se copia sola a Drive al finalizar. Si falló o seguís leyendo, copiá de nuevo:</div>
     <button class="btn big" id="subir" style="background:#0b8c46;font-size:1.3rem;padding:22px;margin-bottom:8px">☁ COPIAR A DRIVE</button>
     <pre id="subres" style="display:none;white-space:pre-wrap;background:#06141f;border:1px solid #234a66;border-radius:12px;padding:10px;font-size:.85rem;color:#cfe3f1;margin:0 0 8px"></pre>
     <div class="hint" style="margin:6px 0">Plan B si «Copiar a Drive» no funciona: copiá el texto y pegalo en la celda A2 de cada planilla:</div>
@@ -431,12 +432,23 @@ async function subir(){
     }catch(e){ partes.push('✗ '+NOM(pr)+': sin conexión → probá de nuevo cuando tengas señal, o usá «Copiar texto '+NOM(pr)+'».'); }
     guardar(); render();
   }
-  out.textContent = partes.join('\n') || 'No hay lecturas para copiar a Drive.'; resumen();
+  out.textContent = partes.join('\n') || 'No hay lecturas para copiar a Drive.'; resumen(); estadoListo();
 }
 $('#subir').onclick = subir;
+/* al finalizar: se apaga la cámara y SE COPIA SOLO a las planillas de Drive; así queda todo listo para clasificar */
+function estadoListo(){
+  const b = $('#listo'), sin = vivas().filter(x=>!x.up).length, tot = vivas().length;
+  b.style.display = 'block';
+  if(!tot){ b.style.background = '#7a4b00'; b.textContent = 'No hay lecturas guardadas en este teléfono.'; return; }
+  if(!sin){ b.style.background = '#0b5d2e'; b.innerHTML = '✓ LISTO PARA CLASIFICAR: las '+tot+' llegadas ya están en las planillas de Drive. En PRIVADO, abrí el clasificador: solo falta escribir la hora de largada.'; }
+  else { b.style.background = '#8a1f2b'; b.textContent = '⚠ Faltan '+sin+' llegadas por copiar a Drive. Revisá la señal y tocá «Copiar a Drive» de nuevo antes de clasificar.'; }
+}
 $('#fin').onclick = ()=>{
-  if(!confirm('¿Finalizar la lectura? Se apaga la cámara.')) return;
-  apagar(); resumen(); $('#finpanel').style.display = 'block'; $('#finpanel').scrollIntoView({behavior:'smooth'});
+  if(!confirm('¿Finalizar la lectura? Se apaga la cámara y se copian todas las llegadas a las planillas de Drive para clasificar.')) return;
+  apagar(); resumen(); $('#finpanel').style.display = 'block';
+  const b = $('#listo'); b.style.display = 'block'; b.style.background = '#17344a'; b.textContent = 'Copiando a Drive…';
+  $('#finpanel').scrollIntoView({behavior:'smooth'});
+  subir().catch(()=>{ estadoListo(); });
 };
 $('#volver').onclick = ()=>{ $('#finpanel').style.display='none'; };
 $('#xlsx').onclick = guardarLectura;
