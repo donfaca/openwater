@@ -91,17 +91,18 @@
       <div style="text-align:center;padding:50px 0;color:#c9a99a;font-size:15px;">Todavía no hay inscriptos cargados.</div>
     </sc-if>
     <sc-if value="{{ showTable }}"><div style="max-width:1040px;margin:0 auto;padding:18px 40px 0;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;"><span style="color:#7fe3a2;">Presentes: {{ cntOk }}</span><span style="color:#f0a3a3;">No se presentaron: {{ cntNo }}</span><span style="color:#cfe4ee;">Pendientes: {{ cntPend }}</span></div>
-  <div style="max-width:1040px;margin:0 auto;padding:6px 40px 0;text-align:center;font-size:12px;color:#9fc0d2;">El monto abonado y la acreditación se guardan en la planilla de Google. {{ syncMsg }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:6px 40px 0;text-align:center;font-size:12px;color:#9fc0d2;">El monto abonado, la acreditación y la entrega de remera («Sí» = ya entregado) se guardan en la planilla de Google. {{ syncMsg }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Talles de remera:</b> {{ tallesTxt }}</div>
   </sc-if>
     <sc-if value="{{ showTable }}">
       <div class="tbl-scroll">
         <table class="insc">
           <thead>
-            <tr><th style="width:1%;white-space:nowrap;">ID</th><th>Nombre</th><th>Género</th><th>Distancia</th><th>Origen</th><th>Total abonado</th><th>Lentes</th><th>Acreditación</th></tr>
+            <tr><th style="width:1%;white-space:nowrap;">ID</th><th>Nombre</th><th>Género</th><th>Distancia</th><th>Origen</th><th>Talle</th><th title="Sí = ya se entregó">Remera</th><th>Total abonado</th><th>Lentes</th><th>Acreditación</th></tr>
           </thead>
           <tbody>
             <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-              <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="width:104px;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:6px;color:inherit;font:inherit;font-weight:700;padding:6px 8px;"></td><td style="white-space:nowrap;"><button onClick="{{ r.onLSi }}" style="{{ r.lSiStyle }}">Sí</button> <button onClick="{{ r.onLNo }}" style="{{ r.lNoStyle }}">No</button></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
+              <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td style="font-weight:800;white-space:nowrap;">{{ r.talleTxt }}</td><td style="white-space:nowrap;"><button onClick="{{ r.onESi }}" style="{{ r.eSiStyle }}">Sí</button> <button onClick="{{ r.onENo }}" style="{{ r.eNoStyle }}">No</button></td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="width:104px;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:6px;color:inherit;font:inherit;font-weight:700;padding:6px 8px;"></td><td style="white-space:nowrap;"><button onClick="{{ r.onLSi }}" style="{{ r.lSiStyle }}">Sí</button> <button onClick="{{ r.onLNo }}" style="{{ r.lNoStyle }}">No</button></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
             </sc-for>
           </tbody>
         </table>
@@ -131,6 +132,8 @@ class Component extends DCLogic {
   loadAcred(){ try{ this._ac = JSON.parse(localStorage.getItem(Component.ACRED_KEY)||'{}')||{}; }catch(e){ this._ac={}; } }
   saveAcred(){ try{ localStorage.setItem(Component.ACRED_KEY, JSON.stringify(this._ac||{})); }catch(e){} this.forceUpdate(); }
   setMonto(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var v=String(val||'').trim(); if(v){ var n=Number(v.replace(/[^0-9]/g,'')); o.monto = n ? ('$'+n.toLocaleString('es-AR')) : v; } else delete o.monto; this._ac[key]=o; this.saveAcred(); this.enviar(r,{monto:String(o.monto||'').replace(/[^0-9]/g,'')}); return o.monto||''; }
+  entActual(o,r){ return (o.ent!==undefined && Date.now()-(o.entT||0)<900000) ? o.ent : r.entSheet; }
+  setEntrega(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var nuevo=(this.entActual(o,r)===val)?'':val; o.ent=nuevo; o.entT=Date.now(); this._ac[key]=o; this.saveAcred(); this.enviar(r,{entrega: nuevo==='si'?'Sí':(nuevo==='no'?'No':'')}); }
   setEstado(key,est,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var cur=(o.estado!==undefined)?o.estado:(r.estadoSheet||''); if(est==='no' && cur!=='no' && !window.confirm('¿Marcar a '+r.nombre+' como eliminado (no se presentó)? Se puede deshacer con el botón «Deshacer».')) return; o.estado=(cur===est)?'':est; this._ac[key]=o; this.saveAcred(); this.enviar(r,{estado:o.estado}); }
   setLentes(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var cur=(o.lentes!==undefined)?o.lentes:(r.lentesSheet||''); o.lentes=(cur===val)?'':val; this._ac[key]=o; this.saveAcred(); }
   enviar(r,extra){ var self=this; var dni=String(r.key||'').split('|')[1]||''; var body=Object.assign({accion:'acreditar',evento:'eclipse',clave:Component.PIN,dni:dni,nombre:r.nombre},extra); self._msg='Guardando en la planilla…'; self.forceUpdate(); fetch(Component.ENDPOINT,{method:'POST',body:JSON.stringify(body)}).then(function(x){return x.json();}).then(function(j){ self._msg=(j&&j.ok)?'✓ Guardado en la planilla':('No se pudo guardar en la planilla'+(j&&j.error?': '+j.error:'')); self.forceUpdate(); }).catch(function(){ self._msg='No se pudo guardar en la planilla (sin conexión)'; self.forceUpdate(); }); }
@@ -201,7 +204,7 @@ class Component extends DCLogic {
     var pIdx=this.findCol(hn,['dinero entregado','monto abonado','total abonado','monto']);
     var out=[];
     var dniIdx=this.findCol(hn,['dni','documento']);
-    var notIdx=this.findCol(hn,['notas']);
+    var notIdx=this.findCol(hn,['notas']); var tIdx=this.findCol(hn,['talle']), eIdx=this.findCol(hn,['remera entregada']);
     var emIdx=this.findCol(hn,['correo','email','e-mail','mail']);
     for(var i=1;i<all.length;i++){
       var r=all[i]; if(!r) continue;
@@ -214,6 +217,8 @@ class Component extends DCLogic {
       out.push({
         dorsal: out.length+1,
         lentesSheet: notIdx>=0 ? (/\[SIN LENTES\]/i.test(r[notIdx]||"")?"no":(/\[LENTES\]/i.test(r[notIdx]||"")?"si":"")) : "",
+        talle: (function(){ var x = tIdx>=0 ? String(r[tIdx]||'').trim().toUpperCase() : ''; if(!x && notIdx>=0){ var m=String(r[notIdx]||'').match(/Talle(?: remera| poncho)?:\s*(XXXL|XXL|XL|L|M|S|XS)\b/i); if(m) x=m[1].toUpperCase(); } return x; })(),
+        entSheet: eIdx>=0 ? (/^s/i.test(String(r[eIdx]||'').trim()) ? 'si' : (/^n/i.test(String(r[eIdx]||'').trim()) ? 'no' : '')) : '',
         estadoSheet: notIdx>=0 ? (/NO SE PRESENT/i.test(r[notIdx]||"")?"no":(/\[ACREDITADO\]/i.test(r[notIdx]||"")?"ok":"")) : "",
         key: self.norm(nombre)+"|"+(dniIdx>=0?String(r[dniIdx]||"").replace(/\D/g,""):""),
         nombre: nombre, email: (emIdx>=0?String(r[emIdx]||''):''),
@@ -229,12 +234,19 @@ class Component extends DCLogic {
   renderVals(){
     var s=this.state, rows=s.rows;
     var self=this, ac=this._ac||{}, ok=0, no=0;
+    self._tc={};
     var rowsV=(rows||[]).map(function(r){
       var o=ac[r.key]||{}; if(r.fromPagos){ o=Object.assign({},o); delete o.monto; delete o.falta; } var est=(o.estado!==undefined)?o.estado:r.estadoSheet;
       if(est==='ok') ok++; else if(est==='no') no++;
       var len=(o.lentes!==undefined)?o.lentes:r.lentesSheet;
       var lb='cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);';
+      var ent=self.entActual(o,r), eb='cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);';
+      if(est!=='no' && r.talle){ self._tc=self._tc||{}; self._tc[r.talle]=(self._tc[r.talle]||0)+1; }
       return Object.assign({}, r, {
+        talleTxt: r.talle||'—',
+        onESi: function(){ self.setEntrega(r.key,'si',r); }, onENo: function(){ self.setEntrega(r.key,'no',r); },
+        eSiStyle: eb + (ent==='si' ? 'background:#1f6f43;color:#fff;box-shadow:0 0 0 2px #7fe3a2;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
+        eNoStyle: eb + (ent==='no' ? 'background:#7a1f1f;color:#fff;box-shadow:0 0 0 2px #f0a3a3;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
         onLSi: function(){ self.setLentes(r.key,'si',r); },
         onLNo: function(){ self.setLentes(r.key,'no',r); },
         lSiStyle: lb + (len==='si' ? 'background:#1f6f43;color:#fff;box-shadow:0 0 0 2px #7fe3a2;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
@@ -252,6 +264,7 @@ class Component extends DCLogic {
       });
     });
     return {
+      tallesTxt: ['XS','S','M','L','XL','XXL','XXXL'].filter(function(k){ return self._tc[k]; }).map(function(k){ return k+': '+self._tc[k]; }).join('  ·  ')+(Object.keys(self._tc).some(function(k){ return ['XS','S','M','L','XL','XXL','XXXL'].indexOf(k)<0; })?'  ·  otros':''),
       syncMsg: self._msg||"", cntOk: ok, cntNo: no, cntPend: (rows||[]).length-ok-no,
       loading: !!s.loading,
       showError: !!s.error,

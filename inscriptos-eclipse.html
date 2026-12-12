@@ -23,8 +23,8 @@
     a { color:#F4A11B; text-decoration:none; }
     a:hover { color:#ffcf7a; }
     table.insc { width:100%; border-collapse:collapse; background:#1A0B08; border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); font-size:15px; }
-    .insc th { background:#120608; color:#c9a24d; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:14px; text-align:left; padding:16px 20px; border-bottom:2px solid #3a1712; }
-    .insc td { padding:13px 20px; border-bottom:1px solid #3a1712; color:#FFF8F5; }
+    .insc th { background:#120608; color:#c9a24d; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:14px; text-align:left; padding:16px 8px; border-bottom:2px solid #3a1712; }
+    .insc td { padding:13px 8px; border-bottom:1px solid #3a1712; color:#FFF8F5; }
     .insc td:first-child { font-weight:600; }
     .insc tbody tr:nth-child(even) { background:rgba(255,255,255,.03); }
     .insc tbody tr:hover { background:rgba(244,161,27,.12); }
@@ -84,7 +84,7 @@
     <a href="https://docs.google.com/spreadsheets/d/1jHhL0-7iVixI4w3fWFM4kJeS0R2bwoWfOjIt2n_E8SM/edit" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#1A0B08;border:1px solid #3a1712;color:#FFF8F5;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;">Abrir planilla Eclipse ↗</a>
   </div>
 
-  <div style="max-width:1040px;margin:0 auto 70px;padding:26px 40px 0;">
+  <div style="max-width:1360px;margin:0 auto 70px;padding:26px 24px 0;">
     <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
       <div style="text-align:center;padding:60px 0;color:#c9a99a;font-size:16px;">Cargando inscriptos…</div>
     </sc-if>
@@ -95,19 +95,20 @@
       <div style="text-align:center;padding:60px 0;color:#c9a99a;font-size:16px;">Todavía no hay inscriptos cargados.</div>
     </sc-if>
     <sc-if value="{{ showTable }}"><div style="max-width:1040px;margin:0 auto;padding:18px 40px 0;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;"><span style="color:#7fe3a2;">Presentes: {{ cntOk }}</span><span style="color:#f0a3a3;">No se presentaron: {{ cntNo }}</span><span style="color:#cfe4ee;">Pendientes: {{ cntPend }}</span></div>
-  <div style="max-width:1040px;margin:0 auto;padding:6px 40px 0;text-align:center;font-size:12px;color:#9fc0d2;">El monto abonado y la acreditación se guardan en la planilla de Google. {{ syncMsg }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:6px 40px 0;text-align:center;font-size:12px;color:#9fc0d2;">El monto abonado, la acreditación y la entrega de remera («Sí» = ya entregado) se guardan en la planilla de Google. {{ syncMsg }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Talles de remera:</b> {{ tallesTxt }}</div>
   </sc-if>
     <sc-if value="{{ showTable }}">
-      <table class="insc">
+      <div style="overflow-x:auto;border-radius:14px;"><table class="insc">
         <thead>
-          <tr><th style="width:1%;white-space:nowrap;">ID</th><th>Nombre</th><th>Género</th><th>Distancia</th><th>Origen</th><th>Total abonado</th><th>Falta abonar</th><th>Lentes</th><th>Acreditación</th></tr>
+          <tr><th style="width:1%;white-space:nowrap;">ID</th><th>Nombre</th><th>Género</th><th>Distancia</th><th>Origen</th><th>Talle</th><th title="Sí = ya se entregó">Remera</th><th>Total abonado</th><th>Falta abonar</th><th>Lentes</th><th>Acreditación</th></tr>
         </thead>
         <tbody>
           <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-            <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="{{ r.montoStyle }}"></td><td><input key="{{ r.faltaKey }}" defaultValue="{{ r.falta }}" onBlur="{{ r.onFalta }}" onKeyDown="{{ r.onKey }}" inputmode="numeric" style="{{ r.faltaStyle }}"></td><td style="white-space:nowrap;"><button onClick="{{ r.onLSi }}" style="{{ r.lSiStyle }}">Sí</button> <button onClick="{{ r.onLNo }}" style="{{ r.lNoStyle }}">No</button></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
+            <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td style="font-weight:800;white-space:nowrap;">{{ r.talleTxt }}</td><td style="white-space:nowrap;"><button onClick="{{ r.onESi }}" style="{{ r.eSiStyle }}">Sí</button> <button onClick="{{ r.onENo }}" style="{{ r.eNoStyle }}">No</button></td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="{{ r.montoStyle }}"></td><td><input key="{{ r.faltaKey }}" defaultValue="{{ r.falta }}" onBlur="{{ r.onFalta }}" onKeyDown="{{ r.onKey }}" inputmode="numeric" style="{{ r.faltaStyle }}"></td><td style="white-space:nowrap;"><button onClick="{{ r.onLSi }}" style="{{ r.lSiStyle }}">Sí</button> <button onClick="{{ r.onLNo }}" style="{{ r.lNoStyle }}">No</button></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
           </sc-for>
         </tbody>
-      </table>
+      </table></div>
     </sc-if>
   </div>
 
@@ -138,6 +139,8 @@ class Component extends DCLogic {
   saveAcred(){ try{ localStorage.setItem(Component.ACRED_KEY, JSON.stringify(this._ac||{})); }catch(e){} this.forceUpdate(); }
   setMonto(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var v=String(val||'').trim(); delete o.falta; if(v){ var n=Number(v.replace(/[^0-9]/g,'')); o.monto = n ? ('$'+n.toLocaleString('es-AR')) : v; } else delete o.monto; this._ac[key]=o; this.saveAcred(); this.enviar(r,{monto:String(o.monto||'').replace(/[^0-9]/g,'')}); return o.monto||''; }
   setFalta(key,val){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var v=String(val||'').replace(/[^0-9]/g,''); if(v==='') delete o.falta; else o.falta=Number(v); this._ac[key]=o; this.saveAcred(); }
+  entActual(o,r){ return (o.ent!==undefined && Date.now()-(o.entT||0)<900000) ? o.ent : r.entSheet; }
+  setEntrega(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var nuevo=(this.entActual(o,r)===val)?'':val; o.ent=nuevo; o.entT=Date.now(); this._ac[key]=o; this.saveAcred(); this.enviar(r,{entrega: nuevo==='si'?'Sí':(nuevo==='no'?'No':'')}); }
   setEstado(key,est,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var cur=(o.estado!==undefined)?o.estado:(r.estadoSheet||''); if(est==='no' && cur!=='no' && !window.confirm('¿Marcar a '+r.nombre+' como eliminado (no se presentó)? Se puede deshacer con el botón «Deshacer».')) return; o.estado=(cur===est)?'':est; this._ac[key]=o; this.saveAcred(); this.enviar(r,{estado:o.estado}); }
   setLentes(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var cur=(o.lentes!==undefined)?o.lentes:(r.lentesSheet||''); o.lentes=(cur===val)?'':val; this._ac[key]=o; this.saveAcred(); }
   enviar(r,extra){ var self=this; var dni=String(r.key||'').split('|')[1]||''; var body=Object.assign({accion:'acreditar',evento:'eclipse',clave:Component.PIN,dni:dni,nombre:r.nombre},extra); self._msg='Guardando en la planilla…'; self.forceUpdate(); fetch(Component.ENDPOINT,{method:'POST',body:JSON.stringify(body)}).then(function(x){return x.json();}).then(function(j){ self._msg=(j&&j.ok)?'✓ Guardado en la planilla':('No se pudo guardar en la planilla'+(j&&j.error?': '+j.error:'')); self.forceUpdate(); }).catch(function(){ self._msg='No se pudo guardar en la planilla (sin conexión)'; self.forceUpdate(); }); }
@@ -209,7 +212,7 @@ class Component extends DCLogic {
     var fIdx=this.findCol(hn,['fecha de envio','marca temporal','fecha']);
     var out=[];
     var dniIdx=this.findCol(hn,['dni','documento']);
-    var notIdx=this.findCol(hn,['notas']);
+    var notIdx=this.findCol(hn,['notas']); var tIdx=this.findCol(hn,['talle']), eIdx=this.findCol(hn,['remera entregada']);
     var emIdx=this.findCol(hn,['correo','email','e-mail','mail']);
     for(var i=1;i<all.length;i++){
       var r=all[i]; if(!r) continue;
@@ -222,6 +225,8 @@ class Component extends DCLogic {
       out.push({
         dorsal: out.length+1,
         lentesSheet: notIdx>=0 ? (/\[SIN LENTES\]/i.test(r[notIdx]||"")?"no":(/\[LENTES\]/i.test(r[notIdx]||"")?"si":"")) : "",
+        talle: (function(){ var x = tIdx>=0 ? String(r[tIdx]||'').trim().toUpperCase() : ''; if(!x && notIdx>=0){ var m=String(r[notIdx]||'').match(/Talle(?: remera| poncho)?:\s*(XXXL|XXL|XL|L|M|S|XS)\b/i); if(m) x=m[1].toUpperCase(); } return x; })(),
+        entSheet: eIdx>=0 ? (/^s/i.test(String(r[eIdx]||'').trim()) ? 'si' : (/^n/i.test(String(r[eIdx]||'').trim()) ? 'no' : '')) : '',
         estadoSheet: notIdx>=0 ? (/NO SE PRESENT/i.test(r[notIdx]||"")?"no":(/\[ACREDITADO\]/i.test(r[notIdx]||"")?"ok":"")) : "",
         key: self.norm(nombre)+"|"+(dniIdx>=0?String(r[dniIdx]||"").replace(/\D/g,""):""),
         nombre: nombre, email: (emIdx>=0?String(r[emIdx]||''):''),
@@ -247,6 +252,7 @@ class Component extends DCLogic {
   renderVals(){
     var s=this.state, rows=s.rows;
     var self=this, ac=this._ac||{}, ok=0, no=0, sumC=0, sumF=0;
+    self._tc={};
     var rowsV=(rows||[]).map(function(r){
       var o=ac[r.key]||{}; if(r.fromPagos){ o=Object.assign({},o); delete o.monto; delete o.falta; } var est=(o.estado!==undefined)?o.estado:r.estadoSheet;
       if(est==='ok') ok++; else if(est==='no') no++;
@@ -254,7 +260,13 @@ class Component extends DCLogic {
       var lb='cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);';
       var fn=(o.falta!==undefined)?o.falta:self.faltaNum(r,o,len);
       if(est!=='no'){ sumC+=Number(String(o.monto||(r.abonado==='—'?'':r.abonado)).replace(/[^0-9]/g,''))||0; sumF+=fn; }
+      var ent=self.entActual(o,r), eb='cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);';
+      if(est!=='no' && r.talle){ self._tc=self._tc||{}; self._tc[r.talle]=(self._tc[r.talle]||0)+1; }
       return Object.assign({}, r, {
+        talleTxt: r.talle||'—',
+        onESi: function(){ self.setEntrega(r.key,'si',r); }, onENo: function(){ self.setEntrega(r.key,'no',r); },
+        eSiStyle: eb + (ent==='si' ? 'background:#1f6f43;color:#fff;box-shadow:0 0 0 2px #7fe3a2;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
+        eNoStyle: eb + (ent==='no' ? 'background:#7a1f1f;color:#fff;box-shadow:0 0 0 2px #f0a3a3;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
         falta: '$'+fn.toLocaleString('es-AR'), faltaKey: r.key+'|'+fn, montoStyle: 'width:104px;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:6px;color:inherit;font:inherit;font-weight:700;padding:6px 8px;'+(fn===0?'background:#1f6f43;border:1px solid rgba(255,255,255,.35);color:#fff;':'background:#f2c230;border:1px solid #c9a24d;color:#1b1405;'), onFalta: function(e){ self.setFalta(r.key,e.target.value); },
         faltaStyle: 'width:104px;box-sizing:border-box;font:inherit;text-align:center;font-weight:800;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.35);color:#fff;background:'+(fn===0?'#1f6f43':'#b3261e')+';',
         onLSi: function(){ self.setLentes(r.key,'si',r); },
@@ -274,6 +286,7 @@ class Component extends DCLogic {
       });
     });
     return {
+      tallesTxt: ['XS','S','M','L','XL','XXL','XXXL'].filter(function(k){ return self._tc[k]; }).map(function(k){ return k+': '+self._tc[k]; }).join('  ·  ')+(Object.keys(self._tc).some(function(k){ return ['XS','S','M','L','XL','XXL','XXXL'].indexOf(k)<0; })?'  ·  otros':''),
       syncMsg: self._msg||"", cntOk: ok, cntNo: no, cntPend: (rows||[]).length-ok-no,
       loading: !!s.loading,
       showError: !!s.error,
