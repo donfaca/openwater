@@ -80,34 +80,24 @@
         <b>Categoría:</b> «Adaptada» sale de la casilla de la ficha; el resto es <b>Cuero</b> salvo que la columna «Traje» de la planilla de inscriptos diga <b>Neopreno</b>. <b>Campeonato:</b> el puesto se cuenta dentro de cada sexo y categoría; solo puntúan quienes terminaron 5K y 10K; si empatan en puntos, desempata el mejor puesto en 10K y luego el tiempo total.
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
-        <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="width:28px;height:28px;border-radius:50%;background:#c9a24d;color:#1b1405;font:800 15px 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;">1</span><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;">Cargar inscriptos</span></div>
-          <div style="color:#a9c6d6;font-size:14px;line-height:1.45;flex:1;">Se lee sola de la planilla de inscriptos de Summer al calcular (número, nombre, género, prueba, categoría adaptada y traje). Ahí se completa la columna «Traje» (Cuero / Neopreno).</div>
-          <div style="color:#ffd58a;font-size:13px;font-weight:700;">{{ sInscInfo }}</div>
-          <button onClick="{{ sCargar }}" style="background:#ff6b5e;color:#2a0603;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Probar lectura</button>
+      <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <div style="color:#a9c6d6;font-size:14px;line-height:1.5;">Los inscriptos y los tiempos se leen solos de Drive, en vivo, al abrir esta pantalla y cada vez que calculás. Los tiempos los carga <b>Lectura de la competencia</b> al copiar a Drive. Solo falta la hora de largada de cada prueba.</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+          <label style="font-size:13px;color:#a9c6d6;">Hora de largada 5K (hh:mm:ss)<input value="{{ sLarg5 }}" onInput="{{ sOnLarg5 }}" placeholder="09:00:00" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:700 16px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Hora de largada 10K (hh:mm:ss)<input value="{{ sLarg10 }}" onInput="{{ sOnLarg10 }}" placeholder="12:00:00" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:700 16px 'Barlow',sans-serif;"></label>
         </div>
-        <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="width:28px;height:28px;border-radius:50%;background:#c9a24d;color:#1b1405;font:800 15px 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;">2</span><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;">Tiempos 5K</span></div>
-          <div style="color:#a9c6d6;font-size:14px;line-height:1.45;flex:1;">Se lee sola de la planilla de Drive «Tiempos Summer 5K» (columnas: Dorsal y Hora de arribo). El nadador, sexo, categoría y traje salen de la planilla de inscriptos por el dorsal. Si dejás la largada vacía, la columna se toma como tiempo de nado.</div>
-          <label style="font-size:13px;color:#a9c6d6;">Hora de largada 5K (hh:mm:ss)<input value="{{ sLarg5 }}" onInput="{{ sOnLarg5 }}" placeholder="09:00:00" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:700 15px 'Barlow',sans-serif;"></label>
-          <div style="color:#ffd58a;font-size:13px;font-weight:700;">{{ sInfo5 }}</div>
-          <button onClick="{{ sLeer5 }}" style="background:transparent;color:#86efac;border:1px solid #4ade80;border-radius:9px;padding:10px 14px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Probar lectura 5K</button>
-        </div>
-        <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="width:28px;height:28px;border-radius:50%;background:#c9a24d;color:#1b1405;font:800 15px 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;">3</span><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;">Tiempos 10K</span></div>
-          <div style="color:#a9c6d6;font-size:14px;line-height:1.45;flex:1;">Planilla «Tiempos Summer 10K», mismo formato que el 5K. El 10K es otro día y otra largada.</div>
-          <label style="font-size:13px;color:#a9c6d6;">Hora de largada 10K (hh:mm:ss)<input value="{{ sLarg10 }}" onInput="{{ sOnLarg10 }}" placeholder="12:00:00" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:700 15px 'Barlow',sans-serif;"></label>
-          <div style="color:#ffd58a;font-size:13px;font-weight:700;">{{ sInfo10 }}</div>
-          <button onClick="{{ sLeer10 }}" style="background:transparent;color:#86efac;border:1px solid #4ade80;border-radius:9px;padding:10px 14px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Probar lectura 10K</button>
-        </div>
-        <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="width:28px;height:28px;border-radius:50%;background:#c9a24d;color:#1b1405;font:800 15px 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;">4</span><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;">Calcular</span></div>
-          <div style="color:#a9c6d6;font-size:14px;line-height:1.45;flex:1;">Lee de Drive inscriptos y tiempos (5K y 10K) y arma General Cuero, podios por sexo y categoría y el Campeonato.</div>
-          <button onClick="{{ sRun }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Calcular clasificación</button>
-          <button onClick="{{ sSim }}" style="background:transparent;color:#ff9a90;border:1px dashed #ff6b5e;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Solo prueba: sortear tiempos</button>
+        <div style="display:flex;flex-direction:column;gap:3px;color:#ffd58a;font-size:13px;font-weight:700;"><div>{{ sInscInfo }}</div><div>{{ sInfo5 }}</div><div>{{ sInfo10 }}</div></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <button onClick="{{ sRun }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:10px;padding:14px 26px;font:900 17px 'Barlow',sans-serif;cursor:pointer;">Calcular clasificación</button>
+          <a href="https://docs.google.com/spreadsheets/d/181aw4FZxcrQKK0SbkEmJFLP7yuIukIi6XNccLt0ZI9M/edit" target="_blank" rel="noopener" style="text-decoration:none;color:#5ACBE0;font:700 13px Barlow,sans-serif;border:1px solid #2a6f86;border-radius:8px;padding:7px 11px;">Planilla de tiempos 5K ↗</a><a href="https://docs.google.com/spreadsheets/d/1LlLKAKyFGH0fjgXVCPMAn-IAygBc_RRpqXYbA2t6lcc/edit" target="_blank" rel="noopener" style="text-decoration:none;color:#5ACBE0;font:700 13px Barlow,sans-serif;border:1px solid #2a6f86;border-radius:8px;padding:7px 11px;">Planilla de tiempos 10K ↗</a><a href="https://docs.google.com/spreadsheets/d/18u_DigYqYoMp0vNZF96zJJyL254n-bL1MraNeXS-2sg/edit" target="_blank" rel="noopener" style="text-decoration:none;color:#5ACBE0;font:700 13px Barlow,sans-serif;border:1px solid #2a6f86;border-radius:8px;padding:7px 11px;">Inscriptos Summer ↗</a>
         </div>
       </div>
+      <details style="margin-top:10px;"><summary style="cursor:pointer;color:#7f9fb2;font-size:12px;">Herramientas de prueba (no usar el día de la carrera)</summary>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <button onClick="{{ sSim }}" style="background:transparent;color:#ff9a90;border:1px dashed #ff6b5e;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Sortear tiempos de prueba</button>
+          <button onClick="{{ sSimOff }}" style="background:transparent;color:#cfe4ee;border:1px solid #3b5a6b;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Volver a los datos reales de Drive</button>
+        </div>
+      </details>
 
       <div style="margin-top:14px;min-height:22px;color:#ffd58a;font-weight:600;">{{ sMsg }}</div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px;">
@@ -144,29 +134,15 @@
     <sc-if value="{{ verEclipse }}" hint-placeholder-val="{{ false }}">
     <div style="max-width:1100px;margin:0 auto;padding:28px 24px 0;">
       <h1 style="font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:.05em;margin:0;">CLASIFICACIÓN · OWECLIPSE 2027</h1>
-      <p style="color:#a9c6d6;margin:4px 0 20px;max-width:760px;">Seguí los 3 pasos. Se cruzan la lista de inscriptos y el archivo de tiempos por número de nadador. Salen 4 tablas: Mujeres y Hombres, cada uno en Cuero y Neopreno, con las medallas del 1.º al 8.º resaltadas.</p>
+      <p style="color:#a9c6d6;margin:4px 0 20px;max-width:760px;">Se cruzan la lista de inscriptos y los tiempos de llegada por número de dorsal. Salen 4 tablas: Mujeres y Hombres, cada uno en Cuero y Neopreno, con las medallas del 1.º al 8.º resaltadas.</p>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
-        <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="width:28px;height:28px;border-radius:50%;background:#c9a24d;color:#1b1405;font:800 15px 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;">1</span><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;">Cargar inscriptos</span></div>
-          <div style="color:#a9c6d6;font-size:14px;line-height:1.45;flex:1;">Lee la planilla de inscriptos (número ID, nombre, género).</div>
-          <div style="color:#ffd58a;font-size:13px;font-weight:700;">{{ inscInfo }}</div>
-          <button onClick="{{ cargarReal }}" style="background:#ff6b5e;color:#2a0603;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Leer inscriptos</button>
-        </div>
-        <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="width:28px;height:28px;border-radius:50%;background:#c9a24d;color:#1b1405;font:800 15px 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;">2</span><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;">Cargar tiempos</span></div>
-          <div style="color:#a9c6d6;font-size:14px;line-height:1.45;flex:1;">Se lee sola de la planilla de Drive «Tiempos-Eclipse-2.5K-2027» (columnas: Dorsal y Hora de arribo hh:mm:ss), que completa «Lectura de la competencia» (Eclipse). También podés subir un archivo a mano. El tiempo de nado es la hora de llegada menos la hora de largada; nombre, género y traje salen de los inscriptos.</div>
-          <label style="font-size:13px;color:#a9c6d6;">Hora de largada (hh:mm:ss)<input value="{{ largada }}" onInput="{{ onLargada }}" placeholder="10:45:00" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:9px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:700 15px 'Barlow',sans-serif;"></label>
-          <div style="color:#ffd58a;font-size:13px;font-weight:700;">{{ tiemInfo }}</div>
-          <button onClick="{{ eLeer }}" style="background:#ff6b5e;color:#2a0603;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Leer tiempos de la planilla</button>
-          <label style="background:transparent;color:#cfe4ee;border:1px solid #3b5a6b;border-radius:9px;padding:10px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;text-align:center;">Subir archivo de tiempos a mano<input type="file" accept=".xlsx,.xls,.csv,.txt,.tsv" onChange="{{ onTiempos }}" style="display:none;"></label>
-          <button onClick="{{ plantilla }}" style="background:transparent;color:#86efac;border:1px solid #4ade80;border-radius:9px;padding:10px 14px;font:800 14px 'Barlow',sans-serif;cursor:pointer;">Descargar planilla de tiempos (Excel)</button>
-          <button onClick="{{ simular }}" style="background:transparent;color:#ff9a90;border:1px dashed #ff6b5e;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Solo prueba: sortear tiempos</button>
-        </div>
-        <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;align-items:center;gap:10px;"><span style="width:28px;height:28px;border-radius:50%;background:#c9a24d;color:#1b1405;font:800 15px 'Barlow',sans-serif;display:flex;align-items:center;justify-content:center;">3</span><span style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.05em;">Calcular</span></div>
-          <div style="color:#a9c6d6;font-size:14px;line-height:1.45;flex:1;">Cruza ambos archivos por número, ordena por tiempo y arma las 4 tablas.</div>
-          <button onClick="{{ run }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Calcular clasificación</button>
+      <div style="background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <div style="color:#a9c6d6;font-size:14px;line-height:1.5;">Los inscriptos y los tiempos se leen solos de Drive, en vivo, al abrir esta pantalla y cada vez que calculás. Los tiempos los carga <b>Lectura de la competencia</b> al copiar a Drive. Solo falta la hora de largada. El tiempo de nado es la hora de llegada menos la de largada.</div>
+        <label style="font-size:13px;color:#a9c6d6;max-width:300px;">Hora de largada (hh:mm:ss)<input value="{{ largada }}" onInput="{{ onLargada }}" placeholder="10:45:00" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:700 16px 'Barlow',sans-serif;"></label>
+        <div style="display:flex;flex-direction:column;gap:3px;color:#ffd58a;font-size:13px;font-weight:700;"><div>{{ inscInfo }}</div><div>{{ tiemInfo }}</div></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+          <button onClick="{{ run }}" style="background:#c9a24d;color:#1b1405;border:0;border-radius:10px;padding:14px 26px;font:900 17px 'Barlow',sans-serif;cursor:pointer;">Calcular clasificación</button>
+          <a href="https://docs.google.com/spreadsheets/d/1yMyf2fQcfIut9VwZHgWX3MOs4cIxojyEg6eMEB7TYg4/edit" target="_blank" rel="noopener" style="text-decoration:none;color:#5ACBE0;font:700 13px Barlow,sans-serif;border:1px solid #2a6f86;border-radius:8px;padding:7px 11px;">Planilla de tiempos Eclipse ↗</a><a href="https://docs.google.com/spreadsheets/d/1jHhL0-7iVixI4w3fWFM4kJeS0R2bwoWfOjIt2n_E8SM/edit" target="_blank" rel="noopener" style="text-decoration:none;color:#5ACBE0;font:700 13px Barlow,sans-serif;border:1px solid #2a6f86;border-radius:8px;padding:7px 11px;">Inscriptos Eclipse ↗</a>
         </div>
       </div>
 
@@ -181,6 +157,15 @@
 
       <details style="margin-top:18px;background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:12px 16px;">
         <summary style="cursor:pointer;font-weight:700;color:#cfe4ee;">Ver y editar datos (avanzado)</summary>
+        <div style="margin:10px 0 4px;padding:10px 12px;border:1px dashed #3b5a6b;border-radius:10px;">
+          <div style="color:#7f9fb2;font-size:12px;margin-bottom:8px;">Carga manual y pruebas (solo si algo falla; no usar el día de la carrera)</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <label style="background:transparent;color:#cfe4ee;border:1px solid #3b5a6b;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Subir archivo de tiempos a mano<input type="file" accept=".xlsx,.xls,.csv,.txt,.tsv" onChange="{{ onTiempos }}" style="display:none;"></label>
+            <button onClick="{{ plantilla }}" style="background:transparent;color:#86efac;border:1px solid #4ade80;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Descargar planilla en blanco</button>
+            <button onClick="{{ simular }}" style="background:transparent;color:#ff9a90;border:1px dashed #ff6b5e;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Sortear tiempos de prueba</button>
+            <button onClick="{{ eSimOff }}" style="background:transparent;color:#cfe4ee;border:1px solid #3b5a6b;border-radius:9px;padding:8px 14px;font:700 13px 'Barlow',sans-serif;cursor:pointer;">Volver a los datos reales de Drive</button>
+          </div>
+        </div>
         <p style="color:#a9c6d6;font-size:13px;margin:10px 0 8px;">Resultado del cruce, una fila por nadador. Si lo editás a mano o subís un CSV, el cálculo usa este texto en lugar de los pasos 1 y 2 (vuelve a los archivos al cargarlos de nuevo).</p>
         <textarea value="{{ text }}" onInput="{{ onText }}" style="width:100%;box-sizing:border-box;height:200px;padding:12px;border-radius:10px;border:1px solid #3b5a6b;background:#08202f;color:#fff;font:13px ui-monospace,Menlo,monospace;resize:vertical;"></textarea>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px;">
@@ -594,8 +579,8 @@ class Component extends DCLogic {
   static T5_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHgr5X2OhmL9Vc2B1WRXMK2iMLp2DV0PJObVQVLEX4r0VTRCA-2iMElq_nyChlInVVWMWfiTD717vz/pub?output=csv';
   static ET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM0m6la5kw-CtnL6Xe5Yy2GMFJyrTAq2GQzCR24maohzwDsNwfXllU_Q1wOX2941TIi8Qr36jjolXp/pub?output=csv';
   static T10_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsvrGuJociaZAOtCQ9KvpIlmHTJ4vqH2YKbAIyuE6czWurUH1NDnBhXmNTtwAYoL0hwTJEmapelsrm/pub?output=csv';
-  state = { bList: [], bCats: [], bMsg: '', bQ: '', bCat: 'Todas', bTag: 'Todos', bAbierto: false, bF: null, bFMsg: '', bPlanilla: '', bCargado: false, paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '10:45:00', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
-  componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} this.paTimer = setInterval(this.paAuto, 30000); }
+  state = { bList: [], bCats: [], bMsg: '', bQ: '', bCat: 'Todas', bTag: 'Todos', bAbierto: false, bF: null, bFMsg: '', bPlanilla: '', bCargado: false, paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
+  componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} try { const L = JSON.parse(localStorage.getItem('ow-larg') || '{}'); this.setState({ sLarg5: L.s5 || '', sLarg10: L.s10 || '', largada: L.e || '' }); } catch (e) {} this.paTimer = setInterval(this.paAuto, 30000); }
   componentWillUnmount() { if (this.paTimer) clearInterval(this.paTimer); }
   /* cada 30 s, con la pestaña de pagos abierta, vuelve a leer la lista para que se vean los cambios hechos en la planilla */
   paAuto = () => {
@@ -607,6 +592,7 @@ class Component extends DCLogic {
       if (r && r.ok) this.setState({ paList: r.pagos, paIng: r.ingresos || [], paPlanilla: r.planilla, paAcre: r.totalAcreditado, paPend: r.totalPorConfirmar });
     }).catch(() => { this.paOcupado = false; });
   };
+  guardarLarg = o => { try { const L = Object.assign(JSON.parse(localStorage.getItem('ow-larg') || '{}'), o); localStorage.setItem('ow-larg', JSON.stringify(L)); } catch (e) {} };
   norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
   tsec(v) {
     v = String(v || '').trim().replace(',', '.'); if (!v) return null;
@@ -660,10 +646,20 @@ class Component extends DCLogic {
     this.setState({ text: L.join('\n'), extra: sobran.length ? ' Sin inscripto en la lista: N.º ' + sobran.join(', ') + '.' : '' });
     this.mtext = L.join('\n'); return true;
   }
-  run = () => {
-    if (Component.ET_URL && !this.state.manual && !this.state.simT) { this.eLeerWeb().then(ok => { if (ok) this.runLocal(); }); return; }
+  run = (ab) => { const alAbrir = ab === true;
+    if (!this.state.manual && !this.state.simT) {
+      this.setState({ msg: 'Leyendo inscriptos y tiempos de Drive…' });
+      Promise.all([this.cargarReal(), this.eLeerWeb()]).then(r => {
+        if (!r[0] || !r[1]) return;
+        if (alAbrir && !String(this.state.largada || '').trim()) { this.setState({ msg: 'Escribí la hora de largada y apretá «Calcular clasificación».' }); return; }
+        this.runLocal();
+      });
+      return;
+    }
+    if (alAbrir) return;
     this.runLocal();
   };
+  eSimOff = () => { this.state.simT = false; this.state.manual = false; this.setState({ simT: false, manual: false, insc: [], tiem: [], groups: [], msg: 'Volvió a los datos reales de Drive. Apretá «Calcular clasificación».' }); };
   runLocal = () => {
     if (!this.merge()) return;
     if (this.mtext && !this.state.manual) { this.state.text = this.mtext; }
@@ -703,7 +699,7 @@ class Component extends DCLogic {
   };
   cargarReal = () => {
     this.setState({ msg: 'Leyendo la planilla de Eclipse…' });
-    fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vT6PpFGvP5HHCktrrDjaYKx8AxydwYwHjrume788p1RP0ptp5PgH6OZd0EmXoR6jnJo3e_ZITA-cBtr/pub?output=csv', { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    return fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vT6PpFGvP5HHCktrrDjaYKx8AxydwYwHjrume788p1RP0ptp5PgH6OZd0EmXoR6jnJo3e_ZITA-cBtr/pub?output=csv', { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
       const rows = []; let row = [], f = '', q = false; t = t.replace(/\r\n?/g, '\n');
       for (let i = 0; i < t.length; i++) { const c = t[i];
         if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
@@ -711,13 +707,15 @@ class Component extends DCLogic {
       if (f || row.length) { row.push(f); rows.push(row); }
       const H = rows[0].map(h => this.norm(h)), ix = re => H.findIndex(h => re.test(h));
       const iN = ix(/nombre/), iG = ix(/genero|sexo/), iI = ix(/numero de inscripto/), iNo = ix(/^notas/);
-      if (iN < 0) { this.setState({ msg: 'No encontré la columna de nombres en la planilla.' }); return; }
+      if (iN < 0) { this.setState({ msg: 'No encontré la columna de nombres en la planilla.' }); return false; }
       const iT = ix(/traje|neopreno|cuero/); const insc = []; let k = 0;
       rows.slice(1).filter(r => r.join('').trim()).forEach(r => { k++;
         const dns = iNo >= 0 && /NO SE PRESENT/i.test(r[iNo] || '');
         insc.push({ id: (iI >= 0 && r[iI]) || String(k), nombre: (r[iN] || '').replace(/;/g, ' '), sexo: this.gen(r[iG] || ''), traje: (iT >= 0 ? this.traje(r[iT]) : '') || (iNo >= 0 ? this.traje((String(r[iNo] || '').match(/Categor[ií]a de premiaci[oó]n:\s*(Cuero|Neopreno)/i) || [])[1] || '') : ''), est: dns ? 'DNS' : '' }); });
-      this.setState({ insc, manual: false, ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', groups: [], inscInfo: k + ' inscriptos leídos', msg: k + ' inscriptos leídos. Siguiente: paso 2.' });
-    }).catch(() => this.setState({ msg: 'No se pudo leer la planilla. Revisá la conexión.' }));
+      this.state.insc = insc; this.state.manual = false;
+      this.setState({ insc, manual: false, ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', groups: [], inscInfo: 'Inscriptos: ' + k + ' leídos de Drive', msg: k + ' inscriptos leídos.' });
+      return true;
+    }).catch(() => { this.setState({ msg: 'No se pudo leer la planilla de inscriptos. Revisá la conexión.' }); return false; });
   };
   eGenerico() {
     return this.state.groups.map(g => ({ title: g.title, sub: '', heads: ['Pos.', 'ID', 'Nadador/a', 'Sexo', 'Traje', 'Tiempo', 'Dif.', 'Premio'],
@@ -890,17 +888,21 @@ class Component extends DCLogic {
       if (a.t < 0 && H.length > 2) a.t = 2;
       if (a.id < 0 || a.t < 0) { this.setState({ msg: 'El archivo necesita las columnas «número de dorsal» y «hora de llegada» en la primera fila.' }); return false; }
       const tiem = lines.slice(1).map(l => { const c = l.split(d).map(x => x.trim().replace(/^"|"$/g, '')); return { id: this.cid(c[a.id]), orden: a.o >= 0 ? c[a.o] || '' : '', hora: c[a.t] || '' }; }).filter(t => t.id && t.hora);
-      this.state.tiem = tiem; this.state.manual = false; this.state.simT = false; this.setState({ tiem, manual: false, groups: [], tiemInfo: tiem.length + ' llegadas leídas (' + nombre + ')', msg: tiem.length + ' llegadas leídas. Apretá «Calcular clasificación».' });
+      this.state.tiem = tiem; this.state.manual = false; this.state.simT = false; this.setState({ tiem, manual: false, groups: [], tiemInfo: 'Tiempos: ' + tiem.length + ' llegadas leídas (' + nombre + ')', msg: tiem.length + ' llegadas leídas.' });
     return true;
   }
   eLeerWeb = () => {
-    const url = Component.ET_URL;
-    if (!url) { this.setState({ msg: 'Todavía no está configurada la dirección de la planilla de tiempos de Eclipse. Mientras tanto, subí el archivo a mano.' }); return Promise.resolve(false); }
     this.setState({ msg: 'Leyendo la planilla de tiempos de Eclipse…' });
-    return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
-      const txt = this.sCsvRows(t).map(r => r.map(x => String(x).replace(/;/g, ' ')).join(';')).join('\n');
-      return this.eParse(txt, 'planilla de Drive');
-    }).catch(() => { this.setState({ msg: 'No se pudo leer la planilla de tiempos de Eclipse. Revisá que esté publicada en la web (CSV).' }); return false; });
+    return this.post({ accion: 'tiemposLeer', prueba: 'E' }).then(r => {
+      if (!r || !r.ok || !Array.isArray(r.items)) throw 0;
+      return this.eParse('Dorsal;Hora de arribo\n' + r.items.map(x => x.dorsal + ';' + x.hora).join('\n'), 'en vivo de Drive, ' + r.leido);
+    }).catch(() => {
+      const url = Component.ET_URL;
+      return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+        const txt = this.sCsvRows(t).map(r => r.map(x => String(x).replace(/;/g, ' ')).join(';')).join('\n');
+        return this.eParse(txt, 'planilla publicada de Drive (puede demorar unos minutos)');
+      }).catch(() => { this.setState({ msg: 'No se pudo leer la planilla de tiempos de Eclipse. Revisá la conexión.' }); return false; });
+    });
   };
   onTiempos = e => {
     const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
@@ -928,7 +930,7 @@ class Component extends DCLogic {
       rows.slice(1).filter(r => r.join('').trim()).forEach(r => { k++;
         const ad = iA >= 0 ? this.norm(r[iA]) : '';
         sInsc.push({ id: this.cid((iI >= 0 && r[iI]) || String(k)), nombre: (r[iN] || '').trim(), sexo: this.gen(r[iG] || ''), prueba: iP >= 0 ? String(r[iP] || '').toUpperCase().replace(/\s/g, '') : '', adaptada: /^(si|s|true|x|on|1)$/.test(ad), traje: iT >= 0 ? this.trajeS(r[iT]) : '', dns: iNo >= 0 && /NO SE PRESENT/i.test(r[iNo] || '') }); });
-      this.setState({ sInsc, sGroups: [], sInscInfo: k + ' inscriptos leídos', sMsg: k + ' inscriptos leídos.' });
+      this.setState({ sInsc, sGroups: [], sInscInfo: 'Inscriptos: ' + k + ' leídos de Drive', sMsg: k + ' inscriptos leídos.' });
       return sInsc;
     }).catch(() => { this.setState({ sMsg: 'No se pudo leer la planilla de inscriptos. Revisá la conexión.' }); return null; });
   };
@@ -941,17 +943,21 @@ class Component extends DCLogic {
     return rows;
   }
   sLeerT = race => {
-    const url = String(race === '5' ? this.state.sUrl5 : this.state.sUrl10).trim();
-    const lab = race + 'K';
-    if (!url) return Promise.resolve(null);
-    return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
-      const rows = this.sCsvRows(t), H = (rows[0] || []).map(h => this.norm(h)), ix = re => H.findIndex(h => re.test(h));
-      const iD = ix(/dorsal|^(id|n°|nº|nro|num)/), iH = ix(/arribo|hora|llegada|tiempo/);
-      if (iD < 0 || iH < 0) { this.setState({ sMsg: 'La planilla del ' + lab + ' necesita las columnas «Dorsal» y «Hora de arribo» en la primera fila.' }); return null; }
-      const tiem = rows.slice(1).map(c => ({ id: this.cid(c[iD]), hora: String(c[iH] || '').trim().split(' ').pop() })).filter(x => x.id && x.hora);
-      const up = {}; up['sT' + race] = tiem; up['sInfo' + race] = tiem.length + ' llegadas leídas de Drive'; up.sMsg = tiem.length + ' llegadas de ' + lab + ' leídas de Drive.';
-      this.setState(up); return tiem;
-    }).catch(() => { this.setState({ sMsg: 'No se pudo leer la planilla del ' + lab + '. Revisá el link (debe estar publicado en la web como CSV).' }); return null; });
+    const lab = race + 'K', fin = (tiem, via) => { const up = {}; up['sT' + race] = tiem; up['sInfo' + race] = 'Tiempos ' + lab + ': ' + tiem.length + ' llegadas leídas (' + via + ')'; up.sMsg = tiem.length + ' llegadas de ' + lab + ' leídas de Drive.'; this.setState(up); return tiem; };
+    const csv = () => {
+      const url = String(race === '5' ? this.state.sUrl5 : this.state.sUrl10).trim();
+      if (!url) return Promise.resolve(null);
+      return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+        const rows = this.sCsvRows(t), H = (rows[0] || []).map(h => this.norm(h)), ix = re => H.findIndex(h => re.test(h));
+        const iD = ix(/dorsal|^(id|n°|nº|nro|num)/), iH = ix(/arribo|hora|llegada|tiempo/);
+        if (iD < 0 || iH < 0) { this.setState({ sMsg: 'La planilla del ' + lab + ' necesita las columnas «Dorsal» y «Hora de arribo» en la primera fila.' }); return null; }
+        return fin(rows.slice(1).map(c => ({ id: this.cid(c[iD]), hora: String(c[iH] || '').trim().split(' ').pop() })).filter(x => x.id && x.hora), 'planilla publicada, puede demorar unos minutos');
+      }).catch(() => { this.setState({ sMsg: 'No se pudo leer la planilla del ' + lab + '. Revisá la conexión.' }); return null; });
+    };
+    return this.post({ accion: 'tiemposLeer', prueba: race }).then(r => {
+      if (!r || !r.ok || !Array.isArray(r.items)) throw 0;
+      return fin(r.items.map(x => ({ id: this.cid(x.dorsal), hora: String(x.hora).trim() })).filter(x => x.id && x.hora), 'en vivo de Drive, ' + r.leido);
+    }).catch(csv);
   };
   sLeerTodo = () => {
     this.setState({ sMsg: 'Leyendo planillas de Drive…' });
@@ -966,17 +972,22 @@ class Component extends DCLogic {
     this.setState({ sMsg: 'Planilla del ' + race + 'K descargada. Completala (hora de llegada hh:mm:ss; traje solo si es Neopreno) y subila.' });
   };
   sSim = () => {
-    const ins = this.state.sInsc || []; if (!ins.length) { this.setState({ sMsg: 'Primero leé los inscriptos (paso 1).' }); return; }
+    const ins = this.state.sInsc || []; if (!ins.length) { this.setState({ sMsg: 'Todavía no se leyeron los inscriptos de Drive: esperá unos segundos.' }); return; }
     const z = n => String(n).padStart(2, '0'), f = s => z(Math.floor(s / 3600) % 24) + ':' + z(Math.floor(s % 3600 / 60)) + ':' + z(s % 60);
     const mk = (race, base, span) => ins.filter(r => !r.dns && (!r.prueba || r.prueba.indexOf(race + 'K') > -1)).map(r => ({ id: r.id, hora: f(base + Math.floor(Math.random() * span)) }));
     const t5 = mk(5, 9 * 3600 + 3600, 2400), t10 = mk(10, 12 * 3600 + 7200, 4800);
-    this.setState({ sInsc: ins.map(r => ({ ...r, traje: r.traje || (Math.random() < .3 ? 'Neopreno' : '') })), sT5: t5, sT10: t10, sLarg5: '09:00:00', sLarg10: '12:00:00', sInfo5: t5.length + ' llegadas de PRUEBA', sInfo10: t10.length + ' llegadas de PRUEBA', sMsg: 'Tiempos y trajes de prueba sorteados. Apretá «Calcular clasificación».' });
+    this.setState({ sSimOn: true, sInsc: ins.map(r => ({ ...r, traje: r.traje || (Math.random() < .3 ? 'Neopreno' : '') })), sT5: t5, sT10: t10, sLarg5: '09:00:00', sLarg10: '12:00:00', sInfo5: t5.length + ' llegadas de PRUEBA', sInfo10: t10.length + ' llegadas de PRUEBA', sMsg: 'Tiempos y trajes de prueba sorteados. Apretá «Calcular clasificación».' });
   };
-  sRun = () => {
-    const hayUrl = String(this.state.sUrl5 || '').trim() || String(this.state.sUrl10 || '').trim();
-    if (!hayUrl) { this.sCalc(); return; }
-    this.sLeerTodo().then(r => this.sCalc(r[0], r[1], r[2]));
+  sRun = (ab) => { const alAbrir = ab === true;
+    if (this.state.sSimOn) { if (!alAbrir) this.sCalc(); return; }
+    this.sLeerTodo().then(r => {
+      if (!r[0]) return;
+      const s = this.state, falta = [(r[1] || []).length && !String(s.sLarg5 || '').trim() ? '5K' : '', (r[2] || []).length && !String(s.sLarg10 || '').trim() ? '10K' : ''].filter(Boolean);
+      if (falta.length) { this.setState({ sMsg: 'Escribí la hora de largada del ' + falta.join(' y ') + ' y apretá «Calcular clasificación».' }); return; }
+      this.sCalc(r[0], r[1], r[2]);
+    });
   };
+  sSimOff = () => { this.setState({ sSimOn: false, sInsc: [], sT5: [], sT10: [], sGroups: [], sInfo5: '', sInfo10: '', sMsg: 'Volvió a los datos reales de Drive. Apretá «Calcular clasificación».' }); };
   sCalc = (insc, t5, t10) => {
     const s = this.state, ins = insc || s.sInsc || [], T5 = t5 || s.sT5 || [], T10 = t10 || s.sT10 || [];
     if (!ins.length) { this.setState({ sMsg: 'Primero leé los inscriptos (paso 1).' }); return; }
@@ -1094,7 +1105,7 @@ class Component extends DCLogic {
     return {
       locked: !s.unlocked, unlocked: s.unlocked, pin: s.pin, pinErr: s.pinErr, ev: s.ev, modo: s.modo, text: s.text, msg: s.msg, groups: s.groups,
       onPin: e => this.setState({ pin: e.target.value }), onPinKey: e => { if (e.key === 'Enter') this.unlock(); },
-      onEv: e => this.setState({ ev: e.target.value }), onModo: e => this.setState({ modo: e.target.value }), onText: e => this.setState({ text: e.target.value, manual: true }), inscInfo: s.inscInfo, tiemInfo: s.tiemInfo, cTipo: s.cTipo, onCTipo: e => this.setState({ cTipo: e.target.value, cLista: [], cCodigo: '', cMsg: '' }), cNombre: s.cNombre, onCNombre: e => this.setState({ cNombre: e.target.value }), cEmail: s.cEmail, onCEmail: e => this.setState({ cEmail: e.target.value }), cUsos: s.cUsos, onCUsos: e => this.setState({ cUsos: e.target.value }), cMsg: s.cMsg, cCodigo: s.cCodigo, cLista: s.cLista, cEsWinter: s.cTipo === 'winter', cEsEquipo: s.cTipo !== 'winter', cUsosLbl: 'Cantidad de nadadores (usos permitidos del c\u00f3digo)', cNombreLbl: s.cTipo === 'winter' ? 'Nombre del nadador' : 'Equipo (igual a \u00abClub o equipo\u00bb de la ficha)', generarCup: this.generarCup, listarCup: this.listarCup, onTiempos: this.onTiempos, largada: s.largada, onLargada: e => this.setState({ largada: e.target.value }), plantilla: this.plantilla,
+      onEv: e => this.setState({ ev: e.target.value }), onModo: e => this.setState({ modo: e.target.value }), onText: e => this.setState({ text: e.target.value, manual: true }), inscInfo: s.inscInfo, tiemInfo: s.tiemInfo, cTipo: s.cTipo, onCTipo: e => this.setState({ cTipo: e.target.value, cLista: [], cCodigo: '', cMsg: '' }), cNombre: s.cNombre, onCNombre: e => this.setState({ cNombre: e.target.value }), cEmail: s.cEmail, onCEmail: e => this.setState({ cEmail: e.target.value }), cUsos: s.cUsos, onCUsos: e => this.setState({ cUsos: e.target.value }), cMsg: s.cMsg, cCodigo: s.cCodigo, cLista: s.cLista, cEsWinter: s.cTipo === 'winter', cEsEquipo: s.cTipo !== 'winter', cUsosLbl: 'Cantidad de nadadores (usos permitidos del c\u00f3digo)', cNombreLbl: s.cTipo === 'winter' ? 'Nombre del nadador' : 'Equipo (igual a \u00abClub o equipo\u00bb de la ficha)', generarCup: this.generarCup, listarCup: this.listarCup, onTiempos: this.onTiempos, largada: s.largada, onLargada: e => { this.setState({ largada: e.target.value }); this.guardarLarg({ e: e.target.value }); }, plantilla: this.plantilla,
       verSocios: s.seccion === 'socios', verSociosBtn: () => { this.setState({ seccion: 'socios' }); this.soCargar(); }, stSocios: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'socios' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       soHayAlias: (s.soAlias || []).length > 0, soAlias: (s.soAlias || []).map(a => ({ texto: a.texto + ' · $' + Number(a.monto || 0).toLocaleString('es-AR'), onAcreditar: () => this.soAcreditar(a) })),
       soEditando: !!s.soEd, soEdDni: s.soEd ? s.soEd.dni : '', soEdMsg: s.soEdMsg, soGuardar: this.soGuardar, soCancelar: () => this.setState({ soEd: null, soEdMsg: '' }), soPlanilla: () => { if (s.soPlanilla) window.open(s.soPlanilla, '_blank'); else this.setState({ soMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
@@ -1118,11 +1129,11 @@ class Component extends DCLogic {
       bCatBtns: ['Todas'].concat(s.bCats || []).map(c => ({ txt: c + ' (' + (c === 'Todas' ? (s.bList || []).length : (s.bList || []).filter(x => x.cat === c).length) + ')', on: () => this.setState({ bCat: c }), st: 'cursor:pointer;border-radius:999px;padding:7px 14px;font:700 13px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.bCat === c ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;') })),
       bItems: this.bFiltrados().map(x => ({ cardSt: 'background:#10303f;border:1px solid #16455f;border-left:6px solid ' + (Component.BCOL[(x.etiquetas || [])[0]] || '#475569') + ';border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;', tags: (x.etiquetas || []).map(g => ({ txt: g, st: 'font:800 11px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:' + (Component.BCOL[g] || '#475569') + ';color:#08202f;' })), id: x.id, titulo: x.titulo, desc: x.desc || '', cat: x.cat, tipo: x.tipo, fecha: x.fecha ? ' · ' + x.fecha.split('-').reverse().join('/') : '', url: x.url, icono: ({ 'Documento': '📄', 'Planilla': '📊', 'Formulario': '📝', 'PDF': '📕', 'Carpeta': '📁', 'Página': '🌐', 'Enlace': '🔗', 'Presentación': '🖼️', 'Archivo ZIP': '🗜️' })[x.tipo] || '📎', borrar: () => this.bBorrar(x) })),
       verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
-      verSummerBtn: () => this.setState({ seccion: 'summer' }), verEclipseBtn: () => this.setState({ seccion: 'eclipse' }),
+      verSummerBtn: () => { this.setState({ seccion: 'summer' }); this.sRun(true); }, verEclipseBtn: () => { this.setState({ seccion: 'eclipse' }); this.run(true); },
       stSummer: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       stEclipse: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'eclipse' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       sInscInfo: s.sInscInfo, sInfo5: s.sInfo5, sInfo10: s.sInfo10, sMsg: s.sMsg, sGroups: s.sGroups, sLarg5: s.sLarg5, sLarg10: s.sLarg10,
-      sOnLarg5: e => this.setState({ sLarg5: e.target.value }), sOnLarg10: e => this.setState({ sLarg10: e.target.value }),
+      sOnLarg5: e => { this.setState({ sLarg5: e.target.value }); this.guardarLarg({ s5: e.target.value }); }, sOnLarg10: e => { this.setState({ sLarg10: e.target.value }); this.guardarLarg({ s10: e.target.value }); }, sSimOff: this.sSimOff, eSimOff: this.eSimOff,
       sUrl5: s.sUrl5, sUrl10: s.sUrl10, sOnUrl5: e => { const v = e.target.value; try { localStorage.setItem('ow-t5-url', v); } catch (x) {} this.setState({ sUrl5: v }); }, sOnUrl10: e => { const v = e.target.value; try { localStorage.setItem('ow-t10-url', v); } catch (x) {} this.setState({ sUrl10: v }); }, sLeer5: () => this.sLeerT('5'), sLeer10: () => this.sLeerT('10'),
       sCargar: () => this.sCargar(), sRun: this.sRun, sSim: this.sSim, sCsv: this.sCsv, sToggle: () => this.togglePub('summer'), eToggle: () => this.togglePub('eclipse'), sPubBg: s.sPublicado ? '#7c3aed' : 'transparent', ePubBg: s.ePublicado ? '#7c3aed' : 'transparent', sPubTxt: s.sPublicado === null ? 'Home: consultando…' : s.sPublicado ? '● PUBLICADO · tocar para ocultar' : '○ NO PUBLICADO · tocar para publicar', ePubTxt: s.ePublicado === null ? 'Home: consultando…' : s.ePublicado ? '● PUBLICADO · tocar para ocultar' : '○ NO PUBLICADO · tocar para publicar', sPdf: this.sPdf,
       unlock: this.unlock, abrirCrono: this.abrirCrono, lock: this.lock, run: this.run, download: this.download, example: this.example, pdf: this.pdf, cargarReal: this.cargarReal, eLeer: this.eLeerWeb, simular: this.simular, onFile: this.onFile
