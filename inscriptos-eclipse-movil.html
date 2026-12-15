@@ -93,6 +93,8 @@
     <sc-if value="{{ showTable }}"><div style="max-width:1040px;margin:0 auto;padding:18px 40px 0;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;"><span style="color:#7fe3a2;">Presentes: {{ cntOk }}</span><span style="color:#f0a3a3;">No se presentaron: {{ cntNo }}</span><span style="color:#cfe4ee;">Pendientes: {{ cntPend }}</span></div>
   <div style="max-width:1040px;margin:0 auto;padding:6px 40px 0;text-align:center;font-size:12px;color:#9fc0d2;">El monto abonado, la acreditación y la entrega de remera («Sí» = ya entregado) se guardan en la planilla de Google. {{ syncMsg }}</div>
   <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Talles de remera:</b> {{ tallesTxt }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Stock de remeras:</b> {{ stockTxt }}</div>
+  <div style="{{ stockAlertStyle }}max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;font-weight:700;color:{{ stockAlertColor }};">{{ stockAlert }}</div>
   <div style="{{ sinTalleStyle }}max-width:1040px;margin:0 auto;padding:8px 40px 0;text-align:center;font-size:13px;color:#f5c518;">⚠ <b>Sin talle: {{ sinTalleN }}</b> (las inscripciones anteriores al formulario nuevo no lo pedían). Elegilo en la tabla o pedíselo por mail o WhatsApp. <button onClick="{{ copiarMails }}" style="cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:6px 11px;border-radius:6px;background:#f5c518;color:#1a1a1a;border:0;">Copiar emails</button> <button onClick="{{ copiarTels }}" style="cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:6px 11px;border-radius:6px;background:#f5c518;color:#1a1a1a;border:0;">Copiar teléfonos</button> <span style="color:#cfe4ee;">{{ copiaMsg }}</span></div>
   </sc-if>
     <sc-if value="{{ showTable }}">
@@ -129,6 +131,8 @@ class Component extends DCLogic {
   static ACRED_KEY = 'ow-acred-eclipse';
   static PAGOS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTReM6J7SdhYwVU2aezp7NSF7XSN-aomz2nNIjNm4W63O0XGQScRkHF6AxwAua2gQuzUPLz2BYvZ0jE/pub?gid=1888562634&single=true&output=csv';
   static PIN = '129430';
+  /* Stock original de remeras de Eclipse (para ajustarlo, cambiá estos números). Los talles que no figuran tienen stock 0. */
+  static STOCK_REMERAS = { M: 20, L: 30, XL: 30, XXL: 20 };
   static ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
   loadAcred(){ try{ this._ac = JSON.parse(localStorage.getItem(Component.ACRED_KEY)||'{}')||{}; }catch(e){ this._ac={}; } }
   saveAcred(){ try{ localStorage.setItem(Component.ACRED_KEY, JSON.stringify(this._ac||{})); }catch(e){} this.forceUpdate(); }
@@ -275,6 +279,10 @@ class Component extends DCLogic {
       });
     });
     return {
+      stockTxt: (function(){ var S=Component.STOCK_REMERAS; return ['M','L','XL','XXL'].map(function(k){ var u=self._tc[k]||0; var l=S[k]-u; return k+': '+(l<0?'sin stock (faltan '+(-l)+')':(l===0?'agotado':'quedan '+l+' de '+S[k])); }).join('  ·  '); })(),
+      stockAlert: (function(){ var S=Component.STOCK_REMERAS, sin=[], pocas=[]; Object.keys(self._tc).forEach(function(k){ var st=S[k]||0, u=self._tc[k]; if(u>st) sin.push(k+(st?' (pedidas '+u+', hay '+st+')':' (pedidas '+u+', no hay stock)')); }); ['M','L','XL','XXL'].forEach(function(k){ var l=S[k]-(self._tc[k]||0); if(l>=0 && l<=5) pocas.push(k+' ('+(l===0?'agotado':'quedan '+l)+')'); }); return (sin.length?'⛔ Sin stock: '+sin.join(', ')+'.  ':'')+(pocas.length?'⚠ Quedan pocas: '+pocas.join(', ')+'.':''); })(),
+      stockAlertColor: (function(){ var S=Component.STOCK_REMERAS; return Object.keys(self._tc).some(function(k){ return self._tc[k]>(S[k]||0); }) ? '#ff8a80' : '#f5c518'; })(),
+      stockAlertStyle: Object.keys(self._tc).some(function(k){ return self._tc[k]>(Component.STOCK_REMERAS[k]||0); }) || ['M','L','XL','XXL'].some(function(k){ var l=Component.STOCK_REMERAS[k]-(self._tc[k]||0); return l>=0 && l<=5; }) ? '' : 'display:none;',
       sinTalleN: self._sin.length, sinTalleStyle: self._sin.length ? '' : 'display:none;', copiarMails: function(){ self.copiarLista('mail'); }, copiarTels: function(){ self.copiarLista('tel'); }, copiaMsg: self._cmsg||'',
       tallesTxt: ['XS','S','M','L','XL','XXL','XXXL'].filter(function(k){ return self._tc[k]; }).map(function(k){ return k+': '+self._tc[k]; }).join('  ·  ')+(Object.keys(self._tc).some(function(k){ return ['XS','S','M','L','XL','XXL','XXXL'].indexOf(k)<0; })?'  ·  otros':''),
       syncMsg: self._msg||"", cntOk: ok, cntNo: no, cntPend: (rows||[]).length-ok-no,
