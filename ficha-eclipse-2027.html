@@ -72,7 +72,7 @@
       <label class="f"><span class="req">Ciudad</span><input name="Ciudad" data-req></label>
       <label class="f"><span class="req">Email</span><input type="email" name="Email" data-req></label>
       <label class="f"><span class="req">WhatsApp</span><input name="Teléfono" placeholder="+54 9 ..." data-req></label>
-      <label class="f"><span class="req">Talle de remera</span><select name="Talle" data-req><option value="">Elegir…</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+      <label class="f"><span class="req">Talle de remera</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
       <label class="f"><span class="req">Género</span><select name="Género" data-req><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></label>
     </div>
     <div style="background:#FFF8F0;border:1px solid #F4A11B;border-radius:14px;padding:16px 18px;margin:0 0 16px;">
@@ -270,6 +270,26 @@ function revisar(){
 function pedir(cuerpo){
   return fetch(ENDPOINT, {method:'POST', body: JSON.stringify(cuerpo)}).then(r => r.json());
 }
+
+/* Stock de remeras: muestra cuántas quedan de cada talle y bloquea las agotadas. Si no se puede consultar, quedan los talles sin cantidad. */
+let stockT = 0;
+function stockRemeras(){
+  if(Date.now() - stockT < 15000) return; stockT = Date.now();
+  pedir({accion:'stockRemeras', evento:'eclipse'}).then(r => {
+    if(!r || !r.ok || !r.stock) return;
+    const sel = $('#talle-sel');
+    [...sel.options].forEach(o => {
+      const s = r.stock[o.value]; if(!s) return;
+      const q = Math.max(0, s.quedan);
+      o.textContent = o.value + (q > 0 ? ' · quedan ' + q : ' · agotado');
+      o.disabled = q <= 0;
+    });
+    if(sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = '';
+  }).catch(() => {});
+}
+stockRemeras();
+$('#talle-sel').addEventListener('focus', stockRemeras);
+$('#talle-sel').addEventListener('mousedown', stockRemeras);
 
 $('#enviar').addEventListener('click', () => {
   const falta = faltantes();
