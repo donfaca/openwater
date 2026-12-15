@@ -99,11 +99,11 @@
       <p class="hint" style="margin:8px 0 0;">10% de descuento sobre el valor contado de OWeclipse 2.5K. Vale para grupos que nadan esa prueba. Pago total y sin cuotas. Cada nadador del grupo ingresa el cupón en su ficha. ¿No tenés cupón? Pedilo desde el botón verde de la página de inicio.</p>
       <p class="hint" style="margin:8px 0 0;font-weight:700;color:#c00000;">Lentes de eclipse ISO 12312-2: $15.000 el par, sin descuento (el cupón no se aplica a los lentes). Cada persona elige cuántos pares compra.</p>
     </div>
+    <label class="f" style="margin-top:14px;background:#FFF4C2;border:2px solid #C0271A;border-radius:12px;padding:12px 14px 14px;">Club o equipo<input name="Club o equipo" style="border-color:#C0271A;"><span style="text-transform:none;font-weight:600;letter-spacing:normal;font-size:.82rem;color:#C0271A;margin-top:4px;line-height:1.4;">¿No tenés club? Representanos: uníte al equipo de OW Río Negro y contá con asesoramiento técnico durante toda la competencia.</span></label>
     <div style="background:#FFF3EE;border:2px solid #C0271A;border-radius:12px;padding:14px 16px;margin-top:14px;">
       <label class="chk" style="margin:0;"><input type="checkbox" name="Categoría adaptada"><span style="font-weight:700;color:#1A0B08;">Nado en categoría adaptada</span></label>
       <p class="hint" style="margin:6px 0 0;font-weight:600;color:#C0271A;">Marcar solo si el nadador o la nadadora tiene alguna discapacidad motriz o reducción sensorial.</p>
     </div>
-    <label class="f" style="margin-top:14px;background:#FFF3EE;border:2px solid #C0271A;border-radius:12px;padding:12px 14px 14px;">Club o equipo<input name="Club o equipo" style="border-color:#C0271A;"><span style="text-transform:none;font-weight:600;letter-spacing:normal;font-size:.82rem;color:#C0271A;margin-top:4px;line-height:1.4;">¿No tenés club? Representanos: uníte al equipo de OW Río Negro y contá con asesoramiento técnico durante toda la competencia.</span></label>
   </section>
 
   <section class="card">
@@ -235,7 +235,7 @@ $('#cupon-ok').addEventListener('click', () => {
   const c = $('#cupon').value.trim().toUpperCase();
   if(c.length !== 6){ $('#cupon-msg').textContent = 'El cupón tiene 6 letras y números.'; return; }
   const club = ($('[name="Club o equipo"]').value || '').trim();
-  if(!club){ $('#cupon-msg').textContent = 'Primero completá «Club o equipo» (arriba), con el nombre del equipo que pidió el cupón.'; return; }
+  if(!club){ $('#cupon-msg').textContent = 'Primero completá «Club o equipo», con el nombre del equipo que pidió el cupón.'; return; }
   $('#cupon-msg').textContent = 'Verificando…';
   pedir({accion:'validarCupon', evento:'eclipse', codigo:c, club:club}).then(r => {
     if(r.ok && r.tipo !== 'winter'){ cup = c; cupClub = club; $('#cupon-msg').textContent = '✓ Cupón aplicado: 10% de descuento, pago contado.'; }
