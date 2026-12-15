@@ -169,13 +169,13 @@
     <p class="hint" id="nota-solo2k" style="display:none;margin:0 0 16px;font-weight:700;">Travesía nocturna 2K recreativa: pago único de $60.000, sin cuotas y sin cupones de descuento.</p>
     <div id="desc-wrap" style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;align-items:stretch;">
     <div id="cupon-box" style="flex:1 1 300px;min-width:0;background:#E9FBEF;border:2px solid #4ade80;border-radius:14px;padding:12px 14px;">
-      <div style="font-family:'Barlow Condensed';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:#14532d;margin-bottom:6px;">Cupón de equipo · valor por equipo</div>
+      <div style="font-family:'Barlow Condensed';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:#14532d;margin-bottom:6px;">Cupón de equipo · 10% de descuento</div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <input id="cupon" maxlength="6" placeholder="Código de 6 caracteres" autocomplete="off" style="flex:1 1 180px;min-width:0;padding:11px 12px;border:1px solid #86efac;border-radius:10px;font:700 1rem 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;">
         <button type="button" id="cupon-ok" class="btn" style="background:#16a34a;">Aplicar</button>
       </div>
       <div id="cupon-msg" style="font-size:.9rem;color:#14532d;margin-top:8px;"></div>
-      <p class="hint" style="margin:6px 0 0;font-size:.78rem;line-height:1.35;">Vale solo para grupos que nadan Campeonato 5K + 10K. Pago total y sin cuotas. Cada nadador del grupo ingresa el cupón en su ficha. ¿No tenés cupón? Pedilo desde el botón verde de la página de inicio.</p>
+      <p class="hint" style="margin:6px 0 0;font-size:.78rem;line-height:1.35;">10% de descuento sobre el valor del Campeonato 5K + 10K. Vale solo para grupos que nadan esa prueba. Pago total y sin cuotas. Cada nadador del grupo ingresa el cupón en su ficha. ¿No tenés cupón? Pedilo desde el botón verde de la página de inicio.</p>
     </div>
 
     <div id="wcupon-box" style="flex:1 1 300px;min-width:0;background:#16256b;border:2px solid #3b5bdb;border-radius:14px;padding:12px 14px;">
@@ -260,8 +260,8 @@ function recalcular(){
   $('#nota-solo2k').style.display = solo2k ? '' : 'none';
   const wa = !!wcup, aplica = (!!cup && prueba === '5K+10K') || wa;
   const extra2k = (prueba !== '5K+10K' && /\+2K$/.test(prueba)) ? PRECIO_2K : 0;   // el 2K sumado nunca lleva descuento
-  const c = wa ? Math.round((contado - extra2k - descuento()) * 0.9) + extra2k : (aplica ? 212500 - descuento() : contado - descuento());
-  if(cup) $('#cupon-msg').textContent = !wa && aplica ? '✓ Cupón aplicado: valor por equipo, pago contado.' : 'El cupón solo vale para Campeonato 5K + 10K. Elegí esa prueba para usarlo.';
+  const c = aplica ? Math.round((contado - extra2k - descuento()) * 0.9) + extra2k : contado - descuento();   // cupón (Winter o de equipo): 10% de descuento, nunca más
+  if(cup) $('#cupon-msg').textContent = !wa && aplica ? '✓ Cupón aplicado: 10% de descuento, pago contado.' : 'El cupón solo vale para Campeonato 5K + 10K. Elegí esa prueba para usarlo.';
   if(aplica && plan === 'cuota'){ plan = 'contado'; marcarPlan(); }
   $('#m-contado').textContent = pesos(c);
   const financiable = cuotas > 0 && cuotasVigentes();
@@ -343,7 +343,7 @@ $('#cupon-ok').addEventListener('click', () => {
   $('#cupon-msg').textContent = 'Verificando…';
   pedir({accion:'validarCupon', evento:'summer', codigo:c, club:club}).then(r => {
     if(r.ok && r.tipo === 'winter'){ cup = ''; $('#cupon-msg').textContent = 'Ese código es de Winter: ingresalo en el campo de cupón Winter.'; }
-    else if(r.ok){ cup = c; cupClub = club; wcup = ''; $('#wcupon-msg').textContent = ''; $('#cupon-msg').textContent = '✓ Cupón aplicado: valor por equipo, pago contado.'; }
+    else if(r.ok){ cup = c; cupClub = club; wcup = ''; $('#wcupon-msg').textContent = ''; $('#cupon-msg').textContent = '✓ Cupón aplicado: 10% de descuento, pago contado.'; }
     else { cup = ''; $('#cupon-msg').textContent = r.error || 'Cupón inválido.'; }
     recal();
   }).catch(() => { $('#cupon-msg').textContent = 'No se pudo verificar. Probá de nuevo.'; });

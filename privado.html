@@ -225,7 +225,7 @@
     <div style="max-width:1100px;margin:0 auto;padding:0 24px 0;">
       <div style="margin-top:36px;background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:18px;">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.05em;">CUPONES DE DESCUENTO</div>
-        <p style="color:#a9c6d6;font-size:14px;margin:2px 0 14px;max-width:760px;">Equipos: valor por equipo (Summer $212.500, Eclipse $150.000), válido tantas veces como nadadores. Equipos: el c\u00f3digo deja de valer al llegar a la cantidad de nadadores indicada. Winter OW 2026: 10% de descuento, personal y de un solo uso; si cargás el email, el código se envía solo.</p>
+        <p style="color:#a9c6d6;font-size:14px;margin:2px 0 14px;max-width:760px;">Equipos: 10% de descuento (Summer $225.000 con kit, Eclipse $153.000), válido tantas veces como nadadores. Equipos: el c\u00f3digo deja de valer al llegar a la cantidad de nadadores indicada. Winter OW 2026: 10% de descuento, personal y de un solo uso; si cargás el email, el código se envía solo.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
           <label style="font-size:13px;color:#a9c6d6;">Tipo de cupón
             <select value="{{ cTipo }}" onChange="{{ onCTipo }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
@@ -592,6 +592,7 @@ class Component extends DCLogic {
       if (r && r.ok) this.setState({ paList: r.pagos, paIng: r.ingresos || [], paPlanilla: r.planilla, paAcre: r.totalAcreditado, paPend: r.totalPorConfirmar });
     }).catch(() => { this.paOcupado = false; });
   };
+  bust = u => u + (u.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now();
   guardarLarg = o => { try { const L = Object.assign(JSON.parse(localStorage.getItem('ow-larg') || '{}'), o); localStorage.setItem('ow-larg', JSON.stringify(L)); } catch (e) {} };
   norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
   tsec(v) {
@@ -635,7 +636,7 @@ class Component extends DCLogic {
   cid(v) { return String(v || '').replace(/\D/g, '').replace(/^0+/, ''); }
   merge() {
     const s = this.state; this.mtext = null; if (s.manual || !s.insc.length) return true;
-    if (!s.tiem.length) { this.setState({ msg: 'Falta el archivo de tiempos (paso 2).' }); return false; }
+    if (!s.tiem.length) { this.setState({ groups: [], msg: 'No hay llegadas cargadas en la planilla de tiempos.' }); return false; }
     const T = new Map(); s.tiem.forEach(t => T.set(t.id, t));
     const L0 = this.tsec(s.largada); if (L0 == null) { this.setState({ msg: 'Escribí la hora de largada (hh:mm:ss).' }); return false; }
     const dur = t => { let h = String(t.hora || '').trim().replace(',', '.'); let x = /^\d*\.\d+$/.test(h) && parseFloat(h) < 1 ? parseFloat(h) * 86400 : this.tsec(h); if (x == null) return ''; x = Math.round(x) - L0; if (x < 0) x += 86400; return this.fmt(x); };
@@ -646,11 +647,14 @@ class Component extends DCLogic {
     this.setState({ text: L.join('\n'), extra: sobran.length ? ' Sin inscripto en la lista: N.º ' + sobran.join(', ') + '.' : '' });
     this.mtext = L.join('\n'); return true;
   }
-  run = (ab) => { const alAbrir = ab === true;
+  run = (ab) => {
+    const alAbrir = ab === true;
     if (!this.state.manual && !this.state.simT) {
-      this.setState({ msg: 'Leyendo inscriptos y tiempos de Drive…' });
+      /* cada vez: se borra lo anterior y se vuelve a leer TODO de Drive; nunca se usa lo que quedó en memoria */
+      this.state.insc = []; this.state.tiem = []; this.state.text = ''; this.mtext = null;
+      this.setState({ insc: [], tiem: [], text: '', groups: [], inscInfo: '', tiemInfo: '', extra: '', msg: 'Leyendo inscriptos y tiempos de Drive…' });
       Promise.all([this.cargarReal(), this.eLeerWeb()]).then(r => {
-        if (!r[0] || !r[1]) return;
+        if (!r[0] || !r[1]) { this.setState({ groups: [] }); return; }
         if (alAbrir && !String(this.state.largada || '').trim()) { this.setState({ msg: 'Escribí la hora de largada y apretá «Calcular clasificación».' }); return; }
         this.runLocal();
       });
@@ -699,7 +703,7 @@ class Component extends DCLogic {
   };
   cargarReal = () => {
     this.setState({ msg: 'Leyendo la planilla de Eclipse…' });
-    return fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vT6PpFGvP5HHCktrrDjaYKx8AxydwYwHjrume788p1RP0ptp5PgH6OZd0EmXoR6jnJo3e_ZITA-cBtr/pub?output=csv', { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    return fetch(this.bust('https://docs.google.com/spreadsheets/d/e/2PACX-1vT6PpFGvP5HHCktrrDjaYKx8AxydwYwHjrume788p1RP0ptp5PgH6OZd0EmXoR6jnJo3e_ZITA-cBtr/pub?output=csv'), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
       const rows = []; let row = [], f = '', q = false; t = t.replace(/\r\n?/g, '\n');
       for (let i = 0; i < t.length; i++) { const c = t[i];
         if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
@@ -882,7 +886,7 @@ class Component extends DCLogic {
     this.setState({ msg: 'Planilla descargada: orden de llegada, dorsal y hora de llegada (hh:mm:ss). Completala en Excel y subila.' });
   };
   eParse(txt, nombre) {
-      const lines = txt.split(/\r?\n/).filter(l => l.trim()); if (lines.length < 2) { this.setState({ msg: 'El archivo de tiempos está vacío.' }); return false; }
+      const lines = txt.split(/\r?\n/).filter(l => l.trim()); if (lines.length < 2) { this.state.tiem = []; this.setState({ tiem: [], groups: [], tiemInfo: 'Tiempos: 0 llegadas leídas (' + nombre + ')', msg: 'La planilla de tiempos está vacía: no hay llegadas para clasificar.' }); return false; }
       const d = [';', '\t', ','].find(x => lines[0].indexOf(x) > -1) || ';', H = lines[0].split(d).map(h => this.norm(h)), ix = re => H.findIndex(h => re.test(h));
       const a = { id: ix(/^(id|n°|nº|nro|num|dorsal|nadador)/), o: ix(/orden|pos|lugar/) }; a.t = ix(/hora|arribo|tiempo|time|llegada/) === a.o ? H.findIndex((h, k) => k !== a.o && /hora|arribo|tiempo|time|llegada/.test(h)) : ix(/hora|arribo|tiempo|time|llegada/);
       if (a.t < 0 && H.length > 2) a.t = 2;
@@ -898,7 +902,7 @@ class Component extends DCLogic {
       return this.eParse('Dorsal;Hora de arribo\n' + r.items.map(x => x.dorsal + ';' + x.hora).join('\n'), 'en vivo de Drive, ' + r.leido);
     }).catch(() => {
       const url = Component.ET_URL;
-      return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+      return fetch(this.bust(url), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
         const txt = this.sCsvRows(t).map(r => r.map(x => String(x).replace(/;/g, ' ')).join(';')).join('\n');
         return this.eParse(txt, 'planilla publicada de Drive (puede demorar unos minutos)');
       }).catch(() => { this.setState({ msg: 'No se pudo leer la planilla de tiempos de Eclipse. Revisá la conexión.' }); return false; });
@@ -917,7 +921,7 @@ class Component extends DCLogic {
   /* ===== Clasificador Summer Open Water 2027 ===== */
   sCargar = () => {
     this.setState({ sMsg: 'Leyendo la planilla de Summer…' });
-    return fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vT507x3wpH4DTq6hUT-PkeI9P-dIe8aZXYMh0qVvM-f6SVKzeRbWpZRAGriHov5GozZLHNvZ_DA2fXp/pub?output=csv', { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    return fetch(this.bust('https://docs.google.com/spreadsheets/d/e/2PACX-1vT507x3wpH4DTq6hUT-PkeI9P-dIe8aZXYMh0qVvM-f6SVKzeRbWpZRAGriHov5GozZLHNvZ_DA2fXp/pub?output=csv'), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
       const rows = []; let row = [], f = '', q = false; t = t.replace(/\r\n?/g, '\n');
       for (let i = 0; i < t.length; i++) { const c = t[i];
         if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
@@ -947,7 +951,7 @@ class Component extends DCLogic {
     const csv = () => {
       const url = String(race === '5' ? this.state.sUrl5 : this.state.sUrl10).trim();
       if (!url) return Promise.resolve(null);
-      return fetch(url, { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+      return fetch(this.bust(url), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
         const rows = this.sCsvRows(t), H = (rows[0] || []).map(h => this.norm(h)), ix = re => H.findIndex(h => re.test(h));
         const iD = ix(/dorsal|^(id|n°|nº|nro|num)/), iH = ix(/arribo|hora|llegada|tiempo/);
         if (iD < 0 || iH < 0) { this.setState({ sMsg: 'La planilla del ' + lab + ' necesita las columnas «Dorsal» y «Hora de arribo» en la primera fila.' }); return null; }
@@ -978,20 +982,26 @@ class Component extends DCLogic {
     const t5 = mk(5, 9 * 3600 + 3600, 2400), t10 = mk(10, 12 * 3600 + 7200, 4800);
     this.setState({ sSimOn: true, sInsc: ins.map(r => ({ ...r, traje: r.traje || (Math.random() < .3 ? 'Neopreno' : '') })), sT5: t5, sT10: t10, sLarg5: '09:00:00', sLarg10: '12:00:00', sInfo5: t5.length + ' llegadas de PRUEBA', sInfo10: t10.length + ' llegadas de PRUEBA', sMsg: 'Tiempos y trajes de prueba sorteados. Apretá «Calcular clasificación».' });
   };
-  sRun = (ab) => { const alAbrir = ab === true;
+  sRun = (ab) => {
+    const alAbrir = ab === true;
     if (this.state.sSimOn) { if (!alAbrir) this.sCalc(); return; }
+    /* cada vez: se borra lo anterior y se vuelve a leer TODO de Drive; nunca se usa lo que quedó en memoria */
+    this.setState({ sInsc: [], sT5: [], sT10: [], sGroups: [], sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: 'Leyendo inscriptos y tiempos de Drive…' });
     this.sLeerTodo().then(r => {
-      if (!r[0]) return;
-      const s = this.state, falta = [(r[1] || []).length && !String(s.sLarg5 || '').trim() ? '5K' : '', (r[2] || []).length && !String(s.sLarg10 || '').trim() ? '10K' : ''].filter(Boolean);
-      if (falta.length) { this.setState({ sMsg: 'Escribí la hora de largada del ' + falta.join(' y ') + ' y apretá «Calcular clasificación».' }); return; }
-      this.sCalc(r[0], r[1], r[2]);
+      const insc = r[0], t5 = r[1], t10 = r[2];
+      if (!insc) return;
+      if (t5 === null || t10 === null) { this.setState({ sGroups: [], sMsg: 'No se pudo leer la planilla de tiempos de ' + (t5 === null ? '5K' : '10K') + '. No se calculó nada: revisá la conexión y volvé a apretar «Calcular clasificación».' }); return; }
+      const s = this.state, falta = [t5.length && !String(s.sLarg5 || '').trim() ? '5K' : '', t10.length && !String(s.sLarg10 || '').trim() ? '10K' : ''].filter(Boolean);
+      if (!t5.length && !t10.length) { this.setState({ sGroups: [], sMsg: 'Las planillas de tiempos 5K y 10K están vacías en Drive: no hay llegadas para clasificar.' }); return; }
+      if (falta.length) { this.setState({ sGroups: [], sMsg: 'Escribí la hora de largada del ' + falta.join(' y ') + ' y apretá «Calcular clasificación».' }); return; }
+      this.sCalc(insc, t5, t10);
     });
   };
   sSimOff = () => { this.setState({ sSimOn: false, sInsc: [], sT5: [], sT10: [], sGroups: [], sInfo5: '', sInfo10: '', sMsg: 'Volvió a los datos reales de Drive. Apretá «Calcular clasificación».' }); };
   sCalc = (insc, t5, t10) => {
-    const s = this.state, ins = insc || s.sInsc || [], T5 = t5 || s.sT5 || [], T10 = t10 || s.sT10 || [];
-    if (!ins.length) { this.setState({ sMsg: 'Primero leé los inscriptos (paso 1).' }); return; }
-    if (!T5.length && !T10.length) { this.setState({ sMsg: 'Faltan los tiempos: pegá el link de la planilla del 5K y/o del 10K (o usá «Solo prueba»).' }); return; }
+    const s = this.state, real = Array.isArray(insc), ins = real ? insc : (s.sInsc || []), T5 = real ? (t5 || []) : (s.sT5 || []), T10 = real ? (t10 || []) : (s.sT10 || []);
+    if (!ins.length) { this.setState({ sGroups: [], sMsg: 'La planilla de inscriptos de Drive está vacía.' }); return; }
+    if (!T5.length && !T10.length) { this.setState({ sGroups: [], sMsg: 'Las planillas de tiempos están vacías en Drive: no hay llegadas para clasificar.' }); return; }
     const by = new Map(); ins.forEach(r => by.set(r.id, r));
     const sobran = [];
     const dur = (t, larg) => { const h = String(t.hora || '').trim().replace(',', '.'); let x;
@@ -1129,7 +1139,7 @@ class Component extends DCLogic {
       bCatBtns: ['Todas'].concat(s.bCats || []).map(c => ({ txt: c + ' (' + (c === 'Todas' ? (s.bList || []).length : (s.bList || []).filter(x => x.cat === c).length) + ')', on: () => this.setState({ bCat: c }), st: 'cursor:pointer;border-radius:999px;padding:7px 14px;font:700 13px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.bCat === c ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;') })),
       bItems: this.bFiltrados().map(x => ({ cardSt: 'background:#10303f;border:1px solid #16455f;border-left:6px solid ' + (Component.BCOL[(x.etiquetas || [])[0]] || '#475569') + ';border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;', tags: (x.etiquetas || []).map(g => ({ txt: g, st: 'font:800 11px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:' + (Component.BCOL[g] || '#475569') + ';color:#08202f;' })), id: x.id, titulo: x.titulo, desc: x.desc || '', cat: x.cat, tipo: x.tipo, fecha: x.fecha ? ' · ' + x.fecha.split('-').reverse().join('/') : '', url: x.url, icono: ({ 'Documento': '📄', 'Planilla': '📊', 'Formulario': '📝', 'PDF': '📕', 'Carpeta': '📁', 'Página': '🌐', 'Enlace': '🔗', 'Presentación': '🖼️', 'Archivo ZIP': '🗜️' })[x.tipo] || '📎', borrar: () => this.bBorrar(x) })),
       verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
-      verSummerBtn: () => { this.setState({ seccion: 'summer' }); this.sRun(true); }, verEclipseBtn: () => { this.setState({ seccion: 'eclipse' }); this.run(true); },
+      verSummerBtn: () => { this.state.sSimOn = false; this.setState({ seccion: 'summer', sSimOn: false, sGroups: [] }); this.sRun(true); }, verEclipseBtn: () => { this.state.simT = false; this.state.manual = false; this.setState({ seccion: 'eclipse', simT: false, manual: false, groups: [] }); this.run(true); },
       stSummer: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'summer' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       stEclipse: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'eclipse' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       sInscInfo: s.sInscInfo, sInfo5: s.sInfo5, sInfo10: s.sInfo10, sMsg: s.sMsg, sGroups: s.sGroups, sLarg5: s.sLarg5, sLarg10: s.sLarg10,

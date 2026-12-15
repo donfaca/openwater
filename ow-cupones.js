@@ -13,7 +13,7 @@
     var box=el('div','position:absolute;right:24px;top:100%;z-index:99999;width:min(360px,calc(100vw - 32px));overflow:auto;background:#0b1a24;color:#fff;border:1px solid #86efac;border-radius:12px;padding:16px;font:14px Barlow,system-ui,sans-serif;display:none;box-shadow:0 12px 34px rgba(0,0,0,.55);');
     var inp='width:100%;box-sizing:border-box;margin:4px 0 10px;padding:9px 10px;border-radius:7px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:inherit;';
     box.appendChild(el('div','font-weight:800;font-size:16px;color:#86efac;','Cupón de equipo · '+NOM));
-    box.appendChild(el('div','font-size:12px;color:#a9c6d6;margin:2px 0 10px;','Aplica el valor por equipo (Summer $212.500, Eclipse $150.000), pago contado. Vale tantas veces como nadadores tenga el grupo; no vence por fecha, solo deja de valer al superar ese número de usos.'));
+    box.appendChild(el('div','font-size:12px;color:#a9c6d6;margin:2px 0 10px;','Aplica 10% de descuento (Summer $225.000 con kit, Eclipse $153.000), pago contado. Vale tantas veces como nadadores tenga el grupo; no vence por fecha, solo deja de valer al superar ese número de usos.'));
     box.appendChild(el('label','font-size:12px;color:#a9c6d6;','Equipo (igual a «Club o equipo» de la ficha)'));
     var g=el('input',inp);box.appendChild(g);
     box.appendChild(el('label','font-size:12px;color:#a9c6d6;','Cantidad de nadadores'));

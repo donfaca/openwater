@@ -105,7 +105,7 @@
         </thead>
         <tbody>
           <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-            <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td style="font-weight:800;white-space:nowrap;">{{ r.talleTxt }}</td><td style="white-space:nowrap;"><button onClick="{{ r.onESi }}" style="{{ r.eSiStyle }}">Sí</button> <button onClick="{{ r.onENo }}" style="{{ r.eNoStyle }}">No</button></td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="{{ r.montoStyle }}"></td><td><input key="{{ r.faltaKey }}" defaultValue="{{ r.falta }}" onBlur="{{ r.onFalta }}" onKeyDown="{{ r.onKey }}" inputmode="numeric" style="{{ r.faltaStyle }}"></td><td style="white-space:nowrap;"><button onClick="{{ r.onLSi }}" style="{{ r.lSiStyle }}">Sí</button> <button onClick="{{ r.onLNo }}" style="{{ r.lNoStyle }}">No</button></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
+            <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td style="font-weight:800;white-space:nowrap;">{{ r.talleTxt }}</td><td style="white-space:nowrap;"><button onClick="{{ r.onESi }}" style="{{ r.eSiStyle }}">Sí</button> <button onClick="{{ r.onENo }}" style="{{ r.eNoStyle }}">No</button></td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="{{ r.montoStyle }}"></td><td><input key="{{ r.faltaKey }}" defaultValue="{{ r.falta }}" onBlur="{{ r.onFalta }}" onKeyDown="{{ r.onKey }}" inputmode="numeric" style="{{ r.faltaStyle }}"></td><td style="white-space:nowrap;"><button onClick="{{ r.onLSi }}" style="{{ r.lSiStyle }}">{{ r.lSiLbl }}</button> <button onClick="{{ r.onLNo }}" style="{{ r.lNoStyle }}">No</button></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
           </sc-for>
         </tbody>
       </table></div>
@@ -224,6 +224,7 @@ class Component extends DCLogic {
       var pagoNum = Number(pago.replace(/[^0-9.-]/g,''));
       out.push({
         dorsal: out.length+1,
+        lentesN: (function(){ var s=notIdx>=0?String(r[notIdx]||''):''; var m=s.match(/Cantidad de lentes:\s*(\d+)/i); if(m) return +m[1]; var mm=s.match(/Monto lentes:\s*\$?\s*([\d.]+)/i); var v=mm?parseInt(mm[1].replace(/\./g,''),10):0; return v>=15000?Math.round(v/15000):(/\[LENTES\]/i.test(s)?1:0); })(),
         lentesSheet: notIdx>=0 ? (/\[SIN LENTES\]/i.test(r[notIdx]||"")?"no":(/\[LENTES\]/i.test(r[notIdx]||"")?"si":"")) : "",
         talle: (function(){ var x = tIdx>=0 ? String(r[tIdx]||'').trim().toUpperCase() : ''; if(!x && notIdx>=0){ var m=String(r[notIdx]||'').match(/Talle(?: remera| poncho)?:\s*(XXXL|XXL|XL|L|M|S|XS)\b/i); if(m) x=m[1].toUpperCase(); } return x; })(),
         entSheet: eIdx>=0 ? (/^s/i.test(String(r[eIdx]||'').trim()) ? 'si' : (/^n/i.test(String(r[eIdx]||'').trim()) ? 'no' : '')) : '',
@@ -245,7 +246,7 @@ class Component extends DCLogic {
     var f=String(r.fecha||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/), t2=null;
     if(f){ var d=+f[1], m=+f[2], y=+f[3]; if(y<100) y+=2000; t2=y*10000+m*100+d; }
     var t=0;
-    t = 170000; if(len==='si') t+=15000;
+    t = 170000; if(len==='si') t+=15000*Math.max(1,r.lentesN||1);
     var pagado=Number(String(o.monto||(r.abonado==='—'?'':r.abonado)).replace(/[^0-9]/g,''))||0;
     return Math.max(0, t-pagado);
   }
@@ -269,6 +270,7 @@ class Component extends DCLogic {
         eNoStyle: eb + (ent==='no' ? 'background:#7a1f1f;color:#fff;box-shadow:0 0 0 2px #f0a3a3;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
         falta: '$'+fn.toLocaleString('es-AR'), faltaKey: r.key+'|'+fn, montoStyle: 'width:104px;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:6px;color:inherit;font:inherit;font-weight:700;padding:6px 8px;'+(fn===0?'background:#1f6f43;border:1px solid rgba(255,255,255,.35);color:#fff;':'background:#f2c230;border:1px solid #c9a24d;color:#1b1405;'), onFalta: function(e){ self.setFalta(r.key,e.target.value); },
         faltaStyle: 'width:104px;box-sizing:border-box;font:inherit;text-align:center;font-weight:800;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.35);color:#fff;background:'+(fn===0?'#1f6f43':'#b3261e')+';',
+        lSiLbl: 'Sí'+((len==='si' && r.lentesN>1) ? ' ×'+r.lentesN : ''),
         onLSi: function(){ self.setLentes(r.key,'si',r); },
         onLNo: function(){ self.setLentes(r.key,'no',r); },
         lSiStyle: lb + (len==='si' ? 'background:#1f6f43;color:#fff;box-shadow:0 0 0 2px #7fe3a2;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
