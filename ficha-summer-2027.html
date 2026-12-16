@@ -88,7 +88,7 @@
       <label class="f"><span class="req">Ciudad</span><input name="Ciudad" data-req></label>
       <label class="f"><span class="req">Email</span><input type="email" name="Email" data-req></label>
       <label class="f"><span class="req">WhatsApp</span><input name="Teléfono" placeholder="+54 9 ..." data-req></label>
-      <label class="f"><span class="req">Talle del poncho</span><select name="Talle" data-req><option value="">Elegir…</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
+      <label class="f"><span class="req">Talle del poncho</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
       <label class="f"><span class="req">Género</span><select name="Género" data-req><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></label>
     </div>
     <p class="hint" style="margin:10px 0 0;">La temperatura del agua está entre 22 y 25 °C, muy cómoda para nadar. No es necesario usar neopreno; si preferís usarlo, está permitido, pero no participa de la clasificación general ni de la Copa Challenger OW. En Summer Open Water se compite en cuero: no hay categoría Neopreno.</p>
@@ -409,6 +409,26 @@ function revisar(){
 function pedir(cuerpo){
   return fetch(ENDPOINT, {method:'POST', body: JSON.stringify(cuerpo)}).then(r => r.json());
 }
+
+/* Stock de ponchos: muestra cuántos quedan de cada talle y bloquea los agotados. Si no se puede consultar, quedan los talles sin cantidad. */
+let stockT = 0;
+function stockPonchos(){
+  if(Date.now() - stockT < 15000) return; stockT = Date.now();
+  pedir({accion:'stockRemeras', evento:'summer'}).then(r => {
+    if(!r || !r.ok || !r.stock) return;
+    const sel = $('#talle-sel');
+    [...sel.options].forEach(o => {
+      const s = r.stock[o.value]; if(!s) return;
+      const q = Math.max(0, s.quedan);
+      o.textContent = o.value + (q > 0 ? ' · quedan ' + q : ' · agotado');
+      o.disabled = q <= 0;
+    });
+    if(sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = '';
+  }).catch(() => {});
+}
+stockPonchos();
+$('#talle-sel').addEventListener('focus', stockPonchos);
+$('#talle-sel').addEventListener('mousedown', stockPonchos);
 
 function nombrePlan(){
   return prueba + ' · ' + (plan === 'contado' ? 'contado' : '1ª de ' + cuotas + ' cuotas') + (descuento() ? ' · sin kit' : '') + ((cup && prueba === '5K+10K') ? ' · cupón equipo' : '') + (wcup ? ' · cupón Winter 10%' : '');

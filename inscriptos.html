@@ -99,6 +99,8 @@
   <sc-if value="{{ showTable }}">
   <div style="max-width:1040px;margin:0 auto;padding:6px 40px 0;text-align:center;font-size:12px;color:#9fc0d2;">El monto abonado, la acreditación y la entrega de poncho («Sí» = ya entregado) se guardan en la planilla de Google. {{ syncMsg }}</div>
   <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Talles de poncho:</b> {{ tallesTxt }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Stock de ponchos:</b> {{ stockTxt }}</div>
+  <div style="{{ stockAlertStyle }}max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;font-weight:700;color:{{ stockAlertColor }};">{{ stockAlert }}</div>
   <div style="{{ sinTalleStyle }}max-width:1040px;margin:0 auto;padding:8px 40px 0;text-align:center;font-size:13px;color:#f5c518;">⚠ <b>Sin talle: {{ sinTalleN }}</b> (las inscripciones anteriores al formulario nuevo no lo pedían). Elegilo en la tabla o pedíselo por mail o WhatsApp. <button onClick="{{ copiarMails }}" style="cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:6px 11px;border-radius:6px;background:#f5c518;color:#1a1a1a;border:0;">Copiar emails</button> <button onClick="{{ copiarTels }}" style="cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:6px 11px;border-radius:6px;background:#f5c518;color:#1a1a1a;border:0;">Copiar teléfonos</button> <span style="color:#cfe4ee;">{{ copiaMsg }}</span></div>
   </sc-if>
     <sc-if value="{{ showTable }}">
@@ -108,7 +110,7 @@
         </thead>
         <tbody>
           <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-            <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td style="white-space:nowrap;"><select key="{{ r.talleKey }}" defaultValue="{{ r.talleSel }}" onChange="{{ r.onTalle }}" style="{{ r.talleStyle }}"><option value="" style="color:#111;background:#fff;">—</option><option value="XS" style="color:#111;background:#fff;">XS</option><option value="S" style="color:#111;background:#fff;">S</option><option value="M" style="color:#111;background:#fff;">M</option><option value="L" style="color:#111;background:#fff;">L</option><option value="XL" style="color:#111;background:#fff;">XL</option><option value="XXL" style="color:#111;background:#fff;">XXL</option><option value="XXXL" style="color:#111;background:#fff;">XXXL</option></select></td><td style="white-space:nowrap;"><button onClick="{{ r.onESi }}" style="{{ r.eSiStyle }}">Sí</button> <button onClick="{{ r.onENo }}" style="{{ r.eNoStyle }}">No</button></td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="{{ r.montoStyle }}"></td><td><input key="{{ r.faltaKey }}" defaultValue="{{ r.falta }}" onBlur="{{ r.onFalta }}" onKeyDown="{{ r.onKey }}" inputmode="numeric" style="{{ r.faltaStyle }}"></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
+            <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td style="white-space:nowrap;"><select key="{{ r.talleKey }}" defaultValue="{{ r.talleSel }}" onChange="{{ r.onTalle }}" style="{{ r.talleStyle }}"><option value="" style="color:#111;background:#fff;">—</option><option value="M" style="color:#111;background:#fff;">{{ r.lblM }}</option><option value="L" style="color:#111;background:#fff;">{{ r.lblL }}</option><option value="XL" style="color:#111;background:#fff;">{{ r.lblXL }}</option><option value="{{ r.talleExtra }}" style="{{ r.talleExtraStyle }}color:#111;background:#fff;">{{ r.talleExtraTxt }}</option></select></td><td style="white-space:nowrap;"><button onClick="{{ r.onESi }}" style="{{ r.eSiStyle }}">Sí</button> <button onClick="{{ r.onENo }}" style="{{ r.eNoStyle }}">No</button></td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="{{ r.montoStyle }}"></td><td><input key="{{ r.faltaKey }}" defaultValue="{{ r.falta }}" onBlur="{{ r.onFalta }}" onKeyDown="{{ r.onKey }}" inputmode="numeric" style="{{ r.faltaStyle }}"></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
           </sc-for>
         </tbody>
       </table></div>
@@ -137,6 +139,8 @@ class Component extends DCLogic {
   static ACRED_KEY = 'ow-acred-summer';
   static PAGOS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTReM6J7SdhYwVU2aezp7NSF7XSN-aomz2nNIjNm4W63O0XGQScRkHF6AxwAua2gQuzUPLz2BYvZ0jE/pub?gid=2099948558&single=true&output=csv';
   static PIN = '129430';
+  /* Stock original de ponchos de Summer (para ajustarlo, cambiá estos números). Los talles que no figuran no existen (no hay stock). */
+  static STOCK_PONCHOS = { M: 40, L: 40, XL: 20 };
   static ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
   loadAcred(){ try{ this._ac = JSON.parse(localStorage.getItem(Component.ACRED_KEY)||'{}')||{}; }catch(e){ this._ac={}; } }
   saveAcred(){ try{ localStorage.setItem(Component.ACRED_KEY, JSON.stringify(this._ac||{})); }catch(e){} this.forceUpdate(); }
@@ -221,7 +225,7 @@ class Component extends DCLogic {
     var fIdx=this.findCol(hn,['fecha de envio','marca temporal','fecha']);
     var out=[];
     var dniIdx=this.findCol(hn,['dni','documento']);
-    var notIdx=this.findCol(hn,['notas']); var telIdx=this.findCol(hn,['whatsapp','telefono','celular']); var tIdx=this.findCol(hn,['talle']), eIdx=this.findCol(hn,['poncho entregado']);
+    var notIdx=this.findCol(hn,['notas']); var kitIdx=this.findCol(hn,['nada sin kit']); var telIdx=this.findCol(hn,['whatsapp','telefono','celular']); var tIdx=this.findCol(hn,['talle']), eIdx=this.findCol(hn,['poncho entregado']);
     var emIdx=this.findCol(hn,['correo','email','e-mail','mail']);
     for(var i=1;i<all.length;i++){
       var r=all[i]; if(!r) continue;
@@ -232,6 +236,7 @@ class Component extends DCLogic {
       var pagoNum = Number(pago.replace(/[^0-9.-]/g,''));
       out.push({
         dorsal: out.length+1,
+        sinPoncho: (kitIdx>=0 && /^s/i.test(String(r[kitIdx]||'').trim())) || (dIdx>=0 && /^2\s*k$/i.test(String(r[dIdx]||'').trim())),
         tel: telIdx>=0 ? String(r[telIdx]||'').trim() : '',
         talle: (function(){ var x = tIdx>=0 ? String(r[tIdx]||'').trim().toUpperCase() : ''; if(!x && notIdx>=0){ var m=String(r[notIdx]||'').match(/Talle(?: remera| poncho)?:\s*(XXXL|XXL|XL|L|M|S|XS)\b/i); if(m) x=m[1].toUpperCase(); } return x; })(),
         entSheet: eIdx>=0 ? (/^s/i.test(String(r[eIdx]||'').trim()) ? 'si' : (/^n/i.test(String(r[eIdx]||'').trim()) ? 'no' : '')) : '',
@@ -263,16 +268,21 @@ class Component extends DCLogic {
     var s=this.state, rows=s.rows;
     var self=this, ac=this._ac||{}, ok=0, no=0, sumC=0, sumF=0;
     self._tc={}; self._sin=[];
+    /* Cuántos ponchos ya se pidieron por talle (no cuentan los «no se presentó», quienes nadan sin kit ni el 2K solo). */
+    var _pre={}; (rows||[]).forEach(function(r){ var o=ac[r.key]||{}; var est=(o.estado!==undefined)?o.estado:r.estadoSheet; if(est==='no' || r.sinPoncho) return; var t=self.talleActual(o,r); if(t) _pre[t]=(_pre[t]||0)+1; });
+    function lblT(k){ var l=Component.STOCK_PONCHOS[k]-(_pre[k]||0); return k+' · '+(l>0?'quedan '+l:(l===0?'agotado':'sin stock')); }
     var rowsV=(rows||[]).map(function(r){
       var o=ac[r.key]||{}; if(r.fromPagos){ o=Object.assign({},o); delete o.monto; delete o.falta; } var est=(o.estado!==undefined)?o.estado:r.estadoSheet;
       if(est==='ok') ok++; else if(est==='no') no++;
       var fn=(o.falta!==undefined)?o.falta:self.faltaNum(r,o,'');
       if(est!=='no'){ sumC+=Number(String(o.monto||(r.abonado==='—'?'':r.abonado)).replace(/[^0-9]/g,''))||0; sumF+=fn; }
       var ent=self.entActual(o,r), eb='cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);';
-      var tl=self.talleActual(o,r); if(est!=='no'){ if(tl){ self._tc=self._tc||{}; self._tc[tl]=(self._tc[tl]||0)+1; } else { self._sin.push(r); } }
+      var tl=self.talleActual(o,r); if(est!=='no' && !r.sinPoncho){ if(tl){ self._tc=self._tc||{}; self._tc[tl]=(self._tc[tl]||0)+1; } else { self._sin.push(r); } }
       return Object.assign({}, r, {
         talleKey: r.key+'|'+tl, talleSel: tl, onTalle: function(e){ self.setTalle(r.key, e.target.value, r); },
-        talleStyle: 'cursor:pointer;font:inherit;font-weight:800;padding:6px 8px;border-radius:6px;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);'+(tl?'':'border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45);'),
+        talleStyle: 'cursor:pointer;font:inherit;font-weight:800;padding:6px 8px;border-radius:6px;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);'+((tl||r.sinPoncho)?'':'border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45);')+((tl && !Component.STOCK_PONCHOS[tl])?'border-color:#ff8a80;box-shadow:0 0 0 2px rgba(255,138,128,.5);':''),
+        lblM: lblT('M'), lblL: lblT('L'), lblXL: lblT('XL'),
+        talleExtra: (tl && !Component.STOCK_PONCHOS[tl]) ? tl : '', talleExtraTxt: (tl && !Component.STOCK_PONCHOS[tl]) ? '⛔ '+tl+' (sin stock)' : '', talleExtraStyle: (tl && !Component.STOCK_PONCHOS[tl]) ? '' : 'display:none;',
         onESi: function(){ self.setEntrega(r.key,'si',r); }, onENo: function(){ self.setEntrega(r.key,'no',r); },
         eSiStyle: eb + (ent==='si' ? 'background:#1f6f43;color:#fff;box-shadow:0 0 0 2px #7fe3a2;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
         eNoStyle: eb + (ent==='no' ? 'background:#7a1f1f;color:#fff;box-shadow:0 0 0 2px #f0a3a3;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
@@ -291,6 +301,10 @@ class Component extends DCLogic {
       });
     });
     return {
+      stockTxt: (function(){ var S=Component.STOCK_PONCHOS; return ['M','L','XL'].map(function(k){ var u=self._tc[k]||0; var l=S[k]-u; return k+': '+(l<0?'sin stock (faltan '+(-l)+')':(l===0?'agotado':'quedan '+l+' de '+S[k])); }).join('  ·  '); })(),
+      stockAlert: (function(){ var S=Component.STOCK_PONCHOS, sin=[], pocas=[]; Object.keys(self._tc).forEach(function(k){ var st=S[k]||0, u=self._tc[k]; if(u>st) sin.push(k+(st?' (pedidos '+u+', hay '+st+')':' (pedidos '+u+', no hay stock)')); }); ['M','L','XL'].forEach(function(k){ var l=S[k]-(self._tc[k]||0); if(l>=0 && l<=5) pocas.push(k+' ('+(l===0?'agotado':'quedan '+l)+')'); }); return (sin.length?'⛔ Sin stock: '+sin.join(', ')+'.  ':'')+(pocas.length?'⚠ Quedan pocos: '+pocas.join(', ')+'.':''); })(),
+      stockAlertColor: (function(){ var S=Component.STOCK_PONCHOS; return Object.keys(self._tc).some(function(k){ return self._tc[k]>(S[k]||0); }) ? '#ff8a80' : '#f5c518'; })(),
+      stockAlertStyle: Object.keys(self._tc).some(function(k){ return self._tc[k]>(Component.STOCK_PONCHOS[k]||0); }) || ['M','L','XL'].some(function(k){ var l=Component.STOCK_PONCHOS[k]-(self._tc[k]||0); return l>=0 && l<=5; }) ? '' : 'display:none;',
       sinTalleN: self._sin.length, sinTalleStyle: self._sin.length ? '' : 'display:none;', copiarMails: function(){ self.copiarLista('mail'); }, copiarTels: function(){ self.copiarLista('tel'); }, copiaMsg: self._cmsg||'',
       tallesTxt: ['XS','S','M','L','XL','XXL','XXXL'].filter(function(k){ return self._tc[k]; }).map(function(k){ return k+': '+self._tc[k]; }).join('  ·  ')+(Object.keys(self._tc).some(function(k){ return ['XS','S','M','L','XL','XXL','XXXL'].indexOf(k)<0; })?'  ·  otros':''),
       syncMsg: self._msg||"", cntOk: ok, cntNo: no, cntPend: (rows||[]).length-ok-no,
