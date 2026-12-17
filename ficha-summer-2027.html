@@ -88,7 +88,7 @@
       <label class="f"><span class="req">Ciudad</span><input name="Ciudad" data-req></label>
       <label class="f"><span class="req">Email</span><input type="email" name="Email" data-req></label>
       <label class="f"><span class="req">WhatsApp</span><input name="Teléfono" placeholder="+54 9 ..." data-req></label>
-      <label class="f"><span class="req">Talle del poncho</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select></label>
+      <label class="f"><span class="req">Talle del poncho</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select><small id="talle-nota" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;letter-spacing:0;text-transform:none;font-size:.82rem;line-height:1.35;color:#12688f;">Los ponchos son limitados: podés elegir el talle que quieras hasta agotar stock. Una vez agotado, no hay más.</small><small id="talle-stock" style="font-family:'Barlow',Arial,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-size:.86rem;line-height:1.35;color:#0b3d56;">Consultando stock…</small></label>
       <label class="f"><span class="req">Género</span><select name="Género" data-req><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></label>
     </div>
     <p class="hint" style="margin:10px 0 0;">La temperatura del agua está entre 22 y 25 °C, muy cómoda para nadar. No es necesario usar neopreno; si preferís usarlo, está permitido, pero no participa de la clasificación general ni de la Copa Challenger OW. En Summer Open Water se compite en cuero: no hay categoría Neopreno.</p>
@@ -415,7 +415,9 @@ let stockT = 0;
 function stockPonchos(){
   if(Date.now() - stockT < 15000) return; stockT = Date.now();
   pedir({accion:'stockRemeras', evento:'summer'}).then(r => {
-    if(!r || !r.ok || !r.stock) return;
+    const ln = $('#talle-stock');
+    if(!r || !r.ok || !r.stock || r.evento !== 'summer'){ if(ln) ln.textContent = 'No pudimos consultar el stock en este momento.'; return; }
+    if(ln) ln.textContent = 'Stock disponible: ' + [...$('#talle-sel').options].filter(o => o.value && r.stock[o.value]).map(o => { const q = Math.max(0, r.stock[o.value].quedan); return o.value + ' ' + (q > 0 ? q : 'agotado'); }).join('  ·  ');
     const sel = $('#talle-sel');
     [...sel.options].forEach(o => {
       const s = r.stock[o.value]; if(!s) return;
@@ -424,7 +426,7 @@ function stockPonchos(){
       o.disabled = q <= 0;
     });
     if(sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = '';
-  }).catch(() => {});
+  }).catch(() => { const ln = $('#talle-stock'); if(ln) ln.textContent = 'No pudimos consultar el stock en este momento.'; });
 }
 stockPonchos();
 $('#talle-sel').addEventListener('focus', stockPonchos);
