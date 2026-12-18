@@ -225,7 +225,7 @@
     <div style="max-width:1100px;margin:0 auto;padding:0 24px 0;">
       <div style="margin-top:36px;background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:18px;">
         <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.05em;">CUPONES DE DESCUENTO</div>
-        <p style="color:#a9c6d6;font-size:14px;margin:2px 0 14px;max-width:760px;">Equipos: 10% de descuento (Summer $225.000 con kit, Eclipse $153.000), válido tantas veces como nadadores. Equipos: el c\u00f3digo deja de valer al llegar a la cantidad de nadadores indicada. Winter OW 2026: 10% de descuento, personal y de un solo uso; si cargás el email, el código se envía solo.</p>
+        <p style="color:#a9c6d6;font-size:14px;margin:2px 0 14px;max-width:760px;">Equipos: 10% de descuento (Summer $225.000 con kit, Eclipse $153.000), válido tantas veces como nadadores. Equipos: el código deja de valer al llegar a la cantidad de nadadores indicada. Winter OW 2026: 10% de descuento, personal y de un solo uso; si cargás el email, el código se envía solo.</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
           <label style="font-size:13px;color:#a9c6d6;">Tipo de cupón
             <select value="{{ cTipo }}" onChange="{{ onCTipo }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
@@ -255,6 +255,37 @@
             <div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #16455f;font-size:14px;"><b style="letter-spacing:2px;">{{ c.codigo }}</b><span style="color:#a9c6d6;text-align:right;">{{ c.grupo }} · {{ c.usados }}/{{ c.usos }}</span></div>
           </sc-for>
         </div>
+      </div>
+      <div style="margin-top:24px;background:#0a2438;border:1px solid #16455f;border-radius:12px;padding:18px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.05em;">ENVIAR CUPONES A UN EQUIPO</div>
+        <p style="color:#a9c6d6;font-size:14px;margin:2px 0 14px;max-width:760px;">Genera el cupón de equipo (uno por competencia) y envía por mail la respuesta con diseño al email que indiques. Primero ves la vista previa y después confirmás el envío; la organización recibe una copia oculta.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+          <label style="font-size:13px;color:#a9c6d6;">Email de quien consulta<input type="email" value="{{ eqEmail }}" onInput="{{ onEqEmail }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Nombre de quien consulta<input value="{{ eqNombre }}" onInput="{{ onEqNombre }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Club o equipo (igual a «Club o equipo» de la ficha)<input value="{{ eqClub }}" onInput="{{ onEqClub }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Cantidad de nadadores (usos de cada código)<input type="number" min="1" value="{{ eqUsos }}" onInput="{{ onEqUsos }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;"></label>
+          <label style="font-size:13px;color:#a9c6d6;">Competencia
+            <select value="{{ eqComp }}" onChange="{{ onEqComp }}" style="display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px;border-radius:8px;border:1px solid #3b5a6b;background:#10303f;color:#fff;font:600 14px 'Barlow',sans-serif;">
+              <option value="ambos">Ambas: Eclipse y Summer</option>
+              <option value="eclipse">Solo OW Eclipse</option>
+              <option value="summer">Solo Summer Open Water</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;">
+          <button onClick="{{ eqVista }}" style="background:#86efac;color:#052e16;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Ver vista previa</button>
+          <span style="color:#ffd58a;font-weight:600;">{{ eqMsg }}</span>
+        </div>
+        <div style="{{ eqPrevBox }}">
+          <div style="font-size:14px;color:#a9c6d6;margin-bottom:8px;">Para: <b style="color:#fff;">{{ eqPara }}</b> · Asunto: <b style="color:#fff;">{{ eqAsunto }}</b></div>
+          <div style="font-size:13px;color:#ffd58a;margin-bottom:8px;">Los códigos XXXXXX son de muestra: los reales se generan al confirmar.</div>
+          <iframe id="eq-iframe" title="Vista previa del mail" style="width:100%;height:640px;border:1px solid #16455f;border-radius:10px;background:#e9eff3;"></iframe>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;">
+            <button onClick="{{ eqEnviar }}" style="background:#facc15;color:#2b2000;border:0;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Confirmar y enviar</button>
+            <button onClick="{{ eqCancelar }}" style="background:transparent;color:#7dd3fc;border:1px solid #38bdf8;border-radius:9px;padding:12px 18px;font:800 15px 'Barlow',sans-serif;cursor:pointer;">Cancelar</button>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:15px;color:#fff;">{{ eqResultado }}</div>
       </div>
     </div>
     </sc-if>
@@ -579,7 +610,7 @@ class Component extends DCLogic {
   static T5_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQHgr5X2OhmL9Vc2B1WRXMK2iMLp2DV0PJObVQVLEX4r0VTRCA-2iMElq_nyChlInVVWMWfiTD717vz/pub?output=csv';
   static ET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSM0m6la5kw-CtnL6Xe5Yy2GMFJyrTAq2GQzCR24maohzwDsNwfXllU_Q1wOX2941TIi8Qr36jjolXp/pub?output=csv';
   static T10_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsvrGuJociaZAOtCQ9KvpIlmHTJ4vqH2YKbAIyuE6czWurUH1NDnBhXmNTtwAYoL0hwTJEmapelsrm/pub?output=csv';
-  state = { bList: [], bCats: [], bMsg: '', bQ: '', bCat: 'Todas', bTag: 'Todos', bAbierto: false, bF: null, bFMsg: '', bPlanilla: '', bCargado: false, paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], largada: '', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
+  state = { bList: [], bCats: [], bMsg: '', bQ: '', bCat: 'Todas', bTag: 'Todos', bAbierto: false, bF: null, bFMsg: '', bPlanilla: '', bCargado: false, paAbierto: false, paFMsg: '', paF: null, paList: [], paIng: [], paMsg: '', paQ: '', paEst: 'todos', paAcre: 0, paPend: 0, paPlanilla: '', soAlias: [], soEd: null, soEdMsg: '', soPlanilla: '', soList: [], soMsg: '', soMes: '', soCobrado: 0, soQ: '', soFiltro: 'todos', sPublicado: null, ePublicado: null, seccion: 'summer', sInsc: [], sT5: [], sT10: [], sLarg5: '', sLarg10: '', sUrl5: Component.T5_URL, sUrl10: Component.T10_URL, sInscInfo: '', sInfo5: '', sInfo10: '', sMsg: '', sGroups: [], cTipo: 'summer', cNombre: '', cEmail: '', cUsos: '', cMsg: '', cCodigo: '', cLista: [], eqEmail: '', eqNombre: '', eqClub: '', eqUsos: '', eqComp: 'ambos', eqMsg: '', eqResultado: '', eqPara: '', eqAsunto: '', eqPrev: false, largada: '', insc: [], tiem: [], manual: false, inscInfo: '', tiemInfo: '', unlocked: false, pin: '', pinErr: '', ev: 'OWeclipse 2027 · 2.5K', modo: 'eclipse', text: '', msg: '', groups: [] };
   componentDidMount() { try { sessionStorage.removeItem('ow-privado'); } catch (e) {} try { const L = JSON.parse(localStorage.getItem('ow-larg') || '{}'); this.setState({ sLarg5: L.s5 || '', sLarg10: L.s10 || '', largada: L.e || '' }); } catch (e) {} this.paTimer = setInterval(this.paAuto, 30000); }
   componentWillUnmount() { if (this.paTimer) clearInterval(this.paTimer); }
   /* cada 30 s, con la pestaña de pagos abierta, vuelve a leer la lista para que se vean los cambios hechos en la planilla */
@@ -868,6 +899,27 @@ class Component extends DCLogic {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'pagos-profesdepileta.csv'; a.click();
     }
   };
+  eqReset = () => ({ eqPrev: false, eqMsg: '', eqResultado: '' });
+  eqPost = (accion) => { const s = this.state; return this.post({ accion, email: s.eqEmail.trim(), nombre: s.eqNombre.trim(), equipo: s.eqClub.trim(), usos: s.eqUsos, eventos: s.eqComp === 'ambos' ? ['eclipse', 'summer'] : [s.eqComp] }); };
+  eqVista = () => {
+    this.setState({ eqMsg: 'Armando la vista previa\u2026', eqResultado: '', eqPrev: false });
+    this.eqPost('previewCuponesEquipo').then(r => {
+      if (!r.ok) { this.setState({ eqMsg: this.cErr(r) }); return; }
+      const f = document.getElementById('eq-iframe'); if (f) f.srcdoc = r.html;
+      this.setState({ eqPrev: true, eqPara: r.para, eqAsunto: r.asunto, eqMsg: 'Revis\u00e1 el mail y confirm\u00e1 el env\u00edo.' });
+    }).catch(() => this.setState({ eqMsg: 'No se pudo armar la vista previa.' }));
+  };
+  eqEnviar = () => {
+    if (this.eqEnviando || !this.state.eqPrev) return; this.eqEnviando = true;
+    this.setState({ eqMsg: 'Generando cupones y enviando\u2026' });
+    this.eqPost('enviarCuponesEquipo').then(r => {
+      this.eqEnviando = false;
+      const cods = r.codigos || {}, txt = (cods.eclipse ? 'Eclipse: ' + cods.eclipse : '') + (cods.eclipse && cods.summer ? ' \u00b7 ' : '') + (cods.summer ? 'Summer: ' + cods.summer : '');
+      if (!r.ok) { this.setState({ eqPrev: false, eqMsg: this.cErr(r), eqResultado: txt ? 'C\u00f3digos generados (envi\u00e1los vos): ' + txt : '' }); this.listarCup(); return; }
+      this.setState({ eqPrev: false, eqMsg: '', eqResultado: '\u2713 Enviado a ' + this.state.eqEmail.trim() + '. C\u00f3digos: ' + txt, eqEmail: '', eqNombre: '', eqClub: '', eqUsos: '' }); this.listarCup();
+    }).catch(() => { this.eqEnviando = false; this.setState({ eqMsg: 'No se pudo confirmar el env\u00edo. Revis\u00e1 la lista de cupones antes de reintentar.' }); });
+  };
+  eqCancelar = () => this.setState({ eqPrev: false, eqMsg: '' });
   listarCup = () => {
     this.post({ accion: 'listarCupones', evento: this.state.cTipo }).then(r => this.setState(r.ok ? { cLista: r.cupones.map(c => ({ codigo: c.codigo, grupo: String(c.grupo), usados: c.usados, usos: c.usos })) } : { cMsg: this.cErr(r) })).catch(() => this.setState({ cMsg: 'No se pudo cargar.' }));
   };
@@ -1115,7 +1167,7 @@ class Component extends DCLogic {
     return {
       locked: !s.unlocked, unlocked: s.unlocked, pin: s.pin, pinErr: s.pinErr, ev: s.ev, modo: s.modo, text: s.text, msg: s.msg, groups: s.groups,
       onPin: e => this.setState({ pin: e.target.value }), onPinKey: e => { if (e.key === 'Enter') this.unlock(); },
-      onEv: e => this.setState({ ev: e.target.value }), onModo: e => this.setState({ modo: e.target.value }), onText: e => this.setState({ text: e.target.value, manual: true }), inscInfo: s.inscInfo, tiemInfo: s.tiemInfo, cTipo: s.cTipo, onCTipo: e => this.setState({ cTipo: e.target.value, cLista: [], cCodigo: '', cMsg: '' }), cNombre: s.cNombre, onCNombre: e => this.setState({ cNombre: e.target.value }), cEmail: s.cEmail, onCEmail: e => this.setState({ cEmail: e.target.value }), cUsos: s.cUsos, onCUsos: e => this.setState({ cUsos: e.target.value }), cMsg: s.cMsg, cCodigo: s.cCodigo, cLista: s.cLista, cEsWinter: s.cTipo === 'winter', cEsEquipo: s.cTipo !== 'winter', cUsosLbl: 'Cantidad de nadadores (usos permitidos del c\u00f3digo)', cNombreLbl: s.cTipo === 'winter' ? 'Nombre del nadador' : 'Equipo (igual a \u00abClub o equipo\u00bb de la ficha)', generarCup: this.generarCup, listarCup: this.listarCup, onTiempos: this.onTiempos, largada: s.largada, onLargada: e => { this.setState({ largada: e.target.value }); this.guardarLarg({ e: e.target.value }); }, plantilla: this.plantilla,
+      onEv: e => this.setState({ ev: e.target.value }), onModo: e => this.setState({ modo: e.target.value }), onText: e => this.setState({ text: e.target.value, manual: true }), inscInfo: s.inscInfo, tiemInfo: s.tiemInfo, cTipo: s.cTipo, onCTipo: e => this.setState({ cTipo: e.target.value, cLista: [], cCodigo: '', cMsg: '' }), cNombre: s.cNombre, onCNombre: e => this.setState({ cNombre: e.target.value }), cEmail: s.cEmail, onCEmail: e => this.setState({ cEmail: e.target.value }), cUsos: s.cUsos, onCUsos: e => this.setState({ cUsos: e.target.value }), cMsg: s.cMsg, cCodigo: s.cCodigo, eqEmail: s.eqEmail, onEqEmail: e => this.setState(Object.assign({ eqEmail: e.target.value }, this.eqReset())), eqNombre: s.eqNombre, onEqNombre: e => this.setState(Object.assign({ eqNombre: e.target.value }, this.eqReset())), eqClub: s.eqClub, onEqClub: e => this.setState(Object.assign({ eqClub: e.target.value }, this.eqReset())), eqUsos: s.eqUsos, onEqUsos: e => this.setState(Object.assign({ eqUsos: e.target.value }, this.eqReset())), eqComp: s.eqComp, onEqComp: e => this.setState(Object.assign({ eqComp: e.target.value }, this.eqReset())), eqMsg: s.eqMsg, eqResultado: s.eqResultado, eqPara: s.eqPara, eqAsunto: s.eqAsunto, eqPrevBox: s.eqPrev ? 'margin-top:16px;' : 'display:none;', eqVista: this.eqVista, eqEnviar: this.eqEnviar, eqCancelar: this.eqCancelar, cLista: s.cLista, cEsWinter: s.cTipo === 'winter', cEsEquipo: s.cTipo !== 'winter', cUsosLbl: 'Cantidad de nadadores (usos permitidos del c\u00f3digo)', cNombreLbl: s.cTipo === 'winter' ? 'Nombre del nadador' : 'Equipo (igual a \u00abClub o equipo\u00bb de la ficha)', generarCup: this.generarCup, listarCup: this.listarCup, onTiempos: this.onTiempos, largada: s.largada, onLargada: e => { this.setState({ largada: e.target.value }); this.guardarLarg({ e: e.target.value }); }, plantilla: this.plantilla,
       verSocios: s.seccion === 'socios', verSociosBtn: () => { this.setState({ seccion: 'socios' }); this.soCargar(); }, stSocios: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'socios' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
       soHayAlias: (s.soAlias || []).length > 0, soAlias: (s.soAlias || []).map(a => ({ texto: a.texto + ' · $' + Number(a.monto || 0).toLocaleString('es-AR'), onAcreditar: () => this.soAcreditar(a) })),
       soEditando: !!s.soEd, soEdDni: s.soEd ? s.soEd.dni : '', soEdMsg: s.soEdMsg, soGuardar: this.soGuardar, soCancelar: () => this.setState({ soEd: null, soEdMsg: '' }), soPlanilla: () => { if (s.soPlanilla) window.open(s.soPlanilla, '_blank'); else this.setState({ soMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
