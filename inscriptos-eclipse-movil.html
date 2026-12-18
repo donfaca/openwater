@@ -132,7 +132,7 @@ class Component extends DCLogic {
   static PAGOS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTReM6J7SdhYwVU2aezp7NSF7XSN-aomz2nNIjNm4W63O0XGQScRkHF6AxwAua2gQuzUPLz2BYvZ0jE/pub?gid=1888562634&single=true&output=csv';
   static PIN = '129430';
   /* Stock original de remeras de Eclipse (para ajustarlo, cambiá estos números). Los talles que no figuran no existen (no hay stock). */
-  static STOCK_REMERAS = { S: 0, M: 20, L: 30, XL: 30, XXL: 20 };
+  static STOCK_REMERAS = { S: 0, M: 20, L: 30, XL: 28, XXL: 20 };
   static ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
   loadAcred(){ try{ this._ac = JSON.parse(localStorage.getItem(Component.ACRED_KEY)||'{}')||{}; }catch(e){ this._ac={}; } }
   saveAcred(){ try{ localStorage.setItem(Component.ACRED_KEY, JSON.stringify(this._ac||{})); }catch(e){} this.forceUpdate(); }

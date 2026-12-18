@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./ow-demo-editor.js"></script>
 <template id="__bundler_thumbnail" data-bg-color="#0B0507">
   <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="800" fill="#0B0507"/>
@@ -23,11 +24,12 @@
     a { color:#F4A11B; text-decoration:none; }
     a:hover { color:#ffcf7a; }
     table.insc { width:100%; border-collapse:collapse; background:#1A0B08; border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); font-size:15px; }
-    .insc th { background:#120608; color:#c9a24d; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:14px; text-align:left; padding:16px 20px; border-bottom:2px solid #3a1712; }
-    .insc td { padding:13px 20px; border-bottom:1px solid #3a1712; color:#FFF8F5; }
+    .insc th { background:#120608; color:#c9a24d; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:14px; text-align:left; padding:16px 8px; border-bottom:2px solid #3a1712; }
+    .insc td { padding:13px 8px; border-bottom:1px solid #3a1712; color:#FFF8F5; }
     .insc td:first-child { font-weight:600; }
     .insc tbody tr:nth-child(even) { background:rgba(255,255,255,.03); }
     .insc tbody tr:hover { background:rgba(244,161,27,.12); }
+      @keyframes owact { 0%,100% { opacity:1; } 50% { opacity:.35; } }
   </style>
   <script>
 (function(){try{
@@ -48,17 +50,15 @@
 
   <nav style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:16px 40px;background:#120608;border-bottom:1px solid #3a1712;position:sticky;top:0;z-index:1000;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;">
     <a href="index.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-      <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;"><img src="./logo-ow.jpg" alt="Open Water Río Negro" style="height:50px;width:50px;object-fit:cover;border-radius:50%;display:block;"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:#fff;white-space:nowrap;">OPEN WATER RÍO NEGRO</span>
+      <span style="display:inline-flex;flex-direction:column;align-items:center;line-height:1;"><img src="./logo-ow.jpg" alt="Open Water Río Negro" style="height:50px;width:50px;object-fit:cover;border-radius:50%;display:block;"></span><span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;display:flex;flex-direction:column;letter-spacing:1px;white-space:nowrap;">OPEN WATER<span style="font-size:.6em;letter-spacing:3.2px;color:#c9a24d;line-height:1.1;">RÍO NEGRO</span></span>
     </a>
     <div style="display:flex;gap:22px;flex-wrap:wrap;font-size:14px;font-weight:700;">
       <a href="noticias.dc.html" style="color:#fff;text-decoration:none;font-weight:800;">Noticias</a>
-      <a href="proximo-evento.dc.html" style="color:#FFF8F5;text-decoration:none;">Próximas Ediciones</a>
-      <a href="pasados.dc.html" style="color:#FFF8F5;text-decoration:none;">Ediciones anteriores</a>
-      <a href="actividades.dc.html" style="color:#FFF8F5;text-decoration:none;">Actividades</a>
+      <a href="proximo-evento.dc.html" style="color:#FFF8F5;text-decoration:none;">Ediciones</a>
+      <a href="actividades.dc.html" style="color:#fff;text-decoration:none;;font-weight:800;">Actividades</a>
       <a href="sponsors.dc.html" style="color:#FFF8F5;text-decoration:none;">Sponsors</a>
-      <a href="socios.dc.html" style="color:#FFF8F5;text-decoration:none;">Asociate a OW</a>
-      <a href="entrenamiento.dc.html" style="color:#fff;text-decoration:none;font-weight:800;">Entrena en OW</a>
-      <a href="contacto.dc.html" style="color:#FFF8F5;text-decoration:none;">Quiénes somos</a>
+      <a href="nada-con-ow.dc.html" style="color:#f5c518;text-decoration:none;font-weight:800;">Nada con OW</a><a href="equipo-ow.dc.html" style="color:#9be8b0;text-decoration:none;font-weight:800;">Equipo OW</a><a href="tienda-ow.dc.html" style="color:#4db8e8;text-decoration:none;font-weight:800;">Tienda OW</a>
+      <a href="contacto.dc.html" style="color:#FFF8F5;text-decoration:none;">Quiénes somos</a><a href="privado.dc.html" style="font-weight:800;letter-spacing:.06em;color:#ff6b5e;text-decoration:none;">PRIVADO</a>
     </div>
   </nav>
   <div style="max-width:1100px;margin:0 auto;padding:18px 40px 0;"><a href="oweclipse-2027.dc.html" style="display:inline-flex;align-items:center;gap:8px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#FFF8F5;background:rgba(255,255,255,.06);border:1px solid #3a1712;padding:8px 16px;border-radius:999px;text-decoration:none;">← Volver a OWeclipse</a></div>
@@ -73,13 +73,19 @@
         <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:#c9a99a;">inscriptos</span>
       </div>
     </sc-if>
+    <sc-if value="{{ showTable }}">
+      <div style="max-width:1040px;margin:18px auto 40px;padding:0 40px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+        <div style="flex:1 1 260px;max-width:340px;background:#12467a;border:1px solid #3f86c9;border-radius:12px;padding:16px 22px;text-align:center;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:#cfe6fb;">Total cobrado</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;color:#fff;line-height:1.15;">{{ totCobrado }}</div></div>
+        <div style="flex:1 1 260px;max-width:340px;background:#12467a;border:1px solid #3f86c9;border-radius:12px;padding:16px 22px;text-align:center;"><div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px;color:#cfe6fb;">Total por abonar</div><div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:36px;color:#fff;line-height:1.15;">{{ totPorAbonar }}</div></div>
+      </div>
+    </sc-if>
   </div>
 
   <div style="max-width:1040px;margin:0 auto;padding:0 40px;display:flex;justify-content:center;">
-    <a href="planillas-excel/Inscripciones-Eclipse-2027.xlsx" download style="display:inline-flex;align-items:center;gap:8px;background:#1A0B08;border:1px solid #3a1712;color:#FFF8F5;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;">⬇ Excel Eclipse</a>
+    <a href="https://docs.google.com/spreadsheets/d/1jHhL0-7iVixI4w3fWFM4kJeS0R2bwoWfOjIt2n_E8SM/edit" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:#1A0B08;border:1px solid #3a1712;color:#FFF8F5;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;">Abrir planilla Eclipse ↗</a>
   </div>
 
-  <div style="max-width:1040px;margin:0 auto 70px;padding:26px 40px 0;">
+  <div style="max-width:1360px;margin:0 auto 70px;padding:26px 24px 0;">
     <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
       <div style="text-align:center;padding:60px 0;color:#c9a99a;font-size:16px;">Cargando inscriptos…</div>
     </sc-if>
@@ -89,17 +95,24 @@
     <sc-if value="{{ showEmpty }}">
       <div style="text-align:center;padding:60px 0;color:#c9a99a;font-size:16px;">Todavía no hay inscriptos cargados.</div>
     </sc-if>
+    <sc-if value="{{ showTable }}"><div style="max-width:1040px;margin:0 auto;padding:18px 40px 0;display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14px;"><span style="color:#7fe3a2;">Presentes: {{ cntOk }}</span><span style="color:#f0a3a3;">No se presentaron: {{ cntNo }}</span><span style="color:#cfe4ee;">Pendientes: {{ cntPend }}</span></div>
+  <div style="max-width:1040px;margin:0 auto;padding:6px 40px 0;text-align:center;font-size:12px;color:#9fc0d2;">El monto abonado, la acreditación y la entrega de remera («Sí» = ya entregado) se guardan en la planilla de Google. {{ syncMsg }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Talles de remera:</b> {{ tallesTxt }}</div>
+  <div style="max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;color:#cfe4ee;"><b>Stock de remeras:</b> {{ stockTxt }}</div>
+  <div style="{{ stockAlertStyle }}max-width:1040px;margin:0 auto;padding:4px 40px 0;text-align:center;font-size:13px;font-weight:700;color:{{ stockAlertColor }};">{{ stockAlert }}</div>
+  <div style="{{ sinTalleStyle }}max-width:1040px;margin:0 auto;padding:8px 40px 0;text-align:center;font-size:13px;color:#f5c518;">⚠ <b>Sin talle: {{ sinTalleN }}</b> (las inscripciones anteriores al formulario nuevo no lo pedían). Elegilo en la tabla o pedíselo por mail o WhatsApp. <button onClick="{{ copiarMails }}" style="cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:6px 11px;border-radius:6px;background:#f5c518;color:#1a1a1a;border:0;">Copiar emails</button> <button onClick="{{ copiarTels }}" style="cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:6px 11px;border-radius:6px;background:#f5c518;color:#1a1a1a;border:0;">Copiar teléfonos</button> <span style="color:#cfe4ee;">{{ copiaMsg }}</span></div>
+  </sc-if>
     <sc-if value="{{ showTable }}">
-      <table class="insc">
+      <div style="overflow-x:auto;border-radius:14px;"><table class="insc">
         <thead>
-          <tr><th style="width:1%;white-space:nowrap;">ID</th><th>Nombre</th><th>Género</th><th>Distancia</th><th>Origen</th><th>Total abonado</th></tr>
+          <tr><th style="width:1%;white-space:nowrap;">ID</th><th>Nombre</th><th>Género</th><th>Distancia</th><th>Origen</th><th>Talle</th><th title="Sí = ya se entregó">Remera</th><th>Total abonado</th><th>Falta abonar</th><th>Lentes</th><th>Acreditación</th></tr>
         </thead>
         <tbody>
           <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-            <tr><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td>{{ r.abonado }}</td></tr>
+            <tr style="{{ r.rowStyle }}"><td style="font-weight:800;">{{ r.dorsal }}</td><td>{{ r.nombre }}</td><td>{{ r.sexo }}</td><td>{{ r.distancia }}</td><td>{{ r.origen }}</td><td style="white-space:nowrap;"><select key="{{ r.talleKey }}" defaultValue="{{ r.talleSel }}" onChange="{{ r.onTalle }}" style="{{ r.talleStyle }}"><option value="" style="color:#111;background:#fff;">—</option><option value="S" style="color:#111;background:#fff;">{{ r.lblS }}</option><option value="M" style="color:#111;background:#fff;">{{ r.lblM }}</option><option value="L" style="color:#111;background:#fff;">{{ r.lblL }}</option><option value="XL" style="color:#111;background:#fff;">{{ r.lblXL }}</option><option value="XXL" style="color:#111;background:#fff;">{{ r.lblXXL }}</option><option value="{{ r.talleExtra }}" style="{{ r.talleExtraStyle }}color:#111;background:#fff;">{{ r.talleExtraTxt }}</option></select></td><td style="white-space:nowrap;"><button onClick="{{ r.onESi }}" style="{{ r.eSiStyle }}">Sí</button> <button onClick="{{ r.onENo }}" style="{{ r.eNoStyle }}">No</button></td><td><input defaultValue="{{ r.montoVal }}" onBlur="{{ r.onMonto }}" onKeyDown="{{ r.onKey }}" placeholder="$ monto" inputmode="numeric" style="{{ r.montoStyle }}"></td><td><input key="{{ r.faltaKey }}" defaultValue="{{ r.falta }}" onBlur="{{ r.onFalta }}" onKeyDown="{{ r.onKey }}" inputmode="numeric" style="{{ r.faltaStyle }}"></td><td style="white-space:nowrap;"><button onClick="{{ r.onLSi }}" style="{{ r.lSiStyle }}">{{ r.lSiLbl }}</button> <button onClick="{{ r.onLNo }}" style="{{ r.lNoStyle }}">No</button></td><td style="white-space:nowrap;"><button onClick="{{ r.onOk }}" style="{{ r.okStyle }}">{{ r.okLbl }}</button> <button onClick="{{ r.onNo }}" style="{{ r.noStyle }}">{{ r.noLbl }}</button></td></tr>
           </sc-for>
         </tbody>
-      </table>
+      </table></div>
     </sc-if>
   </div>
 
@@ -122,10 +135,32 @@
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   static CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6PpFGvP5HHCktrrDjaYKx8AxydwYwHjrume788p1RP0ptp5PgH6OZd0EmXoR6jnJo3e_ZITA-cBtr/pub?output=csv";
+  static ACRED_KEY = 'ow-acred-eclipse';
+  static PAGOS_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTReM6J7SdhYwVU2aezp7NSF7XSN-aomz2nNIjNm4W63O0XGQScRkHF6AxwAua2gQuzUPLz2BYvZ0jE/pub?gid=1888562634&single=true&output=csv';
+  static PIN = '129430';
+  /* Stock original de remeras de Eclipse (para ajustarlo, cambiá estos números). Los talles que no figuran no existen (no hay stock). */
+  static STOCK_REMERAS = { S: 0, M: 20, L: 30, XL: 28, XXL: 20 };
+  static ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
+  loadAcred(){ try{ this._ac = JSON.parse(localStorage.getItem(Component.ACRED_KEY)||'{}')||{}; }catch(e){ this._ac={}; } }
+  saveAcred(){ try{ localStorage.setItem(Component.ACRED_KEY, JSON.stringify(this._ac||{})); }catch(e){} this.forceUpdate(); }
+  setMonto(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var v=String(val||'').trim(); delete o.falta; if(v){ var n=Number(v.replace(/[^0-9]/g,'')); o.monto = n ? ('$'+n.toLocaleString('es-AR')) : v; } else delete o.monto; this._ac[key]=o; this.saveAcred(); this.enviar(r,{monto:String(o.monto||'').replace(/[^0-9]/g,'')}); return o.monto||''; }
+  setFalta(key,val){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var v=String(val||'').replace(/[^0-9]/g,''); if(v==='') delete o.falta; else o.falta=Number(v); this._ac[key]=o; this.saveAcred(); }
+  entActual(o,r){ return (o.ent!==undefined && Date.now()-(o.entT||0)<900000) ? o.ent : r.entSheet; }
+  setEntrega(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var nuevo=(this.entActual(o,r)===val)?'':val; o.ent=nuevo; o.entT=Date.now(); this._ac[key]=o; this.saveAcred(); this.enviar(r,{entrega: nuevo==='si'?'Sí':(nuevo==='no'?'No':'')}); }
+  talleActual(o,r){ return (o.tl!==undefined && Date.now()-(o.tlT||0)<900000) ? o.tl : (r.talle||''); }
+  setTalle(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; o.tl=String(val||'').toUpperCase(); o.tlT=Date.now(); this._ac[key]=o; this.saveAcred(); this.enviar(r,{talle:o.tl}); }
+  copiarLista(tipo){ var self=this, seen={}, out=[]; (self._sin||[]).forEach(function(r){ var v=String(tipo==='mail'?(r.email||''):(r.tel||'')).trim(); if(v && !seen[v.toLowerCase()]){ seen[v.toLowerCase()]=1; out.push(v); } }); var txt=out.join(tipo==='mail'?'; ':'\n');
+    function fin(ok){ self._cmsg=ok?('Copiados '+out.length+(tipo==='mail'?' emails.':' teléfonos.')):'No se pudo copiar.'; self.forceUpdate(); setTimeout(function(){ self._cmsg=''; self.forceUpdate(); },4000); }
+    if(!out.length){ self._cmsg='No hay datos para copiar.'; self.forceUpdate(); return; }
+    try{ navigator.clipboard.writeText(txt).then(function(){ fin(true); },function(){ fin(false); }); }catch(e){ fin(false); } }
+  setEstado(key,est,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var cur=(o.estado!==undefined)?o.estado:(r.estadoSheet||''); if(est==='no' && cur!=='no' && !window.confirm('¿Marcar a '+r.nombre+' como eliminado (no se presentó)? Se puede deshacer con el botón «Deshacer».')) return; o.estado=(cur===est)?'':est; this._ac[key]=o; this.saveAcred(); this.enviar(r,{estado:o.estado}); }
+  setLentes(key,val,r){ this._ac=this._ac||{}; var o=this._ac[key]||{}; var cur=(o.lentes!==undefined)?o.lentes:(r.lentesSheet||''); o.lentes=(cur===val)?'':val; this._ac[key]=o; this.saveAcred(); }
+  enviar(r,extra){ var self=this; var dni=String(r.key||'').split('|')[1]||''; var body=Object.assign({accion:'acreditar',evento:'eclipse',clave:Component.PIN,dni:dni,nombre:r.nombre},extra); self._msg='Guardando en la planilla…'; self.forceUpdate(); fetch(Component.ENDPOINT,{method:'POST',body:JSON.stringify(body)}).then(function(x){return x.json();}).then(function(j){ self._msg=(j&&j.ok)?'✓ Guardado en la planilla':('No se pudo guardar en la planilla'+(j&&j.error?': '+j.error:'')); self.forceUpdate(); }).catch(function(){ self._msg='No se pudo guardar en la planilla (sin conexión)'; self.forceUpdate(); }); }
   state = { loading:true, error:false, rows:null, total:0 };
-  componentDidMount(){
+  componentDidMount(){ this.loadAcred();
     var self=this;
-    fetch(Component.CSV_URL, {cache:'no-store'})
+    var pg=fetch(Component.PAGOS_URL,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(x){ self._pagos=self.pagosMap(x); }).catch(function(){});
+    pg.then(function(){ return fetch(Component.CSV_URL, {cache:'no-store'}); })
       .then(function(r){ if(!r.ok) throw 0; return r.text(); })
       .then(function(t){ self.parse(t); })
       .catch(function(){ self.setState({loading:false, error:true}); });
@@ -155,6 +190,26 @@ class Component extends DCLogic {
     }
     return -1;
   }
+  pagosMap(t){
+    var self=this, all=this.csvToRows(t), out=[]; if(!all.length) return out;
+    var hn=all[0].map(function(x){ return self.norm(x); });
+    var nI=this.findCol(hn,['nombre y apellido','nombre']), eI=this.findCol(hn,['email','correo','mail']), pI=this.findCol(hn,['total que lleva abonado','abonado']), rI=this.findCol(hn,['restante']);
+    var money=function(s){ s=String(s==null?'':s).replace(/[$\s]/g,''); if(!s) return null; var n=Number(s.split(',')[0].replace(/\./g,'').replace(/[^0-9-]/g,'')); return isNaN(n)?null:n; };
+    for(var i=1;i<all.length;i++){ var r=all[i]; if(!r||!String(r[nI]||'').trim()) continue;
+      out.push({ email:eI>=0?String(r[eI]||'').toLowerCase().trim():'', tk:this.tokens(r[nI]), paid:pI>=0?(money(r[pI])||0):0, rest:rI>=0?money(r[rI]):null }); }
+    return out;
+  }
+  tokens(s){ return this.norm(s).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).sort(); }
+  applyPagos(out){
+    var P=this._pagos; if(!P||!P.length) return; var self=this;
+    out.forEach(function(r){
+      var em=String(r.email||'').toLowerCase().trim(), tk=self.tokens(r.nombre), j=tk.join(' '), p=null, k;
+      if(em){ for(k=0;k<P.length;k++){ if(P[k].email===em && (P[k].tk.join(' ')===j || !p)){ p=P[k]; if(P[k].tk.join(' ')===j) break; } } }
+      if(!p){ for(k=0;k<P.length;k++){ if(P[k].tk.join(' ')===j){ p=P[k]; break; } } }
+      if(!p){ for(k=0;k<P.length;k++){ var a=P[k].tk, b=tk, s=a.length<=b.length?a:b, l=a.length<=b.length?b:a; if(s.length>=2 && s.every(function(w){ return l.indexOf(w)>=0; })){ p=P[k]; break; } } }
+      if(p){ r.fromPagos=true; r.abonado=p.paid?('$'+p.paid.toLocaleString('es-AR')):'—'; r.faltaSheet=p.rest; }
+    });
+  }
   parse(text){
     var self=this;
     var all=this.csvToRows(text);
@@ -166,7 +221,11 @@ class Component extends DCLogic {
     var sIdx=this.findCol(hn,['genero','sexo','gender']);
     var oIdx=this.findCol(hn,['ciudad','origen','localidad','procedencia','provincia','pais','residencia','domicilio','de donde']);
     var pIdx=this.findCol(hn,['dinero entregado','monto abonado','total abonado','monto']);
+    var fIdx=this.findCol(hn,['fecha de envio','marca temporal','fecha']);
     var out=[];
+    var dniIdx=this.findCol(hn,['dni','documento']);
+    var notIdx=this.findCol(hn,['notas']); var telIdx=this.findCol(hn,['whatsapp','telefono','celular']); var tIdx=this.findCol(hn,['talle']), eIdx=this.findCol(hn,['remera entregada']);
+    var emIdx=this.findCol(hn,['correo','email','e-mail','mail']);
     for(var i=1;i<all.length;i++){
       var r=all[i]; if(!r) continue;
       if(!r.join('').trim()) continue;
@@ -177,23 +236,90 @@ class Component extends DCLogic {
       var pagoNum = Number(pago.replace(/[^0-9.-]/g,''));
       out.push({
         dorsal: out.length+1,
-        nombre: nombre,
+        lentesN: (function(){ var s=notIdx>=0?String(r[notIdx]||''):''; var m=s.match(/Cantidad de lentes:\s*(\d+)/i); if(m) return +m[1]; var mm=s.match(/Monto lentes:\s*\$?\s*([\d.]+)/i); var v=mm?parseInt(mm[1].replace(/\./g,''),10):0; return v>=15000?Math.round(v/15000):(/\[LENTES\]/i.test(s)?1:0); })(),
+        lentesSheet: notIdx>=0 ? (/\[SIN LENTES\]/i.test(r[notIdx]||"")?"no":(/\[LENTES\]/i.test(r[notIdx]||"")?"si":"")) : "",
+        tel: telIdx>=0 ? String(r[telIdx]||'').trim() : '',
+        talle: (function(){ var x = tIdx>=0 ? String(r[tIdx]||'').trim().toUpperCase() : ''; if(!x && notIdx>=0){ var m=String(r[notIdx]||'').match(/Talle(?: remera| poncho)?:\s*(XXXL|XXL|XL|L|M|S|XS)\b/i); if(m) x=m[1].toUpperCase(); } return x; })(),
+        entSheet: eIdx>=0 ? (/^s/i.test(String(r[eIdx]||'').trim()) ? 'si' : (/^n/i.test(String(r[eIdx]||'').trim()) ? 'no' : '')) : '',
+        estadoSheet: notIdx>=0 ? (/NO SE PRESENT/i.test(r[notIdx]||"")?"no":(/\[ACREDITADO\]/i.test(r[notIdx]||"")?"ok":"")) : "",
+        key: self.norm(nombre)+"|"+(dniIdx>=0?String(r[dniIdx]||"").replace(/\D/g,""):""),
+        nombre: nombre, email: (emIdx>=0?String(r[emIdx]||''):''),
         sexo: sexo,
         distancia: '2.5 K',
         origen: oIdx>=0?(r[oIdx]||''):'',
+        fecha: fIdx>=0?(r[fIdx]||''):'',
         abonado: pago ? (isNaN(pagoNum)||pagoNum===0 ? pago : ('$'+pagoNum.toLocaleString('es-AR'))) : '—'
       });
     }
+    this.applyPagos(out);
     this.setState({loading:false, error:false, rows:out, total:out.length});
+  }
+  faltaNum(r,o,len){
+    if(r.faltaSheet!=null) return r.faltaSheet;
+    var f=String(r.fecha||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/), t2=null;
+    if(f){ var d=+f[1], m=+f[2], y=+f[3]; if(y<100) y+=2000; t2=y*10000+m*100+d; }
+    var t=0;
+    t = 170000; if(len==='si') t+=15000*Math.max(1,r.lentesN||1);
+    var pagado=Number(String(o.monto||(r.abonado==='—'?'':r.abonado)).replace(/[^0-9]/g,''))||0;
+    return Math.max(0, t-pagado);
   }
   renderVals(){
     var s=this.state, rows=s.rows;
+    var self=this, ac=this._ac||{}, ok=0, no=0, sumC=0, sumF=0;
+    self._tc={}; self._sin=[];
+    /* Cuántas remeras ya se pidieron por talle (para mostrar «quedan N» junto a cada talle del desplegable). */
+    var _pre={}; (rows||[]).forEach(function(r){ var o=ac[r.key]||{}; var est=(o.estado!==undefined)?o.estado:r.estadoSheet; if(est==='no') return; var t=self.talleActual(o,r); if(t) _pre[t]=(_pre[t]||0)+1; });
+    function lblT(k){ var l=Component.STOCK_REMERAS[k]-(_pre[k]||0); return k+' · '+(l>0?'quedan '+l:(l===0?'agotado':'sin stock')); }
+    var rowsV=(rows||[]).map(function(r){
+      var o=ac[r.key]||{}; if(r.fromPagos){ o=Object.assign({},o); delete o.monto; delete o.falta; } var est=(o.estado!==undefined)?o.estado:r.estadoSheet;
+      if(est==='ok') ok++; else if(est==='no') no++;
+      var len=(o.lentes!==undefined)?o.lentes:r.lentesSheet;
+      var lb='cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);';
+      var fn=(o.falta!==undefined)?o.falta:self.faltaNum(r,o,len);
+      if(est!=='no'){ sumC+=Number(String(o.monto||(r.abonado==='—'?'':r.abonado)).replace(/[^0-9]/g,''))||0; sumF+=fn; }
+      var ent=self.entActual(o,r), eb='cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);';
+      var tl=self.talleActual(o,r); if(est!=='no'){ if(tl){ self._tc=self._tc||{}; self._tc[tl]=(self._tc[tl]||0)+1; } else { self._sin.push(r); } }
+      return Object.assign({}, r, {
+        talleKey: r.key+'|'+tl, talleSel: tl, onTalle: function(e){ self.setTalle(r.key, e.target.value, r); },
+        talleStyle: 'cursor:pointer;font:inherit;font-weight:800;padding:6px 8px;border-radius:6px;color:inherit;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);'+(tl?'':'border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45);')+((tl && !Component.STOCK_REMERAS[tl])?'border-color:#ff8a80;box-shadow:0 0 0 2px rgba(255,138,128,.5);':''),
+        lblS: lblT('S'), lblM: lblT('M'), lblL: lblT('L'), lblXL: lblT('XL'), lblXXL: lblT('XXL'),
+        talleExtra: (tl && !Component.STOCK_REMERAS[tl]) ? tl : '', talleExtraTxt: (tl && !Component.STOCK_REMERAS[tl]) ? '⛔ '+tl+' (sin stock)' : '', talleExtraStyle: (tl && !Component.STOCK_REMERAS[tl]) ? '' : 'display:none;',
+        onESi: function(){ self.setEntrega(r.key,'si',r); }, onENo: function(){ self.setEntrega(r.key,'no',r); },
+        eSiStyle: eb + (ent==='si' ? 'background:#1f6f43;color:#fff;box-shadow:0 0 0 2px #7fe3a2;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
+        eNoStyle: eb + (ent==='no' ? 'background:#7a1f1f;color:#fff;box-shadow:0 0 0 2px #f0a3a3;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
+        falta: '$'+fn.toLocaleString('es-AR'), faltaKey: r.key+'|'+fn, montoStyle: 'width:104px;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.28);border-radius:6px;color:inherit;font:inherit;font-weight:700;padding:6px 8px;'+(fn===0?'background:#1f6f43;border:1px solid rgba(255,255,255,.35);color:#fff;':'background:#f2c230;border:1px solid #c9a24d;color:#1b1405;'), onFalta: function(e){ self.setFalta(r.key,e.target.value); },
+        faltaStyle: 'width:104px;box-sizing:border-box;font:inherit;text-align:center;font-weight:800;padding:6px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.35);color:#fff;background:'+(fn===0?'#1f6f43':'#b3261e')+';',
+        lSiLbl: 'Sí'+((len==='si' && r.lentesN>1) ? ' ×'+r.lentesN : ''),
+        onLSi: function(){ self.setLentes(r.key,'si',r); },
+        onLNo: function(){ self.setLentes(r.key,'no',r); },
+        lSiStyle: lb + (len==='si' ? 'background:#1f6f43;color:#fff;box-shadow:0 0 0 2px #7fe3a2;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
+        lNoStyle: lb + (len==='no' ? 'background:#7a1f1f;color:#fff;box-shadow:0 0 0 2px #f0a3a3;' : 'background:rgba(255,255,255,.07);color:#cfe4ee;'),
+        montoVal: o.monto || (r.abonado==='—' ? '' : r.abonado),
+        onMonto: function(e){ e.target.value = self.setMonto(r.key, e.target.value, r) || (r.abonado==='—'?'':r.abonado); },
+        onKey: function(e){ if(e.key==='Enter') e.target.blur(); },
+        onOk: function(){ self.setEstado(r.key,'ok',r); },
+        onNo: function(){ self.setEstado(r.key,'no',r); },
+        okLbl: est==='ok' ? '↩ Deshacer presente' : '✓ Confirmar',
+        noLbl: est==='no' ? '↩ Deshacer eliminado' : '✕ Eliminar',
+        okStyle: 'cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 11px;border-radius:6px;background:#1f6f43;color:#fff;border:1px solid #2f9e62;' + (est==='ok' ? 'box-shadow:0 0 0 2px #7fe3a2;' : ''),
+        noStyle: 'cursor:pointer;font-family:Barlow Condensed,sans-serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;padding:7px 11px;border-radius:6px;background:#7a1f1f;color:#fff;border:1px solid #b23a3a;' + (est==='no' ? 'box-shadow:0 0 0 2px #f0a3a3;' : ''),
+        rowStyle: est==='ok' ? 'background:rgba(60,180,100,.16);' : (est==='no' ? 'opacity:.45;text-decoration:line-through;' : '')
+      });
+    });
     return {
+      stockTxt: (function(){ var S=Component.STOCK_REMERAS; return ['S','M','L','XL','XXL'].map(function(k){ var u=self._tc[k]||0; var l=S[k]-u; return k+': '+(l<0?'sin stock (faltan '+(-l)+')':(l===0?'agotado':'quedan '+l+' de '+S[k])); }).join('  ·  '); })(),
+      stockAlert: (function(){ var S=Component.STOCK_REMERAS, sin=[], pocas=[]; Object.keys(self._tc).forEach(function(k){ var st=S[k]||0, u=self._tc[k]; if(u>st) sin.push(k+(st?' (pedidas '+u+', hay '+st+')':' (pedidas '+u+', no hay stock)')); }); ['S','M','L','XL','XXL'].forEach(function(k){ var l=S[k]-(self._tc[k]||0); if(l>=0 && l<=5) pocas.push(k+' ('+(l===0?'agotado':'quedan '+l)+')'); }); return (sin.length?'⛔ Sin stock: '+sin.join(', ')+'.  ':'')+(pocas.length?'⚠ Quedan pocas: '+pocas.join(', ')+'.':''); })(),
+      stockAlertColor: (function(){ var S=Component.STOCK_REMERAS; return Object.keys(self._tc).some(function(k){ return self._tc[k]>(S[k]||0); }) ? '#ff8a80' : '#f5c518'; })(),
+      stockAlertStyle: Object.keys(self._tc).some(function(k){ return self._tc[k]>(Component.STOCK_REMERAS[k]||0); }) || ['S','M','L','XL','XXL'].some(function(k){ var l=Component.STOCK_REMERAS[k]-(self._tc[k]||0); return l>=0 && l<=5; }) ? '' : 'display:none;',
+      sinTalleN: self._sin.length, sinTalleStyle: self._sin.length ? '' : 'display:none;', copiarMails: function(){ self.copiarLista('mail'); }, copiarTels: function(){ self.copiarLista('tel'); }, copiaMsg: self._cmsg||'',
+      tallesTxt: ['XS','S','M','L','XL','XXL','XXXL'].filter(function(k){ return self._tc[k]; }).map(function(k){ return k+': '+self._tc[k]; }).join('  ·  ')+(Object.keys(self._tc).some(function(k){ return ['XS','S','M','L','XL','XXL','XXXL'].indexOf(k)<0; })?'  ·  otros':''),
+      syncMsg: self._msg||"", cntOk: ok, cntNo: no, cntPend: (rows||[]).length-ok-no,
       loading: !!s.loading,
       showError: !!s.error,
       showEmpty: !s.loading && !s.error && !!rows && rows.length===0,
       showTable: !s.loading && !s.error && !!rows && rows.length>0,
-      rows: rows||[],
+      totCobrado: '$'+sumC.toLocaleString('es-AR'), totPorAbonar: '$'+sumF.toLocaleString('es-AR'),
+      rows: rowsV,
       total: s.total||0
     };
   }
