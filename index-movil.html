@@ -86,7 +86,7 @@
     </div>
     <div style="display:flex;flex-direction:column;gap:20px;">
 
-      <div style="background:linear-gradient(160deg,#0f3350,#0a2438);border-radius:14px;border:1px solid #1a5678;overflow:hidden;display:flex;flex-direction:column;">
+      <div data-ow-mapa="summer" style="background:linear-gradient(160deg,#0f3350,#0a2438);border-radius:14px;border:1px solid #1a5678;overflow:hidden;display:flex;flex-direction:column;">
         <div style="padding:20px 20px 0;display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#5ACBE0,#EDC264);">
           <div style="width:72px;height:72px;flex:0 0 72px;">
             <img src="SummerOW_logo-opt.webp" alt="Summer OW" style="width:100%;height:100%;object-fit:contain;display:block;" />
@@ -120,7 +120,9 @@
       </div>
       <div style="position:relative;overflow:hidden;border-radius:14px;border:1px solid rgba(90,203,224,.45);background:radial-gradient(120px 80px at 12% 20%,rgba(255,213,74,.35),transparent 70%),radial-gradient(140px 90px at 88% 80%,rgba(90,203,224,.30),transparent 70%),linear-gradient(135deg,#061a28,#0b3550 60%,#0a2740);padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;"><div style="flex:1 1 200px;min-width:0;"><div style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2.5px;color:#5ACBE0;">✨ SUMMER OPEN WATER · SÁBADO 23 ENE · 21:00</div><div style="font-family:'Bebas Neue',sans-serif;font-size:25px;letter-spacing:1px;color:#fff;line-height:1.05;margin-top:2px;">Travesía nocturna 2K <span style="color:#FFD54A;">· no competitiva</span></div><div style="font-size:13px;line-height:1.5;color:#cfe4ee;margin-top:4px;">Nadá de noche, con luces y música al llegar, y <b style="color:#FFD54A;">pizza libre</b>. Sin cronómetro ni presión: solo disfrutar.</div></div><div style="flex:0 0 auto;display:flex;align-items:center;gap:12px;width:100%;justify-content:space-between;"><a href="ficha-summer-2027.html?prueba=2K" target="_blank" rel="noopener" style="flex:1 1 auto;margin:0 6px;display:inline-flex;align-items:center;justify-content:center;background:#EBA022;color:#1a1204;border:1px solid rgba(255,255,255,.5);padding:11px 18px;border-radius:999px;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;text-decoration:none;white-space:nowrap;animation:owmapapulse 1.5s ease-in-out infinite;">Quiero nadarla →</a></div></div>
 
-      <div style="background:linear-gradient(160deg,#1A0B08,#0B0507);border-radius:14px;border:1px solid rgba(244,161,27,.45);overflow:hidden;display:flex;flex-direction:column;">
+      <x-import component-from-global-scope="ow-mapa-home" from="./ow-mapa-home.js" hint-size="100%,640px"></x-import>
+
+      <div data-ow-mapa="eclipse" style="background:linear-gradient(160deg,#1A0B08,#0B0507);border-radius:14px;border:1px solid rgba(244,161,27,.45);overflow:hidden;display:flex;flex-direction:column;">
         <div style="padding:20px 20px 0;display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#C0271A,#1A0B08);">
           <div style="width:72px;height:72px;flex:0 0 72px;">
             <img src="OWE_logo-opt.webp" alt="OW Eclipse" style="width:100%;height:100%;object-fit:contain;display:block;" />

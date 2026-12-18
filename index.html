@@ -19,6 +19,15 @@
     @keyframes owpulsedark { 0%,100% { background:#0b0b0b; border-color:#333; } 50% { background:#3f3f3f; border-color:#c9a24d; } }
     @keyframes owmapapulse { 0%,100% { transform:scale(1); box-shadow:0 0 0 0 rgba(235,160,34,.65); } 50% { transform:scale(1.08); box-shadow:0 0 0 10px rgba(235,160,34,0); } }
       @keyframes owact { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+    .ow-trio { display:grid; grid-template-columns:repeat(auto-fit,minmax(390px,1fr)); gap:24px; align-items:start; }
+    .ow-trio > .ow-mapa-col { grid-column:1 / -1; order:3; min-width:0; }
+    @media (max-width:1365px) { .ow-trio > .ow-mapa-col { max-width:620px; width:100%; justify-self:center; } }
+    @media (min-width:1366px) {
+      .ow-trio { grid-template-columns:minmax(0,1fr) clamp(440px,32vw,480px) minmax(0,1fr); }
+      .ow-trio > .ow-mapa-col { grid-column:auto; order:0; }
+      .ow-trio .ow-cd { gap:14px !important; }
+      .ow-trio .ow-cd > div { min-width:52px !important; }
+    }
   </style>
   <script>
 (function(){try{
@@ -83,9 +92,9 @@
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch;">
 <div style="flex:2 1 804px;min-width:0;display:flex;flex-direction:column;gap:24px;">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(390px,1fr));gap:24px;align-items:start;">
+<div class="ow-trio">
 
-      <div style="min-width:0;display:flex;flex-direction:column;gap:24px;">
+      <div data-ow-mapa="summer" style="min-width:0;display:flex;flex-direction:column;gap:24px;">
       <div style="background:linear-gradient(160deg,#0f3350,#0a2438);border-radius:14px;border:1px solid #1a5678;overflow:hidden;display:flex;flex-direction:column;">
         <div style="padding:18px 26px 0;display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#5ACBE0,#EDC264);">
           <div style="width:104px;height:104px;flex:0 0 104px;">
@@ -105,7 +114,7 @@
         </div>
         <div style="padding:0 26px 14px;display:flex;align-items:center;gap:16px;flex-wrap:nowrap;">
           <span style="font-family:'Bebas Neue',sans-serif;letter-spacing:3px;font-size:20px;color:#EBA022;">FALTAN</span>
-          <div style="display:flex;gap:22px;flex:0 0 auto;justify-content:flex-start;">
+          <div class="ow-cd" style="display:flex;gap:22px;flex:0 0 auto;justify-content:flex-start;">
             <div style="text-align:center;min-width:60px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;line-height:1;letter-spacing:1px;" ref="{{ sdRef }}">—</div><div style="font-size:12px;letter-spacing:2px;color:#8bb0c4;font-weight:700;margin-top:3px;">DÍAS</div></div>
             <div style="text-align:center;min-width:60px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;line-height:1;letter-spacing:1px;" ref="{{ shRef }}">—</div><div style="font-size:12px;letter-spacing:2px;color:#8bb0c4;font-weight:700;margin-top:3px;">HS</div></div>
             <div style="text-align:center;min-width:60px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;line-height:1;letter-spacing:1px;" ref="{{ smRef }}">—</div><div style="font-size:12px;letter-spacing:2px;color:#8bb0c4;font-weight:700;margin-top:3px;">MIN</div></div>
@@ -120,7 +129,11 @@
       </div>
       </div>
 
-      <div style="min-width:0;display:flex;flex-direction:column;gap:24px;">
+      <div class="ow-mapa-col">
+        <x-import component-from-global-scope="ow-mapa-home" from="./ow-mapa-home.js" hint-size="100%,640px"></x-import>
+      </div>
+
+      <div data-ow-mapa="eclipse" style="min-width:0;display:flex;flex-direction:column;gap:24px;">
       <div style="background:linear-gradient(160deg,#1A0B08,#0B0507);border-radius:14px;border:1px solid rgba(244,161,27,.45);overflow:hidden;display:flex;flex-direction:column;">
         <div style="padding:18px 26px 0;display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#C0271A,#1A0B08);">
           <div style="width:104px;height:104px;flex:0 0 104px;">
@@ -140,7 +153,7 @@
         </div>
         <div style="padding:0 26px 14px;display:flex;align-items:center;gap:16px;flex-wrap:nowrap;">
           <span style="font-family:'Bebas Neue',sans-serif;letter-spacing:3px;font-size:20px;color:#c9a24d;">FALTAN</span>
-          <div style="display:flex;gap:22px;flex:0 0 auto;justify-content:flex-start;">
+          <div class="ow-cd" style="display:flex;gap:22px;flex:0 0 auto;justify-content:flex-start;">
             <div style="text-align:center;min-width:60px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;line-height:1;letter-spacing:1px;" ref="{{ edRef }}">—</div><div style="font-size:12px;letter-spacing:2px;color:#8bb0c4;font-weight:700;margin-top:3px;">DÍAS</div></div>
             <div style="text-align:center;min-width:60px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;line-height:1;letter-spacing:1px;" ref="{{ ehRef }}">—</div><div style="font-size:12px;letter-spacing:2px;color:#8bb0c4;font-weight:700;margin-top:3px;">HS</div></div>
             <div style="text-align:center;min-width:60px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;line-height:1;letter-spacing:1px;" ref="{{ emRef }}">—</div><div style="font-size:12px;letter-spacing:2px;color:#8bb0c4;font-weight:700;margin-top:3px;">MIN</div></div>
