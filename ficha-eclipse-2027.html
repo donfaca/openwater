@@ -148,7 +148,7 @@
       <div style="font-family:'Anton';font-size:2.1rem;line-height:1;color:#1A0B08;">OWeclipse</div>
       <div style="font-size:.92rem;color:#4A2C26;margin-top:6px;">Titular: <b>Albacete Colombo Juan Facundo</b></div>
     </div>
-    <p class="hint" style="margin:0 0 12px;">Cargá el número de operación de la transferencia. La inscripción queda pendiente de verificación hasta que la controlemos.</p>
+    <p class="hint" style="margin:0 0 12px;">Cargá el número de operación de la transferencia. Controlamos el pago internamente; tu inscripción queda confirmada al enviar la ficha.</p>
     <div class="grid">
       <label class="f"><span class="req">Número de operación / comprobante</span><input id="oper" name="Número de operación" placeholder="Ej. 0012345678" data-req></label>
       <label class="f">Titular de la cuenta que transfiere<input name="Titular de la transferencia"></label>
@@ -318,7 +318,7 @@ $('#enviar').addEventListener('click', () => {
   pedir(Object.assign({accion:'ficha', evento:'eclipse'}, d)).then(r => {
     if(!r.ok){ if(r.error) alert(r.error); throw 0; }
     $('#ok').style.display = 'flex';
-    $('#ok').textContent = '✓ Inscripción registrada. Te llega la confirmación por email.';
+    $('#ok').textContent = '✓ ¡Inscripción confirmada! Felicitaciones, te esperamos en la competencia. Te llega la confirmación por email.';
     $('#enviar').textContent = 'Inscripción enviada'; $('#enviar').dataset.enviado = '1';
     $('#motivo').textContent = '';
   }).catch(() => {
