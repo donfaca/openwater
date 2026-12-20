@@ -35,6 +35,11 @@
   .opt .d{font-size:.88rem;color:#4A2C26;}
   .btn{font-family:'Archivo Narrow',sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;background:#C0271A;color:#fff;min-height:48px;}
   .btn:disabled{background:#D8C6C2;color:#7d6a66;cursor:not-allowed;}
+  .btn.chequeando:disabled{background:#FFD21F;color:#3A2A00;cursor:progress;animation:titilar 1s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,210,31,.7);}
+  @keyframes titilar{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,210,31,.75);}50%{opacity:.55;box-shadow:0 0 0 12px rgba(255,210,31,0);}}
+  @media (prefers-reduced-motion:reduce){.btn.chequeando:disabled{animation:none;}}
+  @keyframes giro{to{transform:rotate(360deg)}}
+  .spin{width:46px;height:46px;border:5px solid #F3D9D3;border-top-color:#C0271A;border-radius:50%;animation:giro 1s linear infinite;margin:6px auto 14px;}
   .btn.ghost{background:transparent;color:#C0271A;border:2px solid #C0271A;}
   .estado{display:flex;align-items:center;gap:10px;font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;padding:12px 16px;border-radius:10px;margin-top:14px;}
   .e-esp{background:#FFF3D6;color:#8A5B00;}
@@ -86,7 +91,7 @@
         <span id="lentes-sub" style="color:#7A1610;"></span>
       </div>
       <p class="hint" id="lentes-hint" style="margin:8px 0 0;">Los lentes tienen un costo adicional de $15.000 para que estén en el kit. Quien paga en cuotas abona los lentes junto con la 1ª cuota.</p>
-      <div style="margin-top:10px;font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1A0B08;">Total a transferir ahora: <span id="tot" style="font-family:'Anton';font-size:1.3rem;color:#C0271A;">$170.000</span></div>
+      <div style="margin-top:10px;font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1A0B08;"><span id="tot-et">Total a transferir ahora:</span> <span id="tot" style="font-family:'Anton';font-size:1.3rem;color:#C0271A;">$170.000</span></div>
     </div>
 
     <div id="cupon-box" style="background:#E9FBEF;border:2px solid #4ade80;border-radius:14px;padding:16px 20px;margin:0 0 16px;">
@@ -133,7 +138,7 @@
       <div class="opt on" data-monto="170000" data-plan="Individual contado">
         <div class="t">Individual · contado</div>
         <div class="m" data-b="170000">$170.000</div>
-        <div class="d">Pago único. Remera incluida inscribiéndote hasta el 15 de diciembre.</div>
+        <div class="d">Pago único. Remera incluida hasta agotar stock: mirá el stock disponible en «Talle de remera».</div>
       </div>
       <div class="opt" data-monto="92500" data-plan="Financiado · 1ª de 2 cuotas">
         <div class="t">Financiado · 1ª cuota</div>
@@ -143,6 +148,7 @@
     </div>
     <p class="hint" id="nota-cuotas" style="margin:-4px 0 16px;font-weight:700;"></p>
 
+    <div id="pago-transf">
     <div style="background:#FFF3EE;border:2px solid #C0271A;border-radius:14px;padding:18px 20px;margin:0 0 16px;">
       <div style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-bottom:6px;">Transferí a este alias</div>
       <div style="font-family:'Anton';font-size:2.1rem;line-height:1;color:#1A0B08;">OWeclipse</div>
@@ -153,6 +159,29 @@
       <label class="f"><span class="req">Número de operación / comprobante</span><input id="oper" name="Número de operación" placeholder="Ej. 0012345678" data-req></label>
       <label class="f">Titular de la cuenta que transfiere<input name="Titular de la transferencia"></label>
       <label class="f">Fecha de la transferencia<input class="fecha" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" name="Fecha de transferencia"></label>
+    </div>
+    </div>
+    <div id="pago-mp" style="display:none;">
+      <div id="pago-prueba" style="display:none;background:#FFF4C2;border:2px dashed #C0271A;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-weight:700;color:#7A1610;">MODO PRUEBA · esta inscripción se cobra <span id="pago-prueba-monto"></span> en lugar del valor real, y la fila queda marcada para borrar.</div>
+      <div style="background:#FFF3EE;border:2px solid #C0271A;border-radius:14px;padding:18px 20px;margin:0 0 16px;">
+        <div id="pago-mp-et" style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-bottom:6px;">Pagás online con Mercado Pago</div>
+        <div style="font-family:'Anton';font-size:2.1rem;line-height:1;color:#1A0B08;"><span id="tot2">$170.000</span></div>
+        <div id="pago-tr" style="display:none;">
+          <div style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-top:14px;">Alias</div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span id="tr-alias" style="font-family:'Anton';font-size:2.1rem;line-height:1.1;color:#1A0B08;">OWeclipse</span><button type="button" class="btn ghost" id="tr-copiar" style="padding:8px 16px;">Copiar alias</button></div>
+          <div style="font-size:.9rem;color:#4A2C26;margin-top:4px;">Titular: <b>Albacete Colombo Juan Facundo</b></div>
+          <ol style="font-size:.95rem;color:#4A2C26;margin:14px 0 0;padding-left:20px;line-height:1.5;">
+            <li>Completá la ficha.</li>
+            <li>Transferí <b>exactamente <span id="tr-monto"></span></b> al alias, desde tu banco o billetera. <b>Sin ningún cargo ni comisión.</b></li>
+            <li>El botón de abajo dice <b>«Chequeando el pago»</b> (amarillo) mientras buscamos tu transferencia en Mercado Pago. Apenas la vemos (en general en menos de un minuto), <b>pasa a «Enviar inscripción»</b> y, al enviarla, te llega el mail de confirmación.</li>
+          </ol>
+          <p style="font-size:.88rem;color:#4A2C26;margin:10px 0 0;">Puede pagar cualquier persona, no hace falta que sea quien nada. Si pagás por varios nadadores, transferí <b>el importe de la ficha una vez por cada nadador</b> y completá una ficha por cada uno.</p>
+        </div>
+        <p id="pago-mp-txt" style="font-size:.95rem;color:#4A2C26;margin:10px 0 0;">Al tocar <b>«Pagar e inscribirme»</b> te llevamos a Mercado Pago. <b>Tu inscripción queda confirmada recién cuando el pago se acredita</b>: no alcanza con volver a esta página. Podés pagar con tarjeta, dinero en tu cuenta de Mercado Pago y otros medios de acreditación inmediata. No se aceptan pagos en efectivo (Rapipago, Pago Fácil).</p>
+      </div>
+      <div id="pago-tr2" style="display:none;">
+        <div class="estado" id="tr-estado" style="display:none;margin-top:12px;"></div>
+      </div>
     </div>
   </section>
 
@@ -170,6 +199,14 @@
     <div class="hint" id="motivo" style="margin-top:12px;">Completá los datos obligatorios, incluido el número de operación de la transferencia. Si falta algo, te avisamos qué es al tocar el botón.</div>
     <div class="estado e-ok" id="ok" style="display:none;justify-content:center;"></div>
   </section>
+
+  <section class="card" id="estado-pago" style="display:none;text-align:center;padding:38px 26px 40px;" aria-live="polite">
+    <div class="spin" id="ep-spin"></div>
+    <h2 id="ep-titulo" style="justify-content:center;font-size:1.6rem;margin-bottom:.7rem;"></h2>
+    <p id="ep-texto" style="max-width:560px;margin:0 auto 1.2rem;color:#3A1A14;"></p>
+    <a class="btn" id="ep-pagar" href="#" style="display:none;text-decoration:none;display:none;">Volver a Mercado Pago</a>
+    <button type="button" class="btn ghost" id="ep-nuevo" style="display:none;margin-top:10px;">Completar la ficha de nuevo</button>
+  </section>
 </div>
 
 <footer><div class="wrap">Open Water Río Negro · openwaterrionegro@gmail.com · +54 9 2920 650486</div></footer>
@@ -180,10 +217,12 @@
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
 
 let base = 170000, monto = 170000, plan = 'Individual contado';
+let modoOnline = false, modoPrueba = false;   // se activan solo si el servidor lo habilita (pagoOnline)
+const qs = new URLSearchParams(location.search), CLAVE_PRUEBA = qs.get('prueba') || '';
 const $ = (s) => document.querySelector(s);
 /* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan hasta el 21/12. Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
 const CUOTAS_HASTA = new Date('2026-12-22T00:00:00-03:00');
-const cuotasVigentes = () => new Date() < CUOTAS_HASTA;
+const cuotasVigentes = () => !modoOnline && new Date() < CUOTAS_HASTA;   // con pago online no hay cuotas
 const pesos = (n) => '$' + n.toLocaleString('es-AR');
 
 document.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
@@ -214,13 +253,13 @@ function recalc(){
   $('#lentes-qty').style.display = nL ? 'flex' : 'none';
   if(nL) $('#lentes-sub').textContent = nL + (nL === 1 ? ' par' : ' pares') + ' × ' + pesos(PRECIO_LENTE) + ' = ' + pesos(LM);
   monto = baseEf + LM;
-  $('#tot').textContent = pesos(monto);
+  $('#tot').textContent = pesos(monto); if($('#tot2')) $('#tot2').textContent = pesos(monto); if($('#tr-monto')) $('#tr-monto').textContent = pesos(monto);
   document.querySelectorAll('.opt .m[data-b]').forEach(m => m.textContent = pesos((cup && +m.dataset.b === 170000 ? Math.round(170000 * 0.9) : +m.dataset.b) + LM));
   const L = nL > 0;
   $('#lentes-txt').innerHTML = cup ? 'Quiero sumar lentes de observación solar (ISO 12312-2) a <b>$15.000</b> el par.' : 'Quiero sumar los lentes de observación solar ISO 12312-2 a <b>$15.000</b> el par.';
   $('#lentes-hint').textContent = cup ? 'Los lentes no tienen descuento: cada par cuesta $15.000, también con cupón de equipo. Elegí cuántos pares comprás.' : 'Los lentes tienen un costo adicional de $15.000 por par, sin descuento, para que estén en el kit. Elegí cuántos pares querés. Quien paga en cuotas abona los lentes junto con la 1ª cuota.';
   $('#d-cuota').textContent = L ? '2 cuotas, ambas hasta el 21/12: 1ª de ' + pesos(92500 + LM) + ' (incluye ' + nL + (nL === 1 ? ' par de lentes' : ' pares de lentes') + ') + 2ª de $92.500. Total ' + pesos(185000 + LM) + '. Con la 1ª cuota se congela el valor.' : '2 cuotas, ambas hasta el 21/12: 1ª de $92.500 + 2ª de $92.500. Total $185.000. Con la 1ª cuota se congela el valor.';
-  revisar();
+  revisar(); if(typeof evaluarPago === 'function') evaluarPago();
 }
 $('#lentes').addEventListener('change', recalc);
 $('#lentes-n').addEventListener('input', recalc);
@@ -255,6 +294,7 @@ function faltantes(){
 }
 
 function etiqueta(el){
+  if(el.dataset && el.dataset.etq) return el.dataset.etq;
   const l = el.closest('label'), r = l && l.querySelector('.req');
   return (r ? r.textContent : (el.name || 'campo')).replace(/\s+/g,' ').trim();
 }
@@ -262,10 +302,11 @@ function etiqueta(el){
 function revisar(){
   if($('#enviar').dataset.enviado) return;
   const f = faltantes();
-  if(!f.length){ $('#motivo').textContent = 'Todo listo: podés enviar la inscripción.'; return; }
+  if(!f.length){ $('#motivo').textContent = modoOnline ? (medioPago === 'transferencia' ? 'Todo listo: podés enviar la inscripción.' : 'Todo listo: podés pagar e inscribirte.') : 'Todo listo: podés enviar la inscripción.'; return; }
   const n = f.map(etiqueta);
   $('#motivo').textContent = 'Falta completar: ' + n.slice(0, 5).join(', ') + (n.length > 5 ? ' y ' + (n.length - 5) + ' más' : '') + '.';
 }
+function revisarTodo(){ revisar(); if(typeof evaluarPago === 'function') evaluarPago(); }
 
 function pedir(cuerpo){
   return fetch(ENDPOINT, {method:'POST', body: JSON.stringify(cuerpo)}).then(r => r.json());
@@ -293,14 +334,7 @@ stockRemeras();
 $('#talle-sel').addEventListener('focus', stockRemeras);
 $('#talle-sel').addEventListener('mousedown', stockRemeras);
 
-$('#enviar').addEventListener('click', () => {
-  const falta = faltantes();
-  if(falta.length){
-    revisar();
-    falta[0].scrollIntoView({behavior:'smooth', block:'center'});
-    try{ falta[0].focus({preventScroll:true}); }catch(e){}
-    return;
-  }
+function datosFicha(){
   const d = {};
   document.querySelectorAll('[name]').forEach(el => {
     d[el.name] = el.type === 'checkbox' ? (el.checked ? 'Sí' : 'No') : el.value;
@@ -311,9 +345,36 @@ $('#enviar').addEventListener('click', () => {
   d['Monto'] = pesos(monto);
   d['Cantidad de lentes'] = String(nLentes());
   d['Monto lentes'] = nLentes() ? pesos(PRECIO_LENTE * nLentes()) : '$0';
+  d['Fecha de envío'] = new Date().toLocaleString('es-AR');
+  return d;
+}
+$('#enviar').addEventListener('click', () => {
+  if($('#enviar').disabled) return;
+  const falta = faltantes();
+  if(falta.length){
+    revisar();
+    falta[0].scrollIntoView({behavior:'smooth', block:'center'});
+    try{ falta[0].focus({preventScroll:true}); }catch(e){}
+    return;
+  }
+  const d = datosFicha();
   d['Forma de pago'] = 'Transferencia bancaria';
   d['Estado de pago'] = 'Pendiente de verificación';
-  d['Fecha de envío'] = new Date().toLocaleString('es-AR');
+  if(modoOnline && medioPago === 'transferencia'){ enviarTransferencia(d); return; }
+  if(modoOnline){
+    d['Forma de pago'] = 'Mercado Pago'; d['Estado de pago'] = 'Pendiente de pago';
+    $('#enviar').disabled = true; $('#enviar').textContent = 'Preparando el pago…';
+    pedir(Object.assign({accion:'iniciarInscripcion', evento:'eclipse', prueba: CLAVE_PRUEBA}, d)).then(r => {
+      if(!r || !r.ok || !r.link){ const e = new Error(r && r.error ? r.error : ''); e.mostrado = true; throw e; }
+      guardarPago({id: r.id, token: r.token, link: r.link, vence: r.vence, t: Date.now()});
+      $('#enviar').textContent = 'Te llevamos a Mercado Pago…';
+      location.href = r.link;
+    }).catch(e => {
+      $('#enviar').disabled = false; $('#enviar').textContent = 'Pagar e inscribirme';
+      alert(e && e.mostrado && e.message ? e.message : 'No pudimos iniciar el pago. Probá de nuevo en unos minutos o escribinos a openwaterrionegro@gmail.com.');
+    });
+    return;
+  }
   $('#enviar').disabled = true; $('#enviar').textContent = 'Enviando…';
   pedir(Object.assign({accion:'ficha', evento:'eclipse'}, d)).then(r => {
     if(!r.ok){ if(r.error) alert(r.error); throw 0; }
@@ -326,6 +387,143 @@ $('#enviar').addEventListener('click', () => {
     alert('No se pudo enviar la ficha. Escribinos a openwaterrionegro@gmail.com.');
   });
 });
+
+/* ---------- PAGO ONLINE CON MERCADO PAGO ---------- */
+/* Regla de oro: la inscripción se confirma SOLO cuando el servidor dice «pagada». Lo que Mercado Pago agrega a la dirección al volver
+   (status=approved, payment_id…) se ignora: cualquiera puede escribirlo a mano. */
+const PAGO_KEY = 'owe_pago';
+function guardarPago(o){ const v = JSON.stringify(o); try{ sessionStorage.setItem(PAGO_KEY, v); }catch(e){} try{ localStorage.setItem(PAGO_KEY, v); }catch(e){} }
+function leerPago(){ for(const st of ['sessionStorage','localStorage']){ try{ const v = JSON.parse(window[st].getItem(PAGO_KEY) || 'null'); if(v && v.id && v.token) return v; }catch(e){} } return null; }
+function borrarPago(){ try{ sessionStorage.removeItem(PAGO_KEY); }catch(e){} try{ localStorage.removeItem(PAGO_KEY); }catch(e){} }
+
+/* ---------- PAGO POR TRANSFERENCIA: primero se paga y se verifica; recién ahí se habilita «Enviar inscripción» ---------- */
+let medioPago = 'mp', verif = null, buscando = false, enviando = false, bloqueo = '', tick = 0;
+const VERIF_KEY = 'owe_verif';
+const dniActual = () => String(($('[name="DNI"]') || {}).value || '').replace(/\D/g, '');
+function verificadaVigente(){ return !!(verif && verif.monto === monto && verif.dni === dniActual()); }
+function guardarVerif(){ try{ sessionStorage.setItem(VERIF_KEY, JSON.stringify(verif)); }catch(e){} }
+function borrarVerif(){ try{ sessionStorage.removeItem(VERIF_KEY); }catch(e){} }
+const claveFicha = () => [dniActual(), monto, ($('[name="Talle"]') || {}).value, cup].join('|');
+function enTransferencia(){ return modoOnline && medioPago === 'transferencia'; }
+/* La búsqueda del pago arranca sola apenas la ficha está completa, y se frena si deja de estarlo. */
+function evaluarPago(){
+  if(!enTransferencia()) return;
+  const b = $('#enviar'), enviada = !!b.dataset.enviado;
+  const ok = verificadaVigente(), completa = faltantes().length === 0 && dniActual().length >= 6;
+  if(enviada){ buscando = false; return; }
+  if(!ok && completa && !buscando && claveFicha() !== bloqueo){ buscando = true; tick = 0; pasoBusqueda(); }
+  if((!completa || ok) && buscando) buscando = false;
+  pintarVerif();
+}
+function pintarVerif(){
+  if(!enTransferencia()) return;
+  const ok = verificadaVigente(), e = $('#tr-estado'), b = $('#enviar'), enviada = !!b.dataset.enviado;
+  if(ok){ e.style.display = ''; e.className = 'estado e-ok'; e.textContent = '✓ Pago recibido. Ya podés enviar tu inscripción.'; }
+  else if(!buscando && !bloqueo){ e.style.display = 'none'; }
+  b.disabled = !ok || enviando || enviada;
+  b.classList.toggle('chequeando', !ok && buscando && !enviada);
+  if(!enviada && !enviando) b.textContent = (!ok && buscando) ? 'Chequeando el pago…' : 'Enviar inscripción';
+  if(!ok && !enviada && buscando) $('#motivo').textContent = 'Transferí ' + pesos(monto) + ' al alias ' + $('#tr-alias').textContent + '. Estamos chequeando el pago en Mercado Pago: apenas llegue, se activa el botón. No cierres esta página.';
+}
+function pasoBusqueda(){
+  if(!buscando) return;
+  const clave = claveFicha(), e = $('#tr-estado');
+  pedir(Object.assign({accion:'verificarTransferencia', evento:'eclipse', prueba: CLAVE_PRUEBA}, datosFicha())).then(r => {
+    if(!buscando) return;
+    if(r && r.ok){
+      buscando = false; verif = {vid: r.vid, monto: r.monto, dni: dniActual()}; guardarVerif();
+      pintarVerif(); revisar(); return;
+    }
+    if(r && !r.buscando){   // error que no se arregla esperando (DNI repetido, talle agotado…): se avisa y se espera a que cambie algo
+      buscando = false; bloqueo = clave;
+      e.style.display = ''; e.className = 'estado'; e.textContent = r.error || 'No pudimos verificar el pago ahora.';
+      pintarVerif(); return;
+    }
+    setTimeout(pasoBusqueda, tick++ < 40 ? 6000 : 15000);   // primeros ~4 min cada 6 s, después cada 15 s
+  }).catch(() => { setTimeout(pasoBusqueda, 10000); });
+}
+/* si cambia algo de lo que desbloqueó un error, se reintenta */
+['input','change','keyup'].forEach(ev => document.addEventListener(ev, () => { if(bloqueo && claveFicha() !== bloqueo){ bloqueo = ''; $('#tr-estado').style.display = 'none'; } setTimeout(evaluarPago, 0); }));
+$('#tr-copiar').addEventListener('click', () => {
+  const listo = () => { $('#tr-copiar').textContent = '¡Copiado!'; setTimeout(() => { $('#tr-copiar').textContent = 'Copiar alias'; }, 2000); };
+  try{ navigator.clipboard.writeText($('#tr-alias').textContent).then(listo, listo); }catch(e){ listo(); }
+});
+function enviarTransferencia(d){
+  if(!verificadaVigente()){ evaluarPago(); return; }
+  enviando = true; pintarVerif(); $('#enviar').textContent = 'Enviando…';
+  pedir(Object.assign({accion:'inscripcionTransferencia', evento:'eclipse', prueba: CLAVE_PRUEBA, vid: verif.vid}, d)).then(r => {
+    if(!r || !r.ok){ const e = new Error(r && r.error ? r.error : ''); e.mostrado = true; throw e; }
+    borrarVerif();
+    $('#ok').style.display = 'flex';
+    $('#ok').textContent = '✓ ¡Inscripción confirmada y pago recibido! Te enviamos por email la confirmación de que quedaste inscripto y todo en regla. Felicitaciones, te esperamos en la competencia.';
+    $('#enviar').textContent = 'Inscripción enviada'; $('#enviar').dataset.enviado = '1'; enviando = false; $('#enviar').classList.remove('chequeando');
+    $('#motivo').textContent = ''; $('#enviar').disabled = true;
+  }).catch(e => {
+    enviando = false; $('#enviar').textContent = 'Enviar inscripción';
+    const m = e && e.mostrado && e.message ? e.message : 'No pudimos enviar la inscripción. Probá de nuevo en un momento o escribinos a openwaterrionegro@gmail.com.';
+    if(/verific/i.test(m)){ verif = null; borrarVerif(); }
+    evaluarPago(); alert(m);
+  });
+}
+
+function activarOnline(r){
+  modoOnline = true; modoPrueba = !!r.prueba; medioPago = r.medio === 'transferencia' ? 'transferencia' : 'mp';
+  $('#pago-transf').style.display = 'none'; $('#pago-mp').style.display = '';
+  if(medioPago === 'transferencia'){
+    $('#pago-mp-et').textContent = 'Pagás por transferencia · sin cargos ni comisiones';
+    $('#pago-mp-txt').style.display = 'none'; $('#pago-tr').style.display = ''; $('#pago-tr2').style.display = '';
+    $('#tr-alias').textContent = r.alias || 'OWeclipse';
+    try{ const g = JSON.parse(sessionStorage.getItem(VERIF_KEY) || 'null'); if(g && g.vid) verif = g; }catch(e){}
+  }
+  $('#nota-cuotas').style.display = 'none';   // con pago online no se habla de cuotas
+  if($('#oper')) $('#oper').removeAttribute('data-req');
+  $('#enviar').textContent = medioPago === 'transferencia' ? 'Enviar inscripción' : 'Pagar e inscribirme';
+  $('#tot-et').textContent = medioPago === 'transferencia' ? 'Total a transferir:' : 'Total a pagar ahora:';
+  if(modoPrueba){ $('#pago-prueba').style.display = ''; $('#pago-prueba-monto').textContent = pesos(r.montoPrueba || 0); }
+  recalc(); evaluarPago();
+}
+
+const EP = {
+  espera:   ['Estamos confirmando tu pago', 'Puede tardar unos segundos. No cierres esta página ni vuelvas a pagar: apenas Mercado Pago acredite el pago, se confirma tu inscripción.', true],
+  tarde:    ['Todavía no vemos el pago acreditado', 'Si ya pagaste, quedate tranquilo o tranquila: apenas Mercado Pago lo acredite te llega el mail de confirmación y podés cerrar esta página. Si no llegaste a pagar, o el pago fue rechazado, podés volver a Mercado Pago.', true],
+  pagada:   ['¡Inscripción confirmada!', 'Felicitaciones, te esperamos en la competencia. Te enviamos la confirmación por email.', false],
+  revisar:  ['Recibimos tu pago y lo estamos revisando', 'Hay un detalle que tenemos que verificar a mano. No hace falta que vuelvas a pagar: te escribimos por email. Si tenés dudas, escribinos a openwaterrionegro@gmail.com.', false],
+  vencida:  ['El plazo para pagar terminó', 'La inscripción no se acreditó a tiempo. Si pagaste, escribinos a openwaterrionegro@gmail.com con tu nombre y DNI. Si no, completá la ficha de nuevo.', false],
+  reemplazada: ['Iniciaste otra inscripción', 'Con tu mismo DNI se inició una inscripción más nueva, y esta quedó reemplazada. Si pagaste, escribinos a openwaterrionegro@gmail.com con tu nombre y DNI.', false],
+  error:    ['No se pudo iniciar el pago', 'Hubo un problema al crear el pago. Completá la ficha de nuevo o escribinos a openwaterrionegro@gmail.com.', false],
+  sinDatos: ['Volviste de Mercado Pago', 'Si tu pago se acreditó, en unos minutos te llega el mail de confirmación. Si en 30 minutos no te llega, escribinos a openwaterrionegro@gmail.com con tu nombre y DNI.', false]
+};
+function pintar(k, g){
+  const e = EP[k] || EP.espera;
+  $('#ep-titulo').textContent = e[0]; $('#ep-texto').textContent = e[1];
+  $('#ep-spin').style.display = e[2] ? '' : 'none';
+  const vigente = g && g.link && g.vence && new Date(g.vence) > new Date();
+  const p = $('#ep-pagar'); p.style.display = (k === 'tarde' && vigente) ? 'inline-block' : 'none'; if(vigente) p.href = g.link;
+  $('#ep-nuevo').style.display = (k === 'vencida' || k === 'reemplazada' || k === 'error' || k === 'tarde') ? '' : 'none';
+}
+$('#ep-nuevo').addEventListener('click', () => { borrarPago(); location.href = location.pathname + (CLAVE_PRUEBA ? '?prueba=' + encodeURIComponent(CLAVE_PRUEBA) : ''); });
+
+function sondear(g, n){
+  if(n > 240) return;   // unas 1,5 horas como máximo con la página abierta
+  pedir({accion:'estadoInscripcion', id:g.id, token:g.token}).then(r => {
+    if(!r || !r.ok){ pintar('sinDatos'); return; }
+    const e = r.estado;
+    if(e === 'pagada'){ borrarPago(); pintar('pagada'); return; }
+    if(e === 'a revisar'){ borrarPago(); pintar('revisar'); return; }
+    if(e === 'vencida' || e === 'reemplazada' || e === 'error'){ pintar(e, g); return; }
+    pintar(n >= 45 ? 'tarde' : 'espera', g);   // pendiente o procesando: se sigue esperando
+    setTimeout(() => sondear(g, n + 1), n < 45 ? 4000 : 20000);
+  }).catch(() => setTimeout(() => sondear(g, n + 1), 8000));
+}
+function mostrarEstado(id){
+  document.querySelectorAll('section.card').forEach(s => { s.style.display = s.id === 'estado-pago' ? '' : 'none'; });
+  const g = leerPago();
+  if(!g || g.id !== id){ pintar('sinDatos'); return; }
+  pintar('espera', g); sondear(g, 0);
+}
+
+if(qs.get('mp')) mostrarEstado(qs.get('mp'));
+else pedir({accion:'pagoOnline', evento:'eclipse', prueba: CLAVE_PRUEBA}).then(r => { if(r && r.ok && r.activo) activarOnline(r); }).catch(() => {});
 
 recalc();
 </script>
