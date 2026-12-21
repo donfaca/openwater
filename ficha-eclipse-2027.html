@@ -108,6 +108,16 @@
   #cupon-box .hint[style*="c00000"]{color:#FF8A7A!important;}
   #cupon{background:#0A1F11;color:#E8FFEF;border:1px solid #4ADE80!important;}
   #cupon-ok{background:#16A34A!important;color:#fff;}
+
+  /* Club o equipo y Pago grupal: en azul */
+  #club-box,#grupal-box{background:#0A1B38!important;border:2px solid #3B82F6!important;color:#BFDBFE!important;}
+  #club-box input,#grupal-box input{background:#0F2850!important;border:1px solid #3B82F6!important;color:#F1F6FF!important;}
+  #club-box span,#grupal-box .gl,#grupal-box span{color:#93C5FD!important;}
+  #club-box{color:#93C5FD!important;}
+  #grupal-box .hint,#grupal-box #grupal-ok-txt{color:#DBEAFE!important;}
+  #grupal-box .btn:not(.ghost){background:#2563EB!important;color:#fff!important;}
+  #grupal-box .btn.ghost{background:transparent!important;color:#93C5FD!important;border:2px solid #3B82F6!important;}
+  #grupal-box #grupal-hint.aviso{color:#FFD21F!important;font-weight:700;}
 </style>
 </head>
 <body>
@@ -124,8 +134,9 @@
 
   <section class="card">
     <h2><span class="snum">1</span> Datos del nadador</h2>
-    <div class="grid">
+    <div class="grid" style="margin-bottom:18px;">
       <label class="f"><span class="req">Nombre y apellido</span><input name="Nombre y apellido" data-req></label>
+      <label class="f"><span class="req">Género</span><select name="Género" data-req><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></label>
       <label class="f"><span class="req">DNI o pasaporte</span><input name="DNI" data-req></label>
       <label class="f"><span class="req">CUIL</span><input name="CUIL" inputmode="numeric" placeholder="20-12345678-3" data-req></label>
       <label class="f"><span class="req">Fecha de nacimiento</span><input class="fecha" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" name="Fecha de nacimiento" data-req></label>
@@ -134,9 +145,8 @@
       <label class="f"><span class="req">Email</span><input type="email" name="Email" data-req></label>
       <label class="f"><span class="req">WhatsApp</span><input name="Teléfono" placeholder="+54 9 ..." data-req></label>
       <label class="f"><span class="req">Talle de remera</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select><small id="talle-nota" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;letter-spacing:0;text-transform:none;font-size:.82rem;line-height:1.35;color:#12688f;">Las remeras son limitadas: podés elegir el talle que quieras hasta agotar stock. Una vez agotado, no hay más.</small><small id="talle-stock" style="font-family:'Barlow',Arial,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-size:.86rem;line-height:1.35;color:#0b3d56;">Consultando stock…</small></label>
-      <label class="f"><span class="req">Género</span><select name="Género" data-req><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></label>
     </div>
-    <div style="background:#FFF8F0;border:1px solid #F4A11B;border-radius:14px;padding:16px 18px;margin:0 0 16px;">
+    <div id="lentes-box" style="background:#FFF8F0;border:1px solid #F4A11B;border-radius:14px;padding:16px 18px;margin:0 0 16px;">
       <div style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-bottom:6px;">Opcional · Lentes de eclipse</div>
       <label class="chk" style="margin:0;"><input type="checkbox" id="lentes" name="Lentes de eclipse"><span id="lentes-txt">Quiero sumar los lentes de observación solar ISO 12312-2 a <b>$15.000</b> el par.</span></label>
       <div id="lentes-qty" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0 30px;font-family:'Archivo Narrow';font-weight:700;color:#1A0B08;">
@@ -160,7 +170,21 @@
       <p class="hint" style="margin:8px 0 0;">10% de descuento sobre el valor contado de OWeclipse 2.5K. Vale para grupos que nadan esa prueba. Pago total y sin cuotas. Cada nadador del grupo ingresa el cupón en su ficha. ¿No tenés cupón? Pedilo desde el botón verde de la página de inicio.</p>
       <p class="hint" style="margin:8px 0 0;font-weight:700;color:#c00000;">Lentes de eclipse ISO 12312-2: $15.000 el par, sin descuento (el cupón no se aplica a los lentes). Cada persona elige cuántos pares compra.</p>
     </div>
-    <label class="f" style="margin-top:14px;background:#FFF4C2;border:2px solid #C0271A;border-radius:12px;padding:12px 14px 14px;">Club o equipo<input name="Club o equipo" style="border-color:#C0271A;"><span style="text-transform:none;font-weight:600;letter-spacing:normal;font-size:.82rem;color:#C0271A;margin-top:4px;line-height:1.4;">¿No tenés club? Representanos: uníte al equipo de OW Río Negro y contá con asesoramiento técnico durante toda la competencia.</span></label>
+    <div id="club-row" style="display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin-top:14px;">
+    <label class="f" id="club-box" style="flex:1 1 220px;margin:0;background:#FFF4C2;border:2px solid #C0271A;border-radius:12px;padding:12px 14px 14px;">Club o equipo<input name="Club o equipo" style="border-color:#C0271A;"><span style="text-transform:none;font-weight:600;letter-spacing:normal;font-size:.82rem;color:#C0271A;margin-top:4px;line-height:1.4;">¿No tenés club? Representanos: uníte al equipo de OW Río Negro y contá con asesoramiento técnico durante toda la competencia.</span></label>
+      <div id="grupal-box" style="display:none;flex:1.6 1 330px;margin:0;border:2px solid #C0271A;border-radius:12px;padding:12px 14px 14px;background:#FFF4C2;">
+        <div class="gl" style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;margin-bottom:8px;">Pago único del grupo</div>
+        <div id="grupal-fila" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;">
+          <button type="button" class="btn" id="grupal-btn" style="padding:11px 14px;font-size:.8rem;letter-spacing:.03em;white-space:nowrap;">Pago grupal por</button>
+          <span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap;"><input type="number" id="grupal-n" min="2" max="200" inputmode="numeric" placeholder="N.º" aria-label="Cantidad de nadadores que paga la transferencia" style="width:62px;padding-left:8px;padding-right:8px;"><span style="font-family:'Barlow',Arial,sans-serif;font-weight:700;">personas</span></span>
+        </div>
+        <p class="hint" id="grupal-hint" style="margin:8px 0 0;">¿Tu club hace <b>una sola transferencia por todos sus nadadores</b>? Escribí cuántas personas son, completá el campo «Club o equipo» y tocá el botón: acá no se chequea ningún pago.</p>
+        <div id="grupal-ok" style="display:none;">
+          <div id="grupal-ok-txt" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;font-size:.92rem;line-height:1.5;"></div>
+          <button type="button" class="btn ghost" id="grupal-quitar" style="padding:7px 16px;font-size:.8rem;margin-top:10px;">Volver a pagar yo con transferencia individual</button>
+        </div>
+      </div>
+    </div>
     <div style="background:#FFF3EE;border:2px solid #C0271A;border-radius:12px;padding:14px 16px;margin-top:14px;">
       <label class="chk" style="margin:0;"><input type="checkbox" name="Categoría adaptada"><span style="font-weight:700;color:#1A0B08;">Nado en categoría adaptada</span></label>
       <p class="hint" style="margin:6px 0 0;font-weight:600;color:#C0271A;">Marcar solo si el nadador o la nadadora tiene alguna discapacidad motriz o reducción sensorial.</p>
@@ -204,13 +228,6 @@
     </div>
     <p class="hint" id="nota-cuotas" style="margin:-4px 0 16px;font-weight:700;"></p>
 
-    <div id="grupal-box" style="display:none;margin:0 0 16px;">
-      <button type="button" class="btn ghost" id="grupal-btn" style="padding:12px 20px;">Pago en una sola transferencia por todo el grupo</button>
-      <div class="estado e-ok" id="grupal-ok" style="display:none;margin-top:12px;flex-direction:column;align-items:flex-start;gap:8px;">
-        <div style="font-family:'Barlow',Arial,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;font-size:.95rem;line-height:1.5;">✓ <b>Pago grupal.</b> Tu grupo paga con <b>una única transferencia por todos los nadadores</b>, por fuera de esta página: acá no transferís ni se chequea ningún pago. Completá la ficha (incluido el <b>club o equipo</b>) y enviala. Cada nadador del grupo completa su propia ficha. La organización verifica después la transferencia del grupo.</div>
-        <button type="button" class="btn ghost" id="grupal-quitar" style="padding:7px 16px;font-size:.8rem;">Volver a pagar yo con transferencia individual</button>
-      </div>
-    </div>
     <div id="pago-transf">
     <div style="background:#FFF3EE;border:2px solid #C0271A;border-radius:14px;padding:18px 20px;margin:0 0 16px;">
       <div style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-bottom:6px;">Transferí a este alias</div>
@@ -468,7 +485,7 @@ function leerPago(){ for(const st of ['sessionStorage','localStorage']){ try{ co
 function borrarPago(){ try{ sessionStorage.removeItem(PAGO_KEY); }catch(e){} try{ localStorage.removeItem(PAGO_KEY); }catch(e){} }
 
 /* ---------- PAGO POR TRANSFERENCIA: primero se paga y se verifica; recién ahí se habilita «Enviar inscripción» ---------- */
-let grupal = false;   // true = pago en una sola transferencia por todo el grupo: no se chequea el pago de Mercado Pago
+let grupal = 0;   // 0 = no; N = pago grupal por N personas   // true = pago en una sola transferencia por todo el grupo: no se chequea el pago de Mercado Pago
 let medioPago = 'mp', verif = null, buscando = false, enviando = false, bloqueo = '', tick = 0;
 const VERIF_KEY = 'owe_verif';
 const dniActual = () => String(($('[name="DNI"]') || {}).value || '').replace(/\D/g, '');
@@ -538,36 +555,46 @@ function enviarTransferencia(d){
   });
 }
 
-/* ---------- PAGO EN UNA SOLA TRANSFERENCIA POR TODO EL GRUPO: se saltea el control de pago; la ficha se envía normalmente ---------- */
-function activarGrupal(club){
-  grupal = true; buscando = false; verif = null; borrarVerif();
+/* ---------- PAGO GRUPAL: una sola transferencia por todo el grupo. Se indica cuántas personas son (control propio, junto con el club) y se saltea el chequeo de pago ---------- */
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nGrupal = () => { const n = parseInt($('#grupal-n').value, 10); return n >= 2 && n <= 200 ? n : 0; };
+function activarGrupal(club, n, silencioso){
+  const h = $('#grupal-hint'); h.classList.remove('aviso');
+  if(!n) n = nGrupal();
+  if(!n){ h.classList.add('aviso'); h.textContent = 'Escribí cuántas personas paga la transferencia del grupo (2 o más) y volvé a tocar el botón.'; $('#grupal-n').focus(); return; }
+  grupal = n; buscando = false; verif = null; borrarVerif();
   $('#pago-mp').style.display = 'none'; $('#titular-box').style.display = 'none'; $('#titular').removeAttribute('data-req');
-  $('#grupal-btn').style.display = 'none'; $('#grupal-ok').style.display = 'flex';
+  $('#grupal-n').value = n;
+  $('#grupal-fila').style.display = 'none'; h.style.display = 'none'; $('#grupal-ok').style.display = '';
+  $('#grupal-ok-txt').innerHTML = '✓ <b>Pago grupal por ' + n + ' personas.</b> Tu grupo paga con <b>una única transferencia por los ' + n + ' nadadores</b>, por fuera de esta página: acá no transferís ni se chequea ningún pago. Completá la ficha (el <b>club o equipo</b> es obligatorio) y enviala. Cada nadador del grupo completa su propia ficha con este mismo botón y el mismo número. La organización verifica después la transferencia.';
   const c = $('[name="Club o equipo"]'); c.setAttribute('data-req', ''); if(club && !c.value) c.value = club;
   const b = $('#enviar'); b.disabled = false; b.classList.remove('chequeando'); b.textContent = 'Enviar inscripción';
   revisar();
+  if(!silencioso && !c.value.trim()){ try{ c.focus({preventScroll:false}); }catch(e){} }
 }
 function quitarGrupal(){
-  grupal = false; $('#pago-mp').style.display = ''; $('#titular-box').style.display = ''; $('#titular').setAttribute('data-req', '');
+  grupal = 0; $('#pago-mp').style.display = ''; $('#titular-box').style.display = ''; $('#titular').setAttribute('data-req', '');
   $('[name="Club o equipo"]').removeAttribute('data-req');
-  $('#grupal-btn').style.display = ''; $('#grupal-ok').style.display = 'none';
+  $('#grupal-fila').style.display = ''; $('#grupal-hint').style.display = ''; $('#grupal-ok').style.display = 'none';
   revisar(); evaluarPago();
 }
 function enviarGrupal(d){
   const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
-  const club = ($('[name="Club o equipo"]').value || '').trim();
+  const club = ($('[name="Club o equipo"]').value || '').trim(), n = grupal;
+  d['Personas del pago grupal'] = String(n);
   pedir(Object.assign({accion:'inscripcionGrupal', evento:'eclipse'}, d)).then(r => {
     if(!r || !r.ok){ const e = new Error(r && r.error ? r.error : ''); e.mostrado = true; throw e; }
     $('#ok').style.display = 'flex';
     $('#ok').innerHTML = '✓ ¡Inscripción confirmada! Te enviamos por email la confirmación. Felicitaciones, te esperamos en la competencia. <button type="button" class="btn ghost" id="grupal-otro" style="margin-left:10px;padding:7px 16px;font-size:.8rem;">Inscribir a otro nadador del grupo</button>';
     b.textContent = 'Inscripción enviada'; b.dataset.enviado = '1'; $('#motivo').textContent = '';
-    document.getElementById('grupal-otro').addEventListener('click', () => { try{ sessionStorage.setItem('owe_grupal', JSON.stringify({club: club})); }catch(e){} location.reload(); });
+    document.getElementById('grupal-otro').addEventListener('click', () => { try{ sessionStorage.setItem('owe_grupal', JSON.stringify({club: club, n: n})); }catch(e){} location.reload(); });
   }).catch(e => {
     b.disabled = false; b.textContent = 'Enviar inscripción';
     alert(e && e.mostrado && e.message ? e.message : 'No pudimos enviar la inscripción. Probá de nuevo en un momento o escribinos a openwaterrionegro@gmail.com.');
   });
 }
 $('#grupal-btn').addEventListener('click', () => activarGrupal());
+$('#grupal-n').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); activarGrupal(); } });
 $('#grupal-quitar').addEventListener('click', quitarGrupal);
 
 function activarOnline(r){
@@ -587,7 +614,7 @@ function activarOnline(r){
   if(r.grupal){
     $('#grupal-box').style.display = '';
     let g = null; try{ g = JSON.parse(sessionStorage.getItem('owe_grupal') || 'null'); sessionStorage.removeItem('owe_grupal'); }catch(e){}
-    if(g) activarGrupal(g.club || '');
+    if(g && g.n) activarGrupal(g.club || '', g.n, true);
   }
   recalc(); evaluarPago();
 }
