@@ -178,7 +178,7 @@
           <button type="button" class="btn" id="grupal-btn" style="padding:11px 14px;font-size:.8rem;letter-spacing:.03em;white-space:nowrap;">Pago grupal por</button>
           <span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap;"><input type="number" id="grupal-n" min="2" max="200" inputmode="numeric" placeholder="N.º" aria-label="Cantidad de nadadores que paga la transferencia" style="width:62px;padding-left:8px;padding-right:8px;"><span style="font-family:'Barlow',Arial,sans-serif;font-weight:700;">personas</span></span>
         </div>
-        <p class="hint" id="grupal-hint" style="margin:8px 0 0;">¿Tu club hace <b>una sola transferencia por todos sus nadadores</b>? Escribí cuántas personas son, completá el campo «Club o equipo» y tocá el botón: acá no se chequea ningún pago.</p>
+        <p class="hint" id="grupal-hint" style="margin:8px 0 0;">¿Tu club hace <b>una sola transferencia por todos sus nadadores</b>? Escribí cuántas personas son, completá el campo «Club o equipo» y tocá el botón: <b>pago único por el total del grupo</b>.</p>
         <div id="grupal-ok" style="display:none;">
           <div id="grupal-ok-txt" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;font-size:.92rem;line-height:1.5;"></div>
           <button type="button" class="btn ghost" id="grupal-quitar" style="padding:7px 16px;font-size:.8rem;margin-top:10px;">Volver a pagar yo con transferencia individual</button>
@@ -485,7 +485,7 @@ function leerPago(){ for(const st of ['sessionStorage','localStorage']){ try{ co
 function borrarPago(){ try{ sessionStorage.removeItem(PAGO_KEY); }catch(e){} try{ localStorage.removeItem(PAGO_KEY); }catch(e){} }
 
 /* ---------- PAGO POR TRANSFERENCIA: primero se paga y se verifica; recién ahí se habilita «Enviar inscripción» ---------- */
-let grupal = 0;   // 0 = no; N = pago grupal por N personas   // true = pago en una sola transferencia por todo el grupo: no se chequea el pago de Mercado Pago
+let grupal = 0;   // 0 = no; N = pago grupal por N personas: no se chequea el pago de Mercado Pago
 let medioPago = 'mp', verif = null, buscando = false, enviando = false, bloqueo = '', tick = 0;
 const VERIF_KEY = 'owe_verif';
 const dniActual = () => String(($('[name="DNI"]') || {}).value || '').replace(/\D/g, '');
@@ -555,7 +555,7 @@ function enviarTransferencia(d){
   });
 }
 
-/* ---------- PAGO GRUPAL: una sola transferencia por todo el grupo. Se indica cuántas personas son (control propio, junto con el club) y se saltea el chequeo de pago ---------- */
+/* ---------- PAGO GRUPAL: pago único por el total del grupo. Se indica cuántas personas son (junto con el club) ---------- */
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nGrupal = () => { const n = parseInt($('#grupal-n').value, 10); return n >= 2 && n <= 200 ? n : 0; };
 function activarGrupal(club, n, silencioso){
@@ -566,7 +566,7 @@ function activarGrupal(club, n, silencioso){
   $('#pago-mp').style.display = 'none'; $('#titular-box').style.display = 'none'; $('#titular').removeAttribute('data-req');
   $('#grupal-n').value = n;
   $('#grupal-fila').style.display = 'none'; h.style.display = 'none'; $('#grupal-ok').style.display = '';
-  $('#grupal-ok-txt').innerHTML = '✓ <b>Pago grupal por ' + n + ' personas.</b> Tu grupo paga con <b>una única transferencia por los ' + n + ' nadadores</b>, por fuera de esta página: acá no transferís ni se chequea ningún pago. Completá la ficha (el <b>club o equipo</b> es obligatorio) y enviala. Cada nadador del grupo completa su propia ficha con este mismo botón y el mismo número. La organización verifica después la transferencia.';
+  $('#grupal-ok-txt').innerHTML = '✓ <b>Pago grupal por ' + n + ' personas.</b> Pago único por el total del grupo. Completá la ficha (el <b>club o equipo</b> es obligatorio) y enviala. Cada nadador del grupo completa su propia ficha con este mismo botón y el mismo número. La organización verifica la transferencia del grupo.';
   const c = $('[name="Club o equipo"]'); c.setAttribute('data-req', ''); if(club && !c.value) c.value = club;
   const b = $('#enviar'); b.disabled = false; b.classList.remove('chequeando'); b.textContent = 'Enviar inscripción';
   revisar();
