@@ -217,7 +217,7 @@
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
 
 let base = 170000, monto = 170000, plan = 'Individual contado';
-let modoOnline = false, modoPrueba = false;   // se activan solo si el servidor lo habilita (pagoOnline)
+let modoOnline = false, modoPrueba = false, montoPrueba = 0;   // se activan solo si el servidor lo habilita (pagoOnline)
 const qs = new URLSearchParams(location.search), CLAVE_PRUEBA = qs.get('prueba') || '';
 const $ = (s) => document.querySelector(s);
 /* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan hasta el 21/12. Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
@@ -253,6 +253,7 @@ function recalc(){
   $('#lentes-qty').style.display = nL ? 'flex' : 'none';
   if(nL) $('#lentes-sub').textContent = nL + (nL === 1 ? ' par' : ' pares') + ' × ' + pesos(PRECIO_LENTE) + ' = ' + pesos(LM);
   monto = baseEf + LM;
+  if(modoPrueba && montoPrueba > 0) monto = montoPrueba;   // modo prueba: el servidor cobra/espera solo este importe
   $('#tot').textContent = pesos(monto); if($('#tot2')) $('#tot2').textContent = pesos(monto); if($('#tr-monto')) $('#tr-monto').textContent = pesos(monto);
   document.querySelectorAll('.opt .m[data-b]').forEach(m => m.textContent = pesos((cup && +m.dataset.b === 170000 ? Math.round(170000 * 0.9) : +m.dataset.b) + LM));
   const L = nL > 0;
@@ -467,7 +468,7 @@ function enviarTransferencia(d){
 }
 
 function activarOnline(r){
-  modoOnline = true; modoPrueba = !!r.prueba; medioPago = r.medio === 'transferencia' ? 'transferencia' : 'mp';
+  modoOnline = true; modoPrueba = !!r.prueba; montoPrueba = modoPrueba ? (+r.montoPrueba || 0) : 0; medioPago = r.medio === 'transferencia' ? 'transferencia' : 'mp';
   $('#pago-transf').style.display = 'none'; $('#pago-mp').style.display = '';
   if(medioPago === 'transferencia'){
     $('#pago-mp-et').textContent = 'Pagás por transferencia · sin cargos ni comisiones';
