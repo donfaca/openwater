@@ -204,6 +204,13 @@
     </div>
     <p class="hint" id="nota-cuotas" style="margin:-4px 0 16px;font-weight:700;"></p>
 
+    <div id="grupal-box" style="display:none;margin:0 0 16px;">
+      <button type="button" class="btn ghost" id="grupal-btn" style="padding:12px 20px;">Pago en una sola transferencia por todo el grupo</button>
+      <div class="estado e-ok" id="grupal-ok" style="display:none;margin-top:12px;flex-direction:column;align-items:flex-start;gap:8px;">
+        <div style="font-family:'Barlow',Arial,sans-serif;text-transform:none;letter-spacing:0;font-weight:600;font-size:.95rem;line-height:1.5;">✓ <b>Pago grupal.</b> Tu grupo paga con <b>una única transferencia por todos los nadadores</b>, por fuera de esta página: acá no transferís ni se chequea ningún pago. Completá la ficha (incluido el <b>club o equipo</b>) y enviala. Cada nadador del grupo completa su propia ficha. La organización verifica después la transferencia del grupo.</div>
+        <button type="button" class="btn ghost" id="grupal-quitar" style="padding:7px 16px;font-size:.8rem;">Volver a pagar yo con transferencia individual</button>
+      </div>
+    </div>
     <div id="pago-transf">
     <div style="background:#FFF3EE;border:2px solid #C0271A;border-radius:14px;padding:18px 20px;margin:0 0 16px;">
       <div style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-bottom:6px;">Transferí a este alias</div>
@@ -423,6 +430,7 @@ $('#enviar').addEventListener('click', () => {
   const d = datosFicha();
   d['Forma de pago'] = 'Transferencia bancaria';
   d['Estado de pago'] = 'Pendiente de verificación';
+  if(grupal){ enviarGrupal(d); return; }
   if(modoOnline && medioPago === 'transferencia'){ enviarTransferencia(d); return; }
   if(modoOnline){
     d['Forma de pago'] = 'Mercado Pago'; d['Estado de pago'] = 'Pendiente de pago';
@@ -460,6 +468,7 @@ function leerPago(){ for(const st of ['sessionStorage','localStorage']){ try{ co
 function borrarPago(){ try{ sessionStorage.removeItem(PAGO_KEY); }catch(e){} try{ localStorage.removeItem(PAGO_KEY); }catch(e){} }
 
 /* ---------- PAGO POR TRANSFERENCIA: primero se paga y se verifica; recién ahí se habilita «Enviar inscripción» ---------- */
+let grupal = false;   // true = pago en una sola transferencia por todo el grupo: no se chequea el pago de Mercado Pago
 let medioPago = 'mp', verif = null, buscando = false, enviando = false, bloqueo = '', tick = 0;
 const VERIF_KEY = 'owe_verif';
 const dniActual = () => String(($('[name="DNI"]') || {}).value || '').replace(/\D/g, '');
@@ -467,7 +476,7 @@ function verificadaVigente(){ return !!(verif && verif.monto === monto && verif.
 function guardarVerif(){ try{ sessionStorage.setItem(VERIF_KEY, JSON.stringify(verif)); }catch(e){} }
 function borrarVerif(){ try{ sessionStorage.removeItem(VERIF_KEY); }catch(e){} }
 const claveFicha = () => [dniActual(), monto, ($('[name="Talle"]') || {}).value, cup].join('|');
-function enTransferencia(){ return modoOnline && medioPago === 'transferencia'; }
+function enTransferencia(){ return modoOnline && medioPago === 'transferencia' && !grupal; }
 /* La búsqueda del pago arranca sola apenas la ficha está completa, y se frena si deja de estarlo. */
 function evaluarPago(){
   if(!enTransferencia()) return;
@@ -529,6 +538,38 @@ function enviarTransferencia(d){
   });
 }
 
+/* ---------- PAGO EN UNA SOLA TRANSFERENCIA POR TODO EL GRUPO: se saltea el control de pago; la ficha se envía normalmente ---------- */
+function activarGrupal(club){
+  grupal = true; buscando = false; verif = null; borrarVerif();
+  $('#pago-mp').style.display = 'none'; $('#titular-box').style.display = 'none'; $('#titular').removeAttribute('data-req');
+  $('#grupal-btn').style.display = 'none'; $('#grupal-ok').style.display = 'flex';
+  const c = $('[name="Club o equipo"]'); c.setAttribute('data-req', ''); if(club && !c.value) c.value = club;
+  const b = $('#enviar'); b.disabled = false; b.classList.remove('chequeando'); b.textContent = 'Enviar inscripción';
+  revisar();
+}
+function quitarGrupal(){
+  grupal = false; $('#pago-mp').style.display = ''; $('#titular-box').style.display = ''; $('#titular').setAttribute('data-req', '');
+  $('[name="Club o equipo"]').removeAttribute('data-req');
+  $('#grupal-btn').style.display = ''; $('#grupal-ok').style.display = 'none';
+  revisar(); evaluarPago();
+}
+function enviarGrupal(d){
+  const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  const club = ($('[name="Club o equipo"]').value || '').trim();
+  pedir(Object.assign({accion:'inscripcionGrupal', evento:'eclipse'}, d)).then(r => {
+    if(!r || !r.ok){ const e = new Error(r && r.error ? r.error : ''); e.mostrado = true; throw e; }
+    $('#ok').style.display = 'flex';
+    $('#ok').innerHTML = '✓ ¡Inscripción confirmada! Te enviamos por email la confirmación. Felicitaciones, te esperamos en la competencia. <button type="button" class="btn ghost" id="grupal-otro" style="margin-left:10px;padding:7px 16px;font-size:.8rem;">Inscribir a otro nadador del grupo</button>';
+    b.textContent = 'Inscripción enviada'; b.dataset.enviado = '1'; $('#motivo').textContent = '';
+    document.getElementById('grupal-otro').addEventListener('click', () => { try{ sessionStorage.setItem('owe_grupal', JSON.stringify({club: club})); }catch(e){} location.reload(); });
+  }).catch(e => {
+    b.disabled = false; b.textContent = 'Enviar inscripción';
+    alert(e && e.mostrado && e.message ? e.message : 'No pudimos enviar la inscripción. Probá de nuevo en un momento o escribinos a openwaterrionegro@gmail.com.');
+  });
+}
+$('#grupal-btn').addEventListener('click', () => activarGrupal());
+$('#grupal-quitar').addEventListener('click', quitarGrupal);
+
 function activarOnline(r){
   modoOnline = true; modoPrueba = !!r.prueba; montoPrueba = modoPrueba ? (+r.montoPrueba || 0) : 0; medioPago = r.medio === 'transferencia' ? 'transferencia' : 'mp';
   $('#pago-transf').style.display = 'none'; $('#pago-mp').style.display = '';
@@ -543,6 +584,11 @@ function activarOnline(r){
   $('#enviar').textContent = medioPago === 'transferencia' ? 'Enviar inscripción' : 'Pagar e inscribirme';
   $('#tot-et').textContent = medioPago === 'transferencia' ? 'Total a transferir:' : 'Total a pagar ahora:';
   if(modoPrueba){ $('#pago-prueba').style.display = ''; $('#pago-prueba-monto').textContent = pesos(r.montoPrueba || 0); }
+  if(r.grupal){
+    $('#grupal-box').style.display = '';
+    let g = null; try{ g = JSON.parse(sessionStorage.getItem('owe_grupal') || 'null'); sessionStorage.removeItem('owe_grupal'); }catch(e){}
+    if(g) activarGrupal(g.club || '');
+  }
   recalc(); evaluarPago();
 }
 
