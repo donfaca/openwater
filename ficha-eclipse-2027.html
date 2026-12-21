@@ -133,7 +133,7 @@
       <label class="f"><span class="req">Ciudad</span><input name="Ciudad" data-req></label>
       <label class="f"><span class="req">Email</span><input type="email" name="Email" data-req></label>
       <label class="f"><span class="req">WhatsApp</span><input name="Teléfono" placeholder="+54 9 ..." data-req></label>
-      <label class="f"><span class="req">Talle de remera</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select><small id="talle-nota" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;letter-spacing:0;text-transform:none;font-size:.82rem;line-height:1.35;color:#12688f;">Las remeras son limitadas: podés elegir el talle que quieras hasta agotar stock. Una vez agotado, no hay más.</small><small id="talle-stock" style="font-family:'Barlow',Arial,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-size:.86rem;line-height:1.35;color:#0b3d56;">Consultando stock…</small></label>
+      <label class="f"><span class="req">Talle de remera</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select><small id="talle-nota" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;letter-spacing:0;text-transform:none;font-size:.82rem;line-height:1.35;color:#12688f;">Las remeras son limitadas: podés elegir el talle que quieras hasta agotar stock. Una vez agotado, no hay más.</small><small id="talle-stock" style="font-family:'Barlow',Arial,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-size:.86rem;line-height:1.35;color:#0b3d56;">Consultando stock…</small></label>
       <label class="f"><span class="req">Género</span><select name="Género" data-req><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></label>
     </div>
     <div style="background:#FFF8F0;border:1px solid #F4A11B;border-radius:14px;padding:16px 18px;margin:0 0 16px;">
@@ -210,12 +210,7 @@
       <div style="font-family:'Anton';font-size:2.1rem;line-height:1;color:#1A0B08;">OWeclipse</div>
       <div style="font-size:.92rem;color:#4A2C26;margin-top:6px;">Titular: <b>Albacete Colombo Juan Facundo</b></div>
     </div>
-    <p class="hint" style="margin:0 0 12px;">Cargá el número de operación de la transferencia. Controlamos el pago internamente; tu inscripción queda confirmada al enviar la ficha.</p>
-    <div class="grid">
-      <label class="f"><span class="req">Número de operación / comprobante</span><input id="oper" name="Número de operación" placeholder="Ej. 0012345678" data-req></label>
-      <label class="f">Titular de la cuenta que transfiere<input name="Titular de la transferencia"></label>
-      <label class="f">Fecha de la transferencia<input class="fecha" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" name="Fecha de transferencia"></label>
-    </div>
+    <p class="hint" style="margin:0 0 12px;">Hacé la transferencia y completá abajo el titular de la cuenta desde la que transferís. Controlamos el pago internamente; tu inscripción queda confirmada al enviar la ficha.</p>
     </div>
     <div id="pago-mp" style="display:none;">
       <div id="pago-prueba" style="display:none;background:#FFF4C2;border:2px dashed #C0271A;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-weight:700;color:#7A1610;">MODO PRUEBA · esta inscripción se cobra <span id="pago-prueba-monto"></span> en lugar del valor real, y la fila queda marcada para borrar.</div>
@@ -227,7 +222,7 @@
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span id="tr-alias" style="font-family:'Anton';font-size:2.1rem;line-height:1.1;color:#1A0B08;">OWeclipse</span><button type="button" class="btn ghost" id="tr-copiar" style="padding:8px 16px;">Copiar alias</button></div>
           <div style="font-size:.9rem;color:#4A2C26;margin-top:4px;">Titular: <b>Albacete Colombo Juan Facundo</b></div>
           <ol style="font-size:.95rem;color:#4A2C26;margin:14px 0 0;padding-left:20px;line-height:1.5;">
-            <li>Completá la ficha.</li>
+            <li>Completá la ficha, incluido el <b>titular de la cuenta que transfiere</b>.</li>
             <li>Transferí <b>exactamente <span id="tr-monto"></span></b> al alias, desde tu banco o billetera. <b>Sin ningún cargo ni comisión.</b></li>
             <li>El botón de abajo dice <b>«Chequeando el pago»</b> (amarillo) mientras buscamos tu transferencia en Mercado Pago. Apenas la vemos (en general en menos de un minuto), <b>pasa a «Enviar inscripción»</b> y, al enviarla, te llega el mail de confirmación.</li>
           </ol>
@@ -238,6 +233,10 @@
       <div id="pago-tr2" style="display:none;">
         <div class="estado" id="tr-estado" style="display:none;margin-top:12px;"></div>
       </div>
+    </div>
+    <div id="titular-box" style="margin-top:16px;">
+      <label class="f"><span class="req">Titular de la cuenta que transfiere</span><input id="titular" name="Titular de la transferencia" placeholder="Nombre y apellido de quien hace la transferencia" autocomplete="off" data-req data-etq="Titular de la cuenta que transfiere"></label>
+      <p class="hint" style="margin:6px 0 0;">Escribí el nombre de la persona (o del club) a cuyo nombre está la cuenta o billetera desde la que transferís. Es un dato de control: <b>hasta que lo completes no empezamos a chequear el pago ni se habilita «Enviar inscripción»</b>. La fecha y la hora de la transferencia se registran solas.</p>
     </div>
   </section>
 
@@ -252,7 +251,7 @@
 
   <section class="card" style="text-align:center;">
     <button type="button" class="btn" id="enviar" style="font-size:1rem;padding:18px 40px;">Enviar inscripción</button>
-    <div class="hint" id="motivo" style="margin-top:12px;">Completá los datos obligatorios, incluido el número de operación de la transferencia. Si falta algo, te avisamos qué es al tocar el botón.</div>
+    <div class="hint" id="motivo" style="margin-top:12px;">Completá los datos obligatorios, incluido el titular de la cuenta que transfiere. Si falta algo, te avisamos qué es al tocar el botón.</div>
     <div class="estado e-ok" id="ok" style="display:none;justify-content:center;"></div>
   </section>
 
@@ -341,10 +340,16 @@ $('#cupon-ok').addEventListener('click', () => {
 });
 
 
+function ahoraAR(){
+  const x = new Date(), p = n => String(n).padStart(2, '0');
+  return p(x.getDate()) + '/' + p(x.getMonth() + 1) + '/' + x.getFullYear() + ' ' + p(x.getHours()) + ':' + p(x.getMinutes()) + ':' + p(x.getSeconds());
+}
+const titularOk = () => { const t = $('#titular'); return !t || String(t.value || '').replace(/\s+/g, ' ').trim().length >= 3; };
+
 function faltantes(){
   const f = [];
   document.querySelectorAll('[data-req]').forEach(el => {
-    const ok = el.type === 'checkbox' ? el.checked : String(el.value || '').trim() !== '';
+    const ok = el.type === 'checkbox' ? el.checked : (el.id === 'titular' ? titularOk() : String(el.value || '').trim() !== '');
     if(!ok) f.push(el);
   });
   return f;
@@ -403,6 +408,7 @@ function datosFicha(){
   d['Cantidad de lentes'] = String(nLentes());
   d['Monto lentes'] = nLentes() ? pesos(PRECIO_LENTE * nLentes()) : '$0';
   d['Fecha de envío'] = new Date().toLocaleString('es-AR');
+  d['Fecha de transferencia'] = ahoraAR();   // automática: día y hora (con segundos) en que se completa y envía la ficha
   return d;
 }
 $('#enviar').addEventListener('click', () => {
@@ -475,9 +481,9 @@ function evaluarPago(){
 function pintarVerif(){
   if(!enTransferencia()) return;
   const ok = verificadaVigente(), e = $('#tr-estado'), b = $('#enviar'), enviada = !!b.dataset.enviado;
-  if(ok){ e.style.display = ''; e.className = 'estado e-ok'; e.textContent = '✓ Pago recibido. Ya podés enviar tu inscripción.'; }
+  if(ok){ e.style.display = ''; e.className = 'estado e-ok'; e.textContent = titularOk() ? '✓ Pago recibido. Ya podés enviar tu inscripción.' : '✓ Pago recibido. Completá el titular de la cuenta que transfiere para poder enviar.'; }
   else if(!buscando && !bloqueo){ e.style.display = 'none'; }
-  b.disabled = !ok || enviando || enviada;
+  b.disabled = !ok || !titularOk() || enviando || enviada;
   b.classList.toggle('chequeando', !ok && buscando && !enviada);
   if(!enviada && !enviando) b.textContent = (!ok && buscando) ? 'Chequeando el pago…' : 'Enviar inscripción';
   if(!ok && !enviada && buscando) $('#motivo').textContent = 'Transferí ' + pesos(monto) + ' al alias ' + $('#tr-alias').textContent + '. Estamos chequeando el pago en Mercado Pago: apenas llegue, se activa el botón. No cierres esta página.';
@@ -533,7 +539,7 @@ function activarOnline(r){
     try{ const g = JSON.parse(sessionStorage.getItem(VERIF_KEY) || 'null'); if(g && g.vid) verif = g; }catch(e){}
   }
   $('#nota-cuotas').style.display = 'none';   // con pago online no se habla de cuotas
-  if($('#oper')) $('#oper').removeAttribute('data-req');
+  if(medioPago !== 'transferencia'){ $('#titular-box').style.display = 'none'; $('#titular').removeAttribute('data-req'); }   // el titular es el control de la transferencia; con Checkout Pro no aplica
   $('#enviar').textContent = medioPago === 'transferencia' ? 'Enviar inscripción' : 'Pagar e inscribirme';
   $('#tot-et').textContent = medioPago === 'transferencia' ? 'Total a transferir:' : 'Total a pagar ahora:';
   if(modoPrueba){ $('#pago-prueba').style.display = ''; $('#pago-prueba-monto').textContent = pesos(r.montoPrueba || 0); }
