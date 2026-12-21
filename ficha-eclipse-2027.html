@@ -175,10 +175,9 @@
       <div id="grupal-box" style="display:none;flex:1.6 1 330px;margin:0;border:2px solid #C0271A;border-radius:12px;padding:12px 14px 14px;background:#FFF4C2;">
         <div class="gl" style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;margin-bottom:8px;">Pago único del grupo</div>
         <div id="grupal-fila" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;">
-          <button type="button" class="btn" id="grupal-btn" style="padding:11px 14px;font-size:.8rem;letter-spacing:.03em;white-space:nowrap;">Pago grupal por</button>
-          <span style="display:inline-flex;align-items:center;gap:8px;white-space:nowrap;"><input type="number" id="grupal-n" min="2" max="200" inputmode="numeric" placeholder="N.º" aria-label="Cantidad de nadadores que paga la transferencia" style="width:62px;padding-left:8px;padding-right:8px;"><span style="font-family:'Barlow',Arial,sans-serif;font-weight:700;">personas</span></span>
+          <button type="button" class="btn" id="grupal-btn" style="padding:12px 22px;white-space:nowrap;">Pago grupal</button>
         </div>
-        <p class="hint" id="grupal-hint" style="margin:8px 0 0;">¿Tu club hace <b>una sola transferencia por todos sus nadadores</b>? Escribí cuántas personas son, completá el campo «Club o equipo» y tocá el botón: <b>pago único por el total del grupo, sin cuotas</b>. De igual manera, <b>cada nadador debe completar su propia ficha</b>.</p>
+        <p class="hint" id="grupal-hint" style="margin:8px 0 0;">¿Tu club hace <b>una sola transferencia por todos sus nadadores</b>? Completá el campo «Club o equipo» y tocá el botón: <b>pago único por el total del grupo, sin cuotas</b>. De igual manera, <b>cada nadador debe completar su propia ficha</b>.</p>
         <div id="grupal-ok" style="display:none;">
           <div id="grupal-ok-txt" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;font-size:.92rem;line-height:1.5;"></div>
           <button type="button" class="btn ghost" id="grupal-quitar" style="padding:7px 16px;font-size:.8rem;margin-top:10px;">Volver a pagar yo con transferencia individual</button>
@@ -485,7 +484,7 @@ function leerPago(){ for(const st of ['sessionStorage','localStorage']){ try{ co
 function borrarPago(){ try{ sessionStorage.removeItem(PAGO_KEY); }catch(e){} try{ localStorage.removeItem(PAGO_KEY); }catch(e){} }
 
 /* ---------- PAGO POR TRANSFERENCIA: primero se paga y se verifica; recién ahí se habilita «Enviar inscripción» ---------- */
-let grupal = 0;   // 0 = no; N = pago grupal por N personas: no se chequea el pago de Mercado Pago
+let grupal = 0;   // 1 = pago grupal: no se chequea el pago de Mercado Pago
 let medioPago = 'mp', verif = null, buscando = false, enviando = false, bloqueo = '', tick = 0;
 const VERIF_KEY = 'owe_verif';
 const dniActual = () => String(($('[name="DNI"]') || {}).value || '').replace(/\D/g, '');
@@ -555,18 +554,14 @@ function enviarTransferencia(d){
   });
 }
 
-/* ---------- PAGO GRUPAL: pago único por el total del grupo. Se indica cuántas personas son (junto con el club) ---------- */
+/* ---------- PAGO GRUPAL: pago único por el total del grupo (se identifica con el club) ---------- */
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nGrupal = () => { const n = parseInt($('#grupal-n').value, 10); return n >= 2 && n <= 200 ? n : 0; };
-function activarGrupal(club, n, silencioso){
-  const h = $('#grupal-hint'); h.classList.remove('aviso');
-  if(!n) n = nGrupal();
-  if(!n){ h.classList.add('aviso'); h.textContent = 'Escribí cuántas personas paga la transferencia del grupo (2 o más) y volvé a tocar el botón.'; $('#grupal-n').focus(); return; }
-  grupal = n; buscando = false; verif = null; borrarVerif();
+function activarGrupal(club, silencioso){
+  const h = $('#grupal-hint');
+  grupal = 1; buscando = false; verif = null; borrarVerif();
   $('#pago-mp').style.display = 'none'; $('#titular-box').style.display = 'none'; $('#titular').removeAttribute('data-req');
-  $('#grupal-n').value = n;
   $('#grupal-fila').style.display = 'none'; h.style.display = 'none'; $('#grupal-ok').style.display = '';
-  $('#grupal-ok-txt').innerHTML = '✓ <b>Pago grupal por ' + n + ' personas.</b> Pago único por el total del grupo, sin cuotas. Completá la ficha (el <b>club o equipo</b> es obligatorio) y enviala. De igual manera, cada nadador del grupo debe completar su propia ficha, con este mismo botón y el mismo número. La organización verifica la transferencia del grupo.';
+  $('#grupal-ok-txt').innerHTML = '✓ <b>Pago grupal.</b> Pago único por el total del grupo, sin cuotas. Completá la ficha (el <b>club o equipo</b> es obligatorio) y enviala. De igual manera, cada nadador del grupo debe completar su propia ficha, con este mismo botón. La organización verifica la transferencia del grupo.';
   const c = $('[name="Club o equipo"]'); c.setAttribute('data-req', ''); if(club && !c.value) c.value = club;
   const b = $('#enviar'); b.disabled = false; b.classList.remove('chequeando'); b.textContent = 'Enviar inscripción';
   revisar();
@@ -580,21 +575,19 @@ function quitarGrupal(){
 }
 function enviarGrupal(d){
   const b = $('#enviar'); b.disabled = true; b.textContent = 'Enviando…';
-  const club = ($('[name="Club o equipo"]').value || '').trim(), n = grupal;
-  d['Personas del pago grupal'] = String(n);
+  const club = ($('[name="Club o equipo"]').value || '').trim();
   pedir(Object.assign({accion:'inscripcionGrupal', evento:'eclipse'}, d)).then(r => {
     if(!r || !r.ok){ const e = new Error(r && r.error ? r.error : ''); e.mostrado = true; throw e; }
     $('#ok').style.display = 'flex';
     $('#ok').innerHTML = '✓ ¡Inscripción confirmada! Te enviamos por email la confirmación. Felicitaciones, te esperamos en la competencia. <button type="button" class="btn ghost" id="grupal-otro" style="margin-left:10px;padding:7px 16px;font-size:.8rem;">Inscribir a otro nadador del grupo</button>';
     b.textContent = 'Inscripción enviada'; b.dataset.enviado = '1'; $('#motivo').textContent = '';
-    document.getElementById('grupal-otro').addEventListener('click', () => { try{ sessionStorage.setItem('owe_grupal', JSON.stringify({club: club, n: n})); }catch(e){} location.reload(); });
+    document.getElementById('grupal-otro').addEventListener('click', () => { try{ sessionStorage.setItem('owe_grupal', JSON.stringify({club: club})); }catch(e){} location.reload(); });
   }).catch(e => {
     b.disabled = false; b.textContent = 'Enviar inscripción';
     alert(e && e.mostrado && e.message ? e.message : 'No pudimos enviar la inscripción. Probá de nuevo en un momento o escribinos a openwaterrionegro@gmail.com.');
   });
 }
 $('#grupal-btn').addEventListener('click', () => activarGrupal());
-$('#grupal-n').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); activarGrupal(); } });
 $('#grupal-quitar').addEventListener('click', quitarGrupal);
 
 function activarOnline(r){
@@ -614,7 +607,7 @@ function activarOnline(r){
   if(r.grupal){
     $('#grupal-box').style.display = '';
     let g = null; try{ g = JSON.parse(sessionStorage.getItem('owe_grupal') || 'null'); sessionStorage.removeItem('owe_grupal'); }catch(e){}
-    if(g && g.n) activarGrupal(g.club || '', g.n, true);
+    if(g) activarGrupal(g.club || '', true);
   }
   recalc(); evaluarPago();
 }
