@@ -3,6 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>
+/* Siempre la última versión: al abrirse, la ficha le pide a la red (sin usar el caché) su propio archivo y compara la versión.
+   Si el navegador había guardado una copia vieja, se recarga sola UNA vez con una dirección nueva (?v=…) que evita ese caché.
+   Al publicar una versión nueva, cambiar FICHA_VERSION (esta línea) y listo. */
+var FICHA_VERSION = '2026-12-21-d';
+(function(){
+  try{
+    var ctl = ('AbortController' in window) ? new AbortController() : null, tm = ctl ? setTimeout(function(){ ctl.abort(); }, 6000) : 0;
+    fetch(location.pathname + '?_=' + Date.now(), {cache: 'no-store', signal: ctl ? ctl.signal : undefined})
+      .then(function(r){ return r.ok ? r.text() : ''; })
+      .then(function(t){
+        clearTimeout(tm);
+        var m = /var FICHA_VERSION = '([^']+)'/.exec(t || '');
+        if(!m || m[1] === FICHA_VERSION) return;
+        var k = 'owe_ficha_recarga', ya = ''; try{ ya = sessionStorage.getItem(k) || ''; }catch(e){}
+        if(ya === m[1]) return;                                   // ya se intentó con esta versión: no entrar en bucle
+        try{ sessionStorage.setItem(k, m[1]); }catch(e){}
+        var q = new URLSearchParams(location.search); q.set('v', m[1]);
+        location.replace(location.pathname + '?' + q.toString() + location.hash);
+      }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 <title>Inscripción OWeclipse 2027 · Open Water Río Negro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
