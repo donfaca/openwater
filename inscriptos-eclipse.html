@@ -258,7 +258,8 @@ class Component extends DCLogic {
     var f=String(r.fecha||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/), t2=null;
     if(f){ var d=+f[1], m=+f[2], y=+f[3]; if(y<100) y+=2000; t2=y*10000+m*100+d; }
     var t=0;
-    t = 170000; if(len==='si') t+=15000*Math.max(1,r.lentesN||1);
+    /* Tarifa por fecha de inscripción: hasta el 21/12/2026 $170.000; desde el 22/12/2026 $185.000 (fecha ilegible = inscripción vieja, tarifa anterior). */
+    t = (t2!==null && t2>=20261222) ? 185000 : 170000; if(len==='si') t+=15000*Math.max(1,r.lentesN||1);
     var pagado=Number(String(o.monto||(r.abonado==='—'?'':r.abonado)).replace(/[^0-9]/g,''))||0;
     return Math.max(0, t-pagado);
   }

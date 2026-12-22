@@ -10,7 +10,7 @@
 /* Siempre la última versión: al abrirse, la ficha le pide a la red (sin usar el caché) su propio archivo y compara la versión.
    Si el navegador había guardado una copia vieja, se recarga sola UNA vez con una dirección nueva (?v=…) que evita ese caché.
    Al publicar una versión nueva, cambiar FICHA_VERSION (esta línea) y listo. */
-var FICHA_VERSION = '2026-12-21-e';
+var FICHA_VERSION = '2026-12-22-a';
 (function(){
   try{
     var ctl = ('AbortController' in window) ? new AbortController() : null, tm = ctl ? setTimeout(function(){ ctl.abort(); }, 6000) : 0;
@@ -182,8 +182,8 @@ var FICHA_VERSION = '2026-12-21-e';
         <button type="button" id="lentes-mas" aria-label="Más" style="width:34px;height:34px;border-radius:8px;border:1px solid #C0271A;background:#fff;color:#C0271A;font:800 1.2rem 'Archivo Narrow',sans-serif;cursor:pointer;line-height:1;">+</button>
         <span id="lentes-sub" style="color:#7A1610;"></span>
       </div>
-      <p class="hint" id="lentes-hint" style="margin:8px 0 0;">Los lentes tienen un costo adicional de $15.000 para que estén en el kit. Quien paga en cuotas abona los lentes junto con la 1ª cuota.</p>
-      <div style="margin-top:10px;font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1A0B08;"><span id="tot-et">Total a transferir ahora:</span> <span id="tot" style="font-family:'Anton';font-size:1.3rem;color:#C0271A;">$170.000</span></div>
+      <p class="hint" id="lentes-hint" style="margin:8px 0 0;">Los lentes tienen un costo adicional de $15.000 para que estén en el kit.</p>
+      <div style="margin-top:10px;font-family:'Archivo Narrow';font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#1A0B08;"><span id="tot-et">Total a transferir ahora:</span> <span id="tot" style="font-family:'Anton';font-size:1.3rem;color:#C0271A;">$185.000</span></div>
     </div>
 
     <div id="cupon-box" style="background:#E9FBEF;border:2px solid #4ade80;border-radius:14px;padding:16px 20px;margin:0 0 16px;">
@@ -240,9 +240,9 @@ var FICHA_VERSION = '2026-12-21-e';
   <section class="card" id="s-pago">
     <h2><span class="snum">4</span> Pago de la inscripción</h2>
     <div class="pay">
-      <div class="opt on" data-monto="170000" data-plan="Individual contado">
+      <div class="opt on" data-monto="185000" data-plan="Individual contado">
         <div class="t">Individual · contado</div>
-        <div class="m" data-b="170000">$170.000</div>
+        <div class="m" data-b="185000">$185.000</div>
         <div class="d">Pago único. Remera incluida hasta agotar stock: mirá el stock disponible en «Talle de remera».</div>
       </div>
       <div class="opt" data-monto="92500" data-plan="Financiado · 1ª de 2 cuotas">
@@ -265,7 +265,7 @@ var FICHA_VERSION = '2026-12-21-e';
       <div id="pago-prueba" style="display:none;background:#FFF4C2;border:2px dashed #C0271A;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-weight:700;color:#7A1610;">MODO PRUEBA · esta inscripción se cobra <span id="pago-prueba-monto"></span> en lugar del valor real, y la fila queda marcada para borrar.</div>
       <div style="background:#FFF3EE;border:2px solid #C0271A;border-radius:14px;padding:18px 20px;margin:0 0 16px;">
         <div id="pago-mp-et" style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-bottom:6px;">Pagás online con Mercado Pago</div>
-        <div style="font-family:'Anton';font-size:2.1rem;line-height:1;color:#1A0B08;"><span id="tot2">$170.000</span></div>
+        <div style="font-family:'Anton';font-size:2.1rem;line-height:1;color:#1A0B08;"><span id="tot2">$185.000</span></div>
         <div id="pago-tr" style="display:none;">
           <div style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-top:14px;">Alias</div>
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><span id="tr-alias" style="font-family:'Anton';font-size:2.1rem;line-height:1.1;color:#1A0B08;">OWeclipse</span><button type="button" class="btn ghost" id="tr-copiar" style="padding:8px 16px;">Copiar alias</button></div>
@@ -320,7 +320,7 @@ var FICHA_VERSION = '2026-12-21-e';
    Las tres fichas —summer, eclipse y combo— usan la MISMA URL. */
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
 
-let base = 170000, monto = 170000, plan = 'Individual contado';
+let base = 185000, monto = 185000, plan = 'Individual contado';
 let modoOnline = false, modoPrueba = false, montoPrueba = 0;   // se activan solo si el servidor lo habilita (pagoOnline)
 const qs = new URLSearchParams(location.search), CLAVE_PRUEBA = qs.get('prueba') || '';
 const $ = (s) => document.querySelector(s);
@@ -349,20 +349,20 @@ const PRECIO_LENTE = 15000;
 function nLentes(){ if(!$('#lentes').checked) return 0; const n = parseInt($('#lentes-n').value, 10); return n >= 1 ? Math.min(n, 20) : 1; }
 function recalc(){
   const vig = cuotasVigentes();
-  if((cup || !vig) && plan !== 'Individual contado'){ base = 170000; plan = 'Individual contado'; document.querySelectorAll('.opt').forEach((x,i) => x.classList.toggle('on', i === 0)); }
+  if((cup || !vig) && plan !== 'Individual contado'){ base = 185000; plan = 'Individual contado'; document.querySelectorAll('.opt').forEach((x,i) => x.classList.toggle('on', i === 0)); }
   const optF = document.querySelectorAll('.opt')[1]; if(optF) optF.style.display = (cup || !vig) ? 'none' : '';
   $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª también debe pagarse hasta el 21/12. Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
-  const baseEf = cup ? Math.round(170000 * 0.9) : base;   // cupón de equipo: 10% de descuento sobre el valor contado, nunca más
+  const baseEf = cup ? Math.round(185000 * 0.9) : base;   // cupón de equipo: 10% de descuento sobre el valor contado, nunca más
   const nL = nLentes(), LM = PRECIO_LENTE * nL;   // los lentes nunca llevan descuento
   $('#lentes-qty').style.display = nL ? 'flex' : 'none';
   if(nL) $('#lentes-sub').textContent = nL + (nL === 1 ? ' par' : ' pares') + ' × ' + pesos(PRECIO_LENTE) + ' = ' + pesos(LM);
   monto = baseEf + LM;
   if(modoPrueba && montoPrueba > 0) monto = montoPrueba;   // modo prueba: el servidor cobra/espera solo este importe
   $('#tot').textContent = pesos(monto); if($('#tot2')) $('#tot2').textContent = pesos(monto); if($('#tr-monto')) $('#tr-monto').textContent = pesos(monto);
-  document.querySelectorAll('.opt .m[data-b]').forEach(m => m.textContent = pesos((cup && +m.dataset.b === 170000 ? Math.round(170000 * 0.9) : +m.dataset.b) + LM));
+  document.querySelectorAll('.opt .m[data-b]').forEach(m => m.textContent = pesos((cup && +m.dataset.b === 185000 ? Math.round(185000 * 0.9) : +m.dataset.b) + LM));
   const L = nL > 0;
   $('#lentes-txt').innerHTML = cup ? 'Quiero sumar lentes de observación solar (ISO 12312-2) a <b>$15.000</b> el par.' : 'Quiero sumar los lentes de observación solar ISO 12312-2 a <b>$15.000</b> el par.';
-  $('#lentes-hint').textContent = cup ? 'Los lentes no tienen descuento: cada par cuesta $15.000, también con cupón de equipo. Elegí cuántos pares comprás.' : 'Los lentes tienen un costo adicional de $15.000 por par, sin descuento, para que estén en el kit. Elegí cuántos pares querés. Quien paga en cuotas abona los lentes junto con la 1ª cuota.';
+  $('#lentes-hint').textContent = cup ? 'Los lentes no tienen descuento: cada par cuesta $15.000, también con cupón de equipo. Elegí cuántos pares comprás.' : 'Los lentes tienen un costo adicional de $15.000 por par, sin descuento, para que estén en el kit. Elegí cuántos pares querés.';
   $('#d-cuota').textContent = L ? '2 cuotas, ambas hasta el 21/12: 1ª de ' + pesos(92500 + LM) + ' (incluye ' + nL + (nL === 1 ? ' par de lentes' : ' pares de lentes') + ') + 2ª de $92.500. Total ' + pesos(185000 + LM) + '. Con la 1ª cuota se congela el valor.' : '2 cuotas, ambas hasta el 21/12: 1ª de $92.500 + 2ª de $92.500. Total $185.000. Con la 1ª cuota se congela el valor.';
   revisar(); if(typeof evaluarPago === 'function') evaluarPago();
 }
