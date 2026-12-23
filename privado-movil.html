@@ -453,6 +453,7 @@
                 <option value="Eclipse">Eclipse</option>
                 <option value="Pileta">Pileta</option>
                 <option value="NAF">NAF</option>
+                <option value="Próximos 2027">Próximos 2027</option>
                 <option value="ninguna">Sin color</option>
               </select>
             </label>
@@ -1154,7 +1155,7 @@ class Component extends DCLogic {
       this.setState({ bMsg: 'Quitado de la lista.' }); this.bCargar();
     }).catch(() => this.setState({ bMsg: 'No se pudo quitar.' }));
   };
-  static BCOL = { Winter: '#60a5fa', Summer: '#fb923c', Eclipse: '#c084fc', Pileta: '#2dd4bf', NAF: '#f472b6' };
+  static BCOL = { Winter: '#60a5fa', Summer: '#fb923c', Eclipse: '#c084fc', Pileta: '#2dd4bf', NAF: '#f472b6', 'Próximos 2027': '#a3e635' };
   bFiltrados = () => {
     const s = this.state, q = (s.bQ || '').toLowerCase().trim();
     return (s.bList || []).filter(x => (s.bCat === 'Todas' || x.cat === s.bCat) && (s.bTag === 'Todos' || (x.etiquetas || []).indexOf(s.bTag) >= 0) && (!q || (x.titulo + ' ' + x.desc + ' ' + x.cat + ' ' + x.tipo + ' ' + (x.etiquetas || []).join(' ')).toLowerCase().indexOf(q) >= 0))
@@ -1187,7 +1188,7 @@ class Component extends DCLogic {
       bAbrirForm: () => this.setState({ bAbierto: true, bFMsg: '', bF: { cat: s.bCat !== 'Todas' && (s.bCats || []).indexOf(s.bCat) >= 0 ? s.bCat : 'Otros', titulo: '', desc: '', url: '', tag: '' } }), bCerrarForm: () => this.setState({ bAbierto: false, bFMsg: '' }),
       bPlanilla: () => { if (s.bPlanilla) window.open(s.bPlanilla, '_blank'); else this.setState({ bMsg: 'Apretá primero «Actualizar» para obtener el enlace de la planilla.' }); },
       ...Object.fromEntries(['cat', 'titulo', 'desc', 'url', 'tag'].flatMap(k => [['bf_' + k, s.bF ? s.bF[k] : ''], ['onBf_' + k, e => this.setState({ bF: Object.assign({}, this.state.bF, { [k]: e.target.value }) })]])),
-      bTagBtns: ['Todos', 'Winter', 'Summer', 'Eclipse', 'Pileta', 'NAF'].map(g => { const c = Component.BCOL[g] || '#a9c6d6', on = s.bTag === g; return { txt: (g === 'Todos' ? 'Todos' : g) + (g === 'Todos' ? '' : ' (' + (s.bList || []).filter(x => (x.etiquetas || []).indexOf(g) >= 0).length + ')'), on: () => this.setState({ bTag: g }), st: 'cursor:pointer;border-radius:999px;padding:6px 14px;font:800 13px Barlow,sans-serif;border:2px solid ' + c + ';' + (on ? 'background:' + c + ';color:#08202f;' : 'background:transparent;color:' + c + ';') }; }),
+      bTagBtns: ['Todos', 'Próximos 2027', 'Winter', 'Summer', 'Eclipse', 'Pileta', 'NAF'].map(g => { const c = Component.BCOL[g] || '#a9c6d6', on = s.bTag === g; return { txt: (g === 'Todos' ? 'Todos' : g) + (g === 'Todos' ? '' : ' (' + (s.bList || []).filter(x => (x.etiquetas || []).indexOf(g) >= 0).length + ')'), on: () => this.setState({ bTag: g }), st: 'cursor:pointer;border-radius:999px;padding:6px 14px;font:800 13px Barlow,sans-serif;border:2px solid ' + c + ';' + (on ? 'background:' + c + ';color:#08202f;' : 'background:transparent;color:' + c + ';') }; }),
       bCatBtns: ['Todas'].concat(s.bCats || []).map(c => ({ txt: c + ' (' + (c === 'Todas' ? (s.bList || []).length : (s.bList || []).filter(x => x.cat === c).length) + ')', on: () => this.setState({ bCat: c }), st: 'cursor:pointer;border-radius:999px;padding:7px 14px;font:700 13px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.bCat === c ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;') })),
       bItems: this.bFiltrados().map(x => ({ cardSt: 'background:#10303f;border:1px solid #16455f;border-left:6px solid ' + (Component.BCOL[(x.etiquetas || [])[0]] || '#475569') + ';border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;', tags: (x.etiquetas || []).map(g => ({ txt: g, st: 'font:800 11px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;background:' + (Component.BCOL[g] || '#475569') + ';color:#08202f;' })), id: x.id, titulo: x.titulo, desc: x.desc || '', cat: x.cat, tipo: x.tipo, fecha: x.fecha ? ' · ' + x.fecha.split('-').reverse().join('/') : '', url: x.url, icono: ({ 'Documento': '📄', 'Planilla': '📊', 'Formulario': '📝', 'PDF': '📕', 'Carpeta': '📁', 'Página': '🌐', 'Enlace': '🔗', 'Presentación': '🖼️', 'Archivo ZIP': '🗜️' })[x.tipo] || '📎', borrar: () => this.bBorrar(x) })),
       verSummer: s.seccion === 'summer', verEclipse: s.seccion === 'eclipse', verCupones: s.seccion === 'cupones', verCuponesBtn: () => this.setState({ seccion: 'cupones' }), stCupones: 'cursor:pointer;text-align:left;border-radius:10px;padding:10px 14px;font:800 14px Barlow,sans-serif;border:1px solid #c9a24d;' + (s.seccion === 'cupones' ? 'background:#c9a24d;color:#1b1405;' : 'background:transparent;color:#c9a24d;'),
