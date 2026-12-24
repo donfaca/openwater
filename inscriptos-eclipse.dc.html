@@ -234,6 +234,8 @@ class Component extends DCLogic {
       var sexo = sIdx>=0 ? (r[sIdx]||'') : '';
       var pago = pIdx>=0 ? String(r[pIdx]||'').trim() : '';
       var pagoNum = Number(pago.replace(/[^0-9.-]/g,''));
+      /* Pago verificado automáticamente (transferencia o Mercado Pago): el script deja en «Notas» «Estado de pago: Pagado · …» y «Monto: $…». */
+      var _nt = notIdx>=0 ? String(r[notIdx]||'') : '', _ver = /Estado de pago:\s*Pagado/i.test(_nt), _mm = _nt.match(/Monto:\s*\$?\s*(\d[\d.]*)/i), _mn = _mm ? parseInt(_mm[1].replace(/\./g,''),10) : 0;
       out.push({
         dorsal: out.length+1,
         lentesN: (function(){ var s=notIdx>=0?String(r[notIdx]||''):''; var m=s.match(/Cantidad de lentes:\s*(\d+)/i); if(m) return +m[1]; var mm=s.match(/Monto lentes:\s*\$?\s*([\d.]+)/i); var v=mm?parseInt(mm[1].replace(/\./g,''),10):0; return v>=15000?Math.round(v/15000):(/\[LENTES\]/i.test(s)?1:0); })(),
@@ -248,13 +250,15 @@ class Component extends DCLogic {
         distancia: '2.5 K',
         origen: oIdx>=0?(r[oIdx]||''):'',
         fecha: fIdx>=0?(r[fIdx]||''):'',
-        abonado: pago ? (isNaN(pagoNum)||pagoNum===0 ? pago : ('$'+pagoNum.toLocaleString('es-AR'))) : '—'
+        abonado: pago ? (isNaN(pagoNum)||pagoNum===0 ? pago : ('$'+pagoNum.toLocaleString('es-AR'))) : ((_ver && _mn) ? ('$'+_mn.toLocaleString('es-AR')) : '—'),
+        verificado: _ver
       });
     }
     this.applyPagos(out);
     this.setState({loading:false, error:false, rows:out, total:out.length});
   }
   faltaNum(r,o,len){
+    if(r.verificado) return 0;   /* pago verificado por el sistema: no debe nada (ya pagó lo que correspondía, con cupón o lentes incluidos) */
     if(r.faltaSheet!=null) return r.faltaSheet;
     var f=String(r.fecha||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/), t2=null;
     if(f){ var d=+f[1], m=+f[2], y=+f[3]; if(y<100) y+=2000; t2=y*10000+m*100+d; }
