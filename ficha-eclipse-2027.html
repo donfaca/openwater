@@ -10,7 +10,7 @@
 /* Siempre la última versión: al abrirse, la ficha le pide a la red (sin usar el caché) su propio archivo y compara la versión.
    Si el navegador había guardado una copia vieja, se recarga sola UNA vez con una dirección nueva (?v=…) que evita ese caché.
    Al publicar una versión nueva, cambiar FICHA_VERSION (esta línea) y listo. */
-var FICHA_VERSION = '2026-12-28-a';
+var FICHA_VERSION = '2026-12-28-b';
 (function(){
   try{
     var ctl = ('AbortController' in window) ? new AbortController() : null, tm = ctl ? setTimeout(function(){ ctl.abort(); }, 6000) : 0;
@@ -170,6 +170,25 @@ var FICHA_VERSION = '2026-12-28-a';
     </div>
     <div id="lentes-box" style="background:#FFF8F0;border:1px solid #F4A11B;border-radius:14px;padding:16px 18px;margin:0 0 16px;">
       <div style="font-family:'Archivo Narrow';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem;color:#7A1610;margin-bottom:6px;">Opcional · Lentes de eclipse</div>
+      <div style="text-align:center;margin:2px 0 14px;">
+        <svg viewBox="0 0 360 140" width="300" style="max-width:100%;height:auto;" role="img" aria-label="Lentes de observación solar de cartón con filtro certificado ISO 12312-2">
+          <defs>
+            <linearGradient id="lz-lente" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f3d"/><stop offset=".5" stop-color="#0a0710"/><stop offset="1" stop-color="#000"/></linearGradient>
+            <linearGradient id="lz-brillo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd58a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></linearGradient>
+            <linearGradient id="lz-carton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3240"/><stop offset="1" stop-color="#171a22"/></linearGradient>
+          </defs>
+          <ellipse cx="180" cy="128" rx="150" ry="7" fill="#000" opacity=".25"/>
+          <path d="M8,26 Q8,14 20,14 H340 Q352,14 352,26 V104 Q352,118 338,118 H224 Q206,118 199,98 Q191,80 180,80 Q169,80 161,98 Q154,118 136,118 H22 Q8,118 8,104Z" fill="url(#lz-carton)" stroke="#0b0d12" stroke-width="2"/>
+          <rect x="26" y="32" width="136" height="64" rx="22" fill="url(#lz-lente)" stroke="#05060a" stroke-width="3"/>
+          <rect x="198" y="32" width="136" height="64" rx="22" fill="url(#lz-lente)" stroke="#05060a" stroke-width="3"/>
+          <path d="M44,40 L96,40 L66,90 L44,90Z" fill="url(#lz-brillo)" opacity=".7"/>
+          <path d="M216,40 L268,40 L238,90 L216,90Z" fill="url(#lz-brillo)" opacity=".7"/>
+          <text x="94" y="110" text-anchor="middle" font-family="Archivo Narrow,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing=".8" fill="#F4A11B">ISO 12312-2</text>
+          <text x="266" y="110" text-anchor="middle" font-family="Archivo Narrow,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing=".8" fill="#F4A11B">OW ECLIPSE 2027</text>
+          <circle cx="180" cy="40" r="9" fill="none" stroke="#F4A11B" stroke-width="2"/><circle cx="180" cy="40" r="3.5" fill="#F4A11B"/>
+        </svg>
+        <div class="hint" style="margin:6px auto 0;max-width:460px;font-size:.8rem;line-height:1.35;">Lentes de observación solar con filtro certificado <b>ISO 12312-2</b>: los únicos adecuados para mirar el Sol durante el eclipse. Los anteojos de sol comunes no protegen. <i>(Imagen ilustrativa.)</i></div>
+      </div>
       <label class="chk" style="margin:0;"><input type="checkbox" id="lentes" name="Lentes de eclipse"><span id="lentes-txt">Quiero sumar los lentes de observación solar ISO 12312-2 a <b>$15.000</b> el par.</span></label>
       <div id="lentes-qty" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0 30px;font-family:'Archivo Narrow';font-weight:700;color:#1A0B08;">
         <span>¿Cuántos pares querés?</span>
