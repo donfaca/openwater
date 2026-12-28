@@ -64,6 +64,7 @@
   footer{background:#08202f;color:#a9c6d6;padding:28px 0;margin-top:40px;font-size:.9rem;}
   .req::after{content:' *';color:#c0271a;}
 </style>
+<script src="./ow-demo-editor.js"></script>
 </head>
 <body>
 
@@ -88,36 +89,36 @@
       <label class="f"><span class="req">Ciudad</span><input name="Ciudad" data-req></label>
       <label class="f"><span class="req">Email</span><input type="email" name="Email" data-req></label>
       <label class="f"><span class="req">WhatsApp</span><input name="Teléfono" placeholder="+54 9 ..." data-req></label>
-      <label class="f"><span class="req">Talle del poncho</span><select name="Talle" id="talle-sel" data-req><option value="">Elegir…</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option></select><small id="talle-nota" style="font-family:'Barlow',Arial,sans-serif;font-weight:500;letter-spacing:0;text-transform:none;font-size:.82rem;line-height:1.35;color:#12688f;">Los ponchos son limitados: podés elegir el talle que quieras hasta agotar stock. Una vez agotado, no hay más.</small><small id="talle-stock" style="font-family:'Barlow',Arial,sans-serif;font-weight:700;letter-spacing:0;text-transform:none;font-size:.86rem;line-height:1.35;color:#0b3d56;">Consultando stock…</small></label>
+      <label class="f"><span class="req">Talle del poncho</span><select name="Talle" data-req><option value="">Elegir…</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></label>
       <label class="f"><span class="req">Género</span><select name="Género" data-req><option value="">Elegir…</option><option>Mujer</option><option>Hombre</option></select></label>
     </div>
     <p class="hint" style="margin:10px 0 0;">La temperatura del agua está entre 22 y 25 °C, muy cómoda para nadar. No es necesario usar neopreno; si preferís usarlo, está permitido, pero no participa de la clasificación general ni de la Copa Challenger OW. En Summer Open Water se compite en cuero: no hay categoría Neopreno.</p>
-    <label class="f" style="margin-top:14px;background:#FFF4C2;border:2px solid #12688f;border-radius:12px;padding:12px 14px 14px;">Club o equipo<input name="Club o equipo" style="border-color:#12688f;"><span style="text-transform:none;font-weight:600;letter-spacing:normal;font-size:.82rem;color:#12688f;margin-top:4px;line-height:1.4;">¿No tenés club? Representanos: uníte al equipo de OW Río Negro y contá con asesoramiento técnico durante toda la competencia.</span></label>
     <div style="background:#EAF6FB;border:2px solid #12688f;border-radius:12px;padding:14px 16px;margin-top:14px;">
       <label class="chk" style="margin:0;"><input type="checkbox" name="Categoría adaptada"><span style="font-weight:700;color:#0a2438;">Nado en categoría adaptada</span></label>
       <p class="hint" style="margin:6px 0 0;font-weight:600;color:#12688f;">Marcar solo si el nadador o la nadadora tiene alguna discapacidad motriz o reducción sensorial.</p>
     </div>
+    <label class="f" style="margin-top:14px;background:#EAF6FB;border:2px solid #12688f;border-radius:12px;padding:12px 14px 14px;">Club o equipo<input name="Club o equipo" style="border-color:#12688f;"><span style="text-transform:none;font-weight:600;letter-spacing:normal;font-size:.82rem;color:#12688f;margin-top:4px;line-height:1.4;">¿No tenés club? Representanos: uníte al equipo de OW Río Negro y contá con asesoramiento técnico durante toda la competencia.</span></label>
   </section>
 
   <section class="card" id="s-prueba">
     <h2><span class="snum">2</span> Elegí tu prueba</h2>
-    <p class="hint" style="margin:-6px 0 14px;"><b>Tocá la prueba que vas a nadar.</b> Si elegís solo 5K o solo 10K, podés <b>sumar también el 2K Nocturno</b> (tocá las dos tarjetas, o tildá la casilla de abajo). Cada prueba tiene su propio valor y el QR de pago se genera por ese monto.</p>
+    <p class="hint" style="margin:-6px 0 14px;"><b>Tocá la prueba que vas a nadar.</b> Cada prueba tiene su propio valor y el QR de pago se genera por ese monto.</p>
     <div class="pay" id="pruebas">
-      <div class="opt on" data-prueba="5K+10K" data-contado="250000" data-cuota="125000" data-cuotas="2" data-kit="1">
+      <div class="opt on" data-prueba="5K+10K" data-contado="250000" data-cuota="85000" data-cuotas="3" data-kit="1">
         <div class="tag">Recomendado</div>
         <div class="t">Campeonato 5K + 10K</div>
         <div class="m">$250.000</div>
-        <div class="d">Sábado 5K + domingo 10K. Incluye kit full y el 2K Nocturno gratis. <span class="ow-fin">Financiado: 2 cuotas de $125.000, ambas hasta el 21/12.</span></div>
+        <div class="d">Sábado 5K + domingo 10K. Incluye kit full y el 2K Nocturno gratis. Financiado: 2 cuotas de $85.000 + 1 de $80.000.</div>
       </div>
-      <div class="opt" data-prueba="5K" data-contado="175000" data-cuota="87500" data-cuotas="2" data-kit="1">
+      <div class="opt" data-prueba="5K" data-contado="175000" data-cuota="60000" data-cuotas="3" data-kit="1">
         <div class="t">Solo 5K</div>
         <div class="m">$175.000</div>
-        <div class="d">Sábado 23 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas hasta el 21/12.</span></div>
+        <div class="d">Sábado 23 de enero. Financiado: 2 cuotas de $60.000 + 1 de $55.000.</div>
       </div>
-      <div class="opt" data-prueba="10K" data-contado="175000" data-cuota="87500" data-cuotas="2" data-kit="1">
+      <div class="opt" data-prueba="10K" data-contado="175000" data-cuota="60000" data-cuotas="3" data-kit="1">
         <div class="t">Solo 10K</div>
         <div class="m">$175.000</div>
-        <div class="d">Domingo 24 de enero. <span class="ow-fin">Financiado: 2 cuotas de $87.500, ambas hasta el 21/12.</span></div>
+        <div class="d">Domingo 24 de enero. Financiado: 2 cuotas de $60.000 + 1 de $55.000.</div>
       </div>
       <div class="opt" data-prueba="2K" data-contado="60000" data-cuota="0" data-cuotas="0" data-kit="0">
         <div class="t">Solo 2K Nocturno</div>
@@ -125,9 +126,6 @@
         <div class="d">Sábado 23 a las 21:00 · Swimming Fest + pizza libre. No incluye poncho ni financiación.</div>
       </div>
     </div>
-
-    <label class="chk" id="wrap-2k" style="display:none;margin-top:12px;"><input type="checkbox" id="mas2k"><span><b>Sumar el 2K Travel Night Fest (+$60.000).</b> Sábado 23 a las 21:00, Swimming Fest + pizza libre. Se puede combinar con tu 5K o tu 10K.</span></label>
-    <p class="hint" id="nota-2k" style="display:none;margin:12px 0 0;">✓ El 2K Nocturno ya está incluido en el Campeonato 5K + 10K.</p>
 
     <input type="hidden" name="Categoría de edad" id="cat">
 
@@ -150,7 +148,7 @@
 
     <div class="elegida" id="elegida"></div>
 
-    <label class="chk" id="wrap-sinkit"><input type="checkbox" id="sinkit" name="Nada sin kit"><span><b>Nadar sin kit del nadador: −$50.000.</b> Si no querés el kit (poncho, gorro, mochila de red), descontamos $50.000 de tu inscripción.</span></label>
+    <label class="chk" id="wrap-sinkit"><input type="checkbox" id="sinkit" name="Nada sin kit"><span><b>Nadar sin kit del nadador: −$30.000.</b> Si no querés el kit (poncho, gorro, mochila de red), descontamos $30.000 de tu inscripción.</span></label>
 
     <div class="pay" id="planes" style="margin-top:6px;">
       <div class="opt on" data-plan="contado">
@@ -161,32 +159,21 @@
       <div class="opt" data-plan="cuota" id="opt-cuota">
         <div class="t">Financiado · 1ª cuota</div>
         <div class="m" id="m-cuota">$45.000</div>
-        <div class="d" id="d-cuota">2 cuotas, ambas hasta el 21/12. Con la 1ª cuota se congela el valor.</div>
+        <div class="d" id="d-cuota">Cuotas mensuales desde el mes de inscripción. Con la 1ª cuota se congela el valor.</div>
       </div>
     </div>
 
-    <p class="hint" id="nota-cuotas" style="margin:0 0 14px;font-weight:700;"></p>
-    <p class="hint" id="nota-solo2k" style="display:none;margin:0 0 16px;font-weight:700;">Travesía nocturna 2K recreativa: pago único de $60.000, sin cuotas y sin cupones de descuento.</p>
-    <div id="desc-wrap" style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;align-items:stretch;">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;align-items:stretch;">
     <div id="cupon-box" style="flex:1 1 300px;min-width:0;background:#E9FBEF;border:2px solid #4ade80;border-radius:14px;padding:12px 14px;">
-      <div style="font-family:'Barlow Condensed';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:#14532d;margin-bottom:6px;">Cupón de equipo · 10% de descuento</div>
+      <div style="font-family:'Barlow Condensed';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:#14532d;margin-bottom:6px;">Cupón de equipo · valor por equipo</div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <input id="cupon" maxlength="6" placeholder="Código de 6 caracteres" autocomplete="off" style="flex:1 1 180px;min-width:0;padding:11px 12px;border:1px solid #86efac;border-radius:10px;font:700 1rem 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;">
         <button type="button" id="cupon-ok" class="btn" style="background:#16a34a;">Aplicar</button>
       </div>
       <div id="cupon-msg" style="font-size:.9rem;color:#14532d;margin-top:8px;"></div>
-      <p class="hint" style="margin:6px 0 0;font-size:.78rem;line-height:1.35;">10% de descuento sobre el valor del Campeonato 5K + 10K. Vale solo para grupos que nadan esa prueba. Pago total y sin cuotas. Cada nadador del grupo ingresa el cupón en su ficha. ¿No tenés cupón? Pedilo desde el botón verde de la página de inicio.</p>
+      <p class="hint" style="margin:6px 0 0;font-size:.78rem;line-height:1.35;">Vale solo para grupos que nadan Campeonato 5K + 10K. Pago total y sin cuotas. Cada nadador del grupo ingresa el cupón en su ficha. ¿No tenés cupón? Pedilo desde el botón verde de la página de inicio.</p>
     </div>
 
-    <div id="wcupon-box" style="flex:1 1 300px;min-width:0;background:#16256b;border:2px solid #3b5bdb;border-radius:14px;padding:12px 14px;">
-      <div style="font-family:'Barlow Condensed';font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:#c7d4ff;margin-bottom:6px;">Cupón Winter Open Water 2026 · 10% de descuento</div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <input id="wcupon" maxlength="6" placeholder="Código de 6 caracteres" autocomplete="off" style="flex:1 1 180px;min-width:0;padding:11px 12px;border:1px solid #6f8bf0;border-radius:10px;font:700 1rem 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;">
-        <button type="button" id="wcupon-ok" class="btn" style="background:#3b5bdb;">Aplicar</button>
-      </div>
-      <div id="wcupon-msg" style="font-size:.9rem;color:#fff;margin-top:8px;"></div>
-      <p class="hint" style="margin:6px 0 0;font-size:.78rem;line-height:1.35;color:#c7d4ff;">Descuento personal e individual: 10% sobre el valor de la prueba 5K o 10K (el 2K Nocturno no lleva descuento). Código de un solo uso que te enviamos por email. Pago contado y sin cuotas. No se acumula con el cupón de equipo.</p>
-    </div>
     </div>
     <div class="total">
       <div style="font-family:'Barlow Condensed';text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;font-weight:700;">A pagar ahora</div>
@@ -200,7 +187,7 @@
       <div style="font-family:'Bebas Neue';font-size:2.2rem;line-height:1;color:#0a2438;">OW.RIO</div>
       <div style="font-size:.95rem;color:#3c5a70;margin-top:6px;">Titular: <b>Lucas Nogues</b> · Banco Nación · Asociación Civil y Deportiva Open Water</div>
     </div>
-    <p class="hint" style="margin:0 0 12px;">Cargá el número de operación de la transferencia. Controlamos el pago internamente; tu inscripción queda confirmada al enviar la ficha.</p>
+    <p class="hint" style="margin:0 0 12px;">Cargá el número de operación de la transferencia. La inscripción queda pendiente de verificación hasta que la controlemos.</p>
     <div class="grid">
       <label class="f"><span class="req">Número de operación / comprobante</span><input id="oper" name="Número de operación" placeholder="Ej. 0012345678" data-req></label>
       <label class="f">Titular de la cuenta que transfiere<input name="Titular de la transferencia"></label>
@@ -210,7 +197,7 @@
 
   <section class="card">
     <h2><span class="snum">5</span> Declaración jurada</h2>
-    <label class="chk"><input type="checkbox" name="Acepta reglamento" data-req><span>Leí y acepto el <a href="reglamento-2027.html" target="_blank" rel="noopener">Reglamento Oficial Summer Open Water 2027</a> y el deslinde de responsabilidad, que firmaré en la acreditación.</span></label>
+    <label class="chk"><input type="checkbox" name="Acepta reglamento" data-req><span>Leí y acepto el <a href="reglamento-2027.dc.html" target="_blank" rel="noopener">Reglamento Oficial Summer Open Water 2027</a> y el deslinde de responsabilidad, que firmaré en la acreditación.</span></label>
     <label class="chk"><input type="checkbox" name="Aptitud física" data-req><span>Declaro estar en condiciones físicas para nadar la distancia elegida en aguas abiertas y contar con apto médico vigente.</span></label>
     <label class="chk"><input type="checkbox" name="Dispositivo de seguridad" data-req><span>Entiendo que la prueba se nada sobre el Río Negro, con corriente y condiciones naturales variables, y que debo respetar las indicaciones del dispositivo de seguridad.</span></label>
     <label class="chk"><input type="checkbox" name="Uso de imagen" data-req><span>Autorizo el uso de imágenes y videos del evento en los que aparezca, con fines de difusión.</span></label>
@@ -232,52 +219,32 @@
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
 
 const $ = (s) => document.querySelector(s);
-/* Pago en 2 cuotas: solo hasta el 21/12/2026 inclusive (hora de Argentina). Las dos cuotas se pagan hasta el 21/12. Desde el 22/12 todos los pagos son por el total. El Apps Script lo controla también. */
-const CUOTAS_HASTA = new Date('2026-12-22T00:00:00-03:00');
-const cuotasVigentes = () => new Date() < CUOTAS_HASTA;
 const pesos = (n) => '$' + n.toLocaleString('es-AR');
 
 let fin = 0;
-let prueba = '5K+10K', contado = 250000, cuota = 125000, cuotas = 2, conKit = true;
+let prueba = '5K+10K', contado = 250000, cuota = 85000, cuotas = 3, conKit = true;
 let plan = 'contado', monto = 250000;
 
-function descuento(){ return (conKit && $('#sinkit').checked) ? 50000 : 0; }
+function descuento(){ return (conKit && $('#sinkit').checked) ? 30000 : 0; }
 
 function marcarPlan(){
   document.querySelectorAll('#planes .opt').forEach(x => x.classList.toggle('on', x.dataset.plan === plan));
 }
 
 function recalcular(){
-  const solo2k = prueba === '2K';
-  if(solo2k){
-    /* 2K recreativo: pago único, sin cuotas ni descuentos → se ocultan los cupones y se descarta cualquiera aplicado */
-    cup = ''; cupClub = ''; wcup = '';
-    ['#cupon','#wcupon'].forEach(i => { $(i).value = ''; });
-    ['#cupon-msg','#wcupon-msg'].forEach(i => { $(i).textContent = ''; });
-    const sk = $('#sinkit'); if(sk) sk.checked = false;
-  }
-  $('#desc-wrap').style.display = solo2k ? 'none' : 'flex';
-  $('#nota-solo2k').style.display = solo2k ? '' : 'none';
   const wa = !!wcup, aplica = (!!cup && prueba === '5K+10K') || wa;
-  const extra2k = (prueba !== '5K+10K' && /\+2K$/.test(prueba)) ? PRECIO_2K : 0;   // el 2K sumado nunca lleva descuento
-  const c = aplica ? Math.round((contado - extra2k - descuento()) * 0.9) + extra2k : contado - descuento();   // cupón (Winter o de equipo): 10% de descuento, nunca más
-  if(cup) $('#cupon-msg').textContent = !wa && aplica ? '✓ Cupón aplicado: 10% de descuento, pago contado.' : 'El cupón solo vale para Campeonato 5K + 10K. Elegí esa prueba para usarlo.';
+  const c = wa ? Math.round((contado - descuento()) * 0.9) : (aplica ? 212500 - descuento() : contado - descuento());
+  if(cup) $('#cupon-msg').textContent = !wa && aplica ? '✓ Cupón aplicado: valor por equipo, pago contado.' : 'El cupón solo vale para Campeonato 5K + 10K. Elegí esa prueba para usarlo.';
   if(aplica && plan === 'cuota'){ plan = 'contado'; marcarPlan(); }
   $('#m-contado').textContent = pesos(c);
-  const financiable = cuotas > 0 && cuotasVigentes();
+  const financiable = cuotas > 0;
   $('#opt-cuota').style.display = (financiable && !aplica) ? '' : 'none';
   $('#wrap-sinkit').style.display = conKit ? '' : 'none';
   if(!financiable && plan === 'cuota'){ plan = 'contado'; marcarPlan(); }
-  const vig = cuotasVigentes();
-  document.querySelectorAll('.ow-fin').forEach(e => { e.hidden = !vig; });
-  $('#nota-cuotas').style.display = solo2k ? 'none' : '';
-  $('#nota-cuotas').textContent = vig ? 'Pago en 2 cuotas disponible hasta el 21 de diciembre de 2026 inclusive: la 1ª cuota se abona al inscribirte y la 2ª también debe pagarse hasta el 21/12. Desde el 22 de diciembre, la inscripción se abona por el total, sin cuotas.' : 'Desde el 22 de diciembre de 2026 la inscripción se abona por el total, sin cuotas.';
   if(financiable){
-    const totalF = fin ? fin - descuento() : c;
-    cuota = Math.ceil(totalF / cuotas);
-    const resto = totalF - cuota * (cuotas - 1);
+    const resto = (fin ? fin - descuento() : c) - cuota * (cuotas - 1);
     $('#m-cuota').textContent = pesos(cuota);
-    $('#d-cuota').textContent = cuotas + ' cuotas, ambas hasta el 21/12: 1ª de ' + pesos(cuota) + ' al inscribirte + 2ª de ' + pesos(resto) + '. Con la 1ª cuota se congela el valor.';
+    $('#d-cuota').textContent = cuotas + ' cuotas mensuales: ' + (cuotas - 1) + ' de ' + pesos(cuota) + ' + 1 de ' + pesos(resto) + '. Con la 1ª cuota se congela el valor.';
   }
   $('#elegida').innerHTML = 'Prueba elegida: <b>' + prueba + '</b> · <a href="#s-prueba">cambiar</a>';
   monto = plan === 'contado' ? c : cuota;
@@ -286,45 +253,17 @@ function recalcular(){
   revisar();
 }
 
-let base = {prueba:'5K+10K', contado:250000, cuota:125000, cuotas:2, fin:0, kit:true};
-const PRECIO_2K = 60000;
-function aplicarPrueba(){
-  const combinable = base.prueba === '5K' || base.prueba === '10K';
-  $('#wrap-2k').style.display = combinable ? '' : 'none';
-  $('#nota-2k').style.display = base.prueba === '5K+10K' ? '' : 'none';
-  if(!combinable) $('#mas2k').checked = false;
-  const con2k = combinable && $('#mas2k').checked;
-  prueba = con2k ? base.prueba + '+2K' : base.prueba;
-  contado = base.contado + (con2k ? PRECIO_2K : 0);
-  cuotas = base.cuotas;
-  cuota = Math.ceil(contado / (base.cuotas || 1));
-  fin = base.fin;
-  conKit = base.kit;
-  recalcular();
-  marcarTarjetas();
-}
-function marcarTarjetas(){
-  const combinable = base.prueba === '5K' || base.prueba === '10K';
-  document.querySelectorAll('#pruebas .opt').forEach(o => {
-    const p = o.dataset.prueba;
-    o.classList.toggle('on', p === '2K' ? (base.prueba === '2K' || (combinable && $('#mas2k').checked)) : p === base.prueba);
-  });
-}
-/* Se pueden combinar: 5K o 10K + 2K Nocturno. El Campeonato 5K+10K ya incluye el 2K. */
 document.querySelectorAll('#pruebas .opt').forEach(o => o.addEventListener('click', () => {
-  const p = o.dataset.prueba, combinable = base.prueba === '5K' || base.prueba === '10K', m2 = $('#mas2k');
-  if(p === '2K'){
-    if(combinable){ m2.checked = !m2.checked; aplicarPrueba(); }   // suma o quita el 2K al 5K / 10K elegido
-    else if(base.prueba === '5K+10K'){ $('#nota-2k').style.display = ''; }   // ya incluido en el Campeonato
-    return;
-  }
-  const quiere2k = base.prueba === '2K' || (combinable && m2.checked);   // venía con 2K: lo conserva al elegir 5K o 10K
-  base = {prueba:o.dataset.prueba, contado:+o.dataset.contado, cuota:+o.dataset.cuota, cuotas:+o.dataset.cuotas, fin:+o.dataset.fin || 0, kit:o.dataset.kit === '1'};
-  m2.checked = (p === '5K' || p === '10K') && quiere2k;
-  aplicarPrueba();
+  document.querySelectorAll('#pruebas .opt').forEach(x => x.classList.remove('on'));
+  o.classList.add('on');
+  prueba = o.dataset.prueba;
+  contado = +o.dataset.contado;
+  cuota = +o.dataset.cuota;
+  cuotas = +o.dataset.cuotas;
+  fin = +o.dataset.fin || 0;
+  conKit = o.dataset.kit === '1';
+  recalcular();
 }));
-$('#mas2k').addEventListener('change', aplicarPrueba);
-$('#nota-2k').style.display = '';
 
 document.querySelectorAll('#planes .opt').forEach(o => o.addEventListener('click', () => {
   plan = o.dataset.plan; marcarPlan(); recalcular();
@@ -342,25 +281,14 @@ $('#cupon-ok').addEventListener('click', () => {
   if(!club){ $('#cupon-msg').textContent = 'Primero completá «Club o equipo» (arriba), con el nombre del equipo que pidió el cupón.'; return; }
   $('#cupon-msg').textContent = 'Verificando…';
   pedir({accion:'validarCupon', evento:'summer', codigo:c, club:club}).then(r => {
-    if(r.ok && r.tipo === 'winter'){ cup = ''; $('#cupon-msg').textContent = 'Ese código es de Winter: ingresalo en el campo de cupón Winter.'; }
-    else if(r.ok){ cup = c; cupClub = club; wcup = ''; $('#wcupon-msg').textContent = ''; $('#cupon-msg').textContent = '✓ Cupón aplicado: 10% de descuento, pago contado.'; }
+    if(r.ok && r.tipo === 'winter'){ cup = ''; $('#cupon-msg').textContent = 'Ese cupón de Winter Open Water 2026 está vencido.'; }
+    else if(r.ok){ cup = c; cupClub = club; wcup = ''; $('#cupon-msg').textContent = '✓ Cupón aplicado: valor por equipo, pago contado.'; }
     else { cup = ''; $('#cupon-msg').textContent = r.error || 'Cupón inválido.'; }
     recal();
   }).catch(() => { $('#cupon-msg').textContent = 'No se pudo verificar. Probá de nuevo.'; });
 });
 
-let wcup = '';
-$('#wcupon').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''); });
-$('#wcupon-ok').addEventListener('click', () => {
-  const c = $('#wcupon').value.trim().toUpperCase();
-  if(c.length !== 6){ $('#wcupon-msg').textContent = 'El cupón tiene 6 letras y números.'; return; }
-  $('#wcupon-msg').textContent = 'Verificando…';
-  pedir({accion:'validarCupon', evento:'summer', codigo:c, club:''}).then(r => {
-    if(r.ok && r.tipo === 'winter'){ wcup = c; cup = ''; $('#cupon-msg').textContent = ''; $('#wcupon-msg').textContent = '✓ Cupón Winter aplicado: 10% de descuento, pago contado.'; }
-    else { wcup = ''; $('#wcupon-msg').textContent = r.ok ? 'Ese código es un cupón de equipo: ingresalo en el campo de cupón de equipo.' : (r.error || 'Cupón inválido.'); }
-    recal();
-  }).catch(() => { $('#wcupon-msg').textContent = 'No se pudo verificar. Probá de nuevo.'; });
-});
+let wcup = '';   /* los cupones de Winter Open Water 2026 vencieron: ya no se aceptan */
 
 /* Fechas en formato DD/MM/AAAA */
 document.querySelectorAll('.fecha').forEach(el => el.addEventListener('input', () => {
@@ -410,28 +338,6 @@ function pedir(cuerpo){
   return fetch(ENDPOINT, {method:'POST', body: JSON.stringify(cuerpo)}).then(r => r.json());
 }
 
-/* Stock de ponchos: muestra cuántos quedan de cada talle y bloquea los agotados. Si no se puede consultar, quedan los talles sin cantidad. */
-let stockT = 0;
-function stockPonchos(){
-  if(Date.now() - stockT < 15000) return; stockT = Date.now();
-  pedir({accion:'stockRemeras', evento:'summer'}).then(r => {
-    const ln = $('#talle-stock');
-    if(!r || !r.ok || !r.stock || r.evento !== 'summer'){ if(ln) ln.textContent = 'No pudimos consultar el stock en este momento.'; return; }
-    if(ln) ln.textContent = 'Stock disponible: ' + [...$('#talle-sel').options].filter(o => o.value && r.stock[o.value]).map(o => { const q = Math.max(0, r.stock[o.value].quedan); return o.value + ' ' + (q > 0 ? q : 'agotado'); }).join('  ·  ');
-    const sel = $('#talle-sel');
-    [...sel.options].forEach(o => {
-      const s = r.stock[o.value]; if(!s) return;
-      const q = Math.max(0, s.quedan);
-      o.textContent = o.value + (q > 0 ? ' · quedan ' + q : ' · agotado');
-      o.disabled = q <= 0;
-    });
-    if(sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = '';
-  }).catch(() => { const ln = $('#talle-stock'); if(ln) ln.textContent = 'No pudimos consultar el stock en este momento.'; });
-}
-stockPonchos();
-$('#talle-sel').addEventListener('focus', stockPonchos);
-$('#talle-sel').addEventListener('mousedown', stockPonchos);
-
 function nombrePlan(){
   return prueba + ' · ' + (plan === 'contado' ? 'contado' : '1ª de ' + cuotas + ' cuotas') + (descuento() ? ' · sin kit' : '') + ((cup && prueba === '5K+10K') ? ' · cupón equipo' : '') + (wcup ? ' · cupón Winter 10%' : '');
 }
@@ -460,7 +366,7 @@ $('#enviar').addEventListener('click', () => {
   pedir(Object.assign({accion:'ficha', evento:'summer'}, d)).then(r => {
     if(!r.ok){ if(r.error) alert(r.error); throw 0; }
     $('#ok').style.display = 'flex';
-    $('#ok').textContent = '✓ ¡Inscripción confirmada! Felicitaciones, te esperamos en la competencia. Te llega la confirmación por email.';
+    $('#ok').textContent = '✓ Inscripción registrada. Te llega la confirmación por email.';
     $('#enviar').textContent = 'Inscripción enviada'; $('#enviar').dataset.enviado = '1';
     $('#motivo').textContent = '';
   }).catch(() => {
@@ -470,14 +376,6 @@ $('#enviar').addEventListener('click', () => {
 });
 
 recalcular();
-/* ?prueba=2K (desde la home): deja tildada la opción elegida */
-try{
-  const qp = (new URLSearchParams(location.search).get('prueba')||'').toUpperCase();
-  if(qp){
-    const op = document.querySelector('#pruebas .opt[data-prueba="'+qp+'"]');
-    if(op){ const o = op; base = {prueba:o.dataset.prueba, contado:+o.dataset.contado, cuota:+o.dataset.cuota, cuotas:+o.dataset.cuotas, fin:+o.dataset.fin || 0, kit:o.dataset.kit === '1'}; $('#mas2k').checked = false; aplicarPrueba(); setTimeout(()=>{ try{ op.scrollIntoView({block:'center'}); }catch(e){} }, 150); }
-  }
-}catch(e){}
 </script>
 </body>
 </html>
