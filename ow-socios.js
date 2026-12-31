@@ -1,13 +1,14 @@
-/* Nada con OW · inscripción y pago de la cuota mensual (PAGO ÚNICO · 31/12/2026)
+/* Nada con OW · inscripción y pago de la cuota mensual (PAGO ÚNICO)
    Se monta solo en <div id="ow-socios"></div>.
-   Una sola opción: $45.000 por transferencia al alias PROFESDEPILETA + $40.000 en la secretaría del Club Sol de Mayo.
-   El Apps Script controla en Mercado Pago lo que entra al alias: la persona transfiere, toca «Verificar» y recién ahí puede enviar la ficha; la cuota queda acreditada sola.
-   Los $40.000 del club no pasan por el alias: los confirma la secretaría. */
+   Una sola opción: $45.000 por transferencia al alias PROFESDEPILETA + $40.000 por transferencia al alias soldemayo.1920 (Club Sol de Mayo).
+   Solo se piden nombre, apellido y teléfono. El Apps Script controla en Mercado Pago lo que entra a PROFESDEPILETA: la persona transfiere, toca «Verificar» y recién ahí
+   puede enviar la ficha; la cuota queda acreditada sola. La transferencia al club es otra cuenta: no se puede comprobar desde acá, la persona envía el comprobante a la secretaría. */
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxIaZeJVEvJ5pVyrxjSVmxo0oH5Be25zwl6ysPXzY9eNGm8g-TA8unT7LqdKIZWJJsKlg/exec';
   /* Valores solo para mostrar: el cobro real lo fija el Apps Script (SOCIO_CUOTA_ALIAS / SOCIO_CUOTA_CLUB) */
   var CUOTA = 45000, CLUB = 40000;
-  var TALLES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+  var CLUB_ALIAS = 'soldemayo.1920';
+  var CLUB_CONTACTO = '';   /* teléfono o mail de la secretaría del Club Sol de Mayo para el comprobante (opcional: si lo completás, se muestra) */
   var LS = 'ow-socio-pendiente';
 
   function plata(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
@@ -16,8 +17,8 @@
 
   function hoy() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 
-  /* meses que se pueden pagar: diciembre 2026, enero 2027 y febrero 2027. Mismo criterio que el Apps Script (SOCIO_MESES). */
-  var MESES_OK = [{clave: '2026-12', texto: 'Diciembre 2026'}, {clave: '2027-01', texto: 'Enero 2027'}, {clave: '2027-02', texto: 'Febrero 2027'}];
+  /* meses que se pueden pagar: desde enero 2027. Mismo criterio que el Apps Script (SOCIO_MESES). */
+  var MESES_OK = [{clave: '2027-01', texto: 'Enero 2027'}, {clave: '2027-02', texto: 'Febrero 2027'}];
   function mesInicial() { var h = hoy().slice(0, 7); for (var i = 0; i < MESES_OK.length; i++) if (MESES_OK[i].clave >= h) return MESES_OK[i].clave; return MESES_OK[MESES_OK.length - 1].clave; }
   function opcionesMes() { var ini = mesInicial(); return MESES_OK.map(function (x) { return '<option value="' + x.clave + '"' + (x.clave === ini ? ' selected' : '') + '>' + x.texto + '</option>'; }).join(''); }
   var ALIAS = 'PROFESDEPILETA';
@@ -90,121 +91,120 @@
     '.ows-falta.ok{color:#7ee0a4}' +
     '.ows-btn.off,.ows-btn:disabled.off{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}' +
     '.ows-cuota{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}' +
-    '.ows-cuota>div{padding:14px 16px;border-radius:14px;border:2px solid #1a5678;background:#08202f;text-transform:none;letter-spacing:0;color:#eaf3f8}' +
-    '.ows-cuota .a{border-color:#1BCCCE;background:rgba(27,204,206,.10)}.ows-cuota .c{border-color:#c9a24d;background:rgba(201,162,77,.10)}' +
-    '.ows-cuota em{display:block;font-style:normal;font-family:"Bebas Neue",sans-serif;font-size:15px;letter-spacing:3px;color:#c9a24d}' +
-    '.ows-cuota b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:46px;line-height:1.05;color:#fff;margin-top:2px}' +
-    '.ows-cuota small{display:block;font-size:13.5px;font-weight:500;line-height:1.45;color:#cfe4ee;margin-top:2px}' +
-    '.ows-cuota .mas{display:none}' +
+    '.ows-cuota>div{padding:14px 16px;border-radius:14px;border:2px solid;text-transform:none;letter-spacing:0}' +
+    '.ows-cuota .a{background:#fff3bf;border-color:#f2c230;color:#4a3b00}' +
+    '.ows-cuota .c{background:#d6effa;border-color:#7cc8ec;color:#06364b}' +
+    '.ows-cuota em{display:block;font-style:normal;font-family:"Bebas Neue",sans-serif;font-size:16px;letter-spacing:3px}' +
+    '.ows-cuota .a em{color:#8a6a00}.ows-cuota .c em{color:#0b6a93}' +
+    '.ows-cuota b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:50px;line-height:1.05;margin-top:2px}' +
+    '.ows-cuota .a b{color:#4a3b00}.ows-cuota .c b{color:#06364b}' +
+    '.ows-cuota small{display:block;font-size:14px;font-weight:600;line-height:1.45;margin-top:2px}' +
+    '.ows-cuota .al{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:10px;font-family:"Bebas Neue",sans-serif;font-size:24px;letter-spacing:2px;background:#fff}' +
+    '.ows-cuota .a .al{color:#4a3b00;border:2px solid #f2c230}.ows-cuota .c .al{color:#06364b;border:2px solid #7cc8ec}' +
+    '.ows-cuota .cp{display:block;margin-top:8px;border-radius:999px;padding:6px 14px;font:800 13px Barlow,Inter,sans-serif;cursor:pointer;background:transparent}' +
+    '.ows-cuota .a .cp{border:2px solid #8a6a00;color:#4a3b00}.ows-cuota .c .cp{border:2px solid #0b6a93;color:#06364b}' +
+    '.ows-tb.y{border-color:#f2c230;background:rgba(242,194,48,.10)}' +
+    '.ows-tb.c{border-color:#7cc8ec;background:rgba(124,200,236,.12)}' +
+    '.ows-tb.c .ows-tbtxt .tk{color:#9fdcf5}' +
+    '.ows-lista{margin-top:28px;padding-top:22px;border-top:1px solid #1a5678;text-transform:none;letter-spacing:0}' +
+    '.ows-lista .lk{font-family:"Bebas Neue",sans-serif;letter-spacing:4px;font-size:14px;color:#c9a24d}' +
+    '.ows-lista .lh{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;line-height:1;margin:2px 0 12px;color:#fff}' +
+    '.ows-lm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}' +
+    '.ows-lm button{background:#08202f;border:2px solid #1a5678;color:#eaf3f8;border-radius:999px;padding:7px 16px;font:800 14px Barlow,Inter,sans-serif;cursor:pointer}' +
+    '.ows-lm button.on{background:#1BCCCE;border-color:#1BCCCE;color:#04212e}' +
+    '.ows-lt{width:100%;border-collapse:collapse;font-size:15px}' +
+    '.ows-lt th{text-align:left;font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#8fd4f5;padding:6px 8px;border-bottom:2px solid #1a5678}' +
+    '.ows-lt td{padding:9px 8px;border-bottom:1px solid rgba(26,86,120,.6);color:#eaf3f8}' +
+    '.ows-lt td.m,.ows-lt th.m{text-align:right;white-space:nowrap}.ows-lt td.f{white-space:nowrap;color:#a9c6d6}.ows-lt td.n{font-weight:700}' +
+    '.ows-lt tfoot td{font-weight:800;color:#7ee0a4;border-bottom:0;padding-top:12px}' +
+    '.ows-cand summary{cursor:pointer;color:#8fd4f5;font-weight:700;font-size:14px}' +
+    '.ows-cr{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}.ows-cr input{flex:1 1 200px;padding:11px 14px;border-radius:10px;border:2px solid #1a5678;background:#08202f;color:#fff;font-size:16px;font-family:inherit}' +
+    '.ows-cr button{flex:0 0 auto;border:0;border-radius:999px;padding:11px 20px;background:#1BCCCE;color:#04212e;font-family:"Bebas Neue",sans-serif;font-size:20px;letter-spacing:1.5px;cursor:pointer}' +
+    '.ows-lerr{margin-top:8px;font-size:13.5px;font-weight:700;color:#ffd58a}.ows-lerr:empty{display:none}' +
+    '.ows-lvacio{font-size:14.5px;color:#a9c6d6;padding:6px 0}' +
+    '@media (max-width:640px){.ows-lt{font-size:13.5px}.ows-lt th,.ows-lt td{padding:8px 4px}}' +
     '.ows-nota{margin-top:8px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6}' +
     '.ows-chk:disabled.dni{opacity:.55;cursor:not-allowed}' +
-    '@media (max-width:640px){.ows-cuota{grid-template-columns:1fr}.ows-cuota b{font-size:40px}.ows{padding:20px 16px 22px;border-radius:16px}.ows-g{grid-template-columns:1fr}.ows-btn{font-size:24px}.ows-chk{flex:1 1 100%}.ows-chkcol{flex:1 1 100%}.ows-tbtxt .tm{font-size:46px}.ows-tbtxt .tk{font-size:17px}#ows-talles{flex-wrap:nowrap;gap:6px}#ows-talles label{flex:1 1 0;min-width:0}#ows-talles span{min-width:0;padding:11px 2px;font-size:15px}}';
+    '@media (max-width:640px){.ows-cuota{grid-template-columns:1fr}.ows-cuota b{font-size:44px}.ows{padding:20px 16px 22px;border-radius:16px}.ows-g{grid-template-columns:1fr}.ows-btn{font-size:24px}.ows-chk{flex:1 1 100%}.ows-chkcol{flex:1 1 100%}.ows-tbtxt .tm{font-size:46px}.ows-tbtxt .tk{font-size:17px}}';
 
   function montar(host) {
     if (host.getAttribute('data-ows')) return;
     host.setAttribute('data-ows', '1');
     if (!document.getElementById('ows-css')) { var st = document.createElement('style'); st.id = 'ows-css'; st.textContent = CSS; document.head.appendChild(st); }
 
-    var talles = TALLES.map(function (t) { return '<label><input type="radio" name="ows-talle" value="' + t + '"><span>' + t + '</span></label>'; }).join('');
+    var contacto = CLUB_CONTACTO ? ' (' + esc(CLUB_CONTACTO) + ')' : '';
     host.innerHTML =
       '<div class="ows" id="ows-box">' +
       '<form id="ows-form" novalidate>' +
       '<div class="ows-k">NADA CON OW</div><h3 class="ows-h">INSCRIPCIÓN Y PAGO DE LA CUOTA</h3>' +
-      '<p class="ows-sub">Completá tu ficha, transferí la cuota al alias y tocá «Verificar»: revisamos en Mercado Pago que haya llegado y tu cuota queda acreditada sola. Si ya sos socio, completá tus datos igual: te reconocemos por el DNI y pagás el mes que elijas.</p>' +
-      '<div class="ows-i0"><p>Pensado para nuestros nadadores y para la gente de Viedma que nos conoce y se quiere sumar.</p>' +
-      '<div class="ows-i1"><span class="ic">🌊</span><span>Llená la ficha para nadar asegurado por OW en las salidas al río.</span></div>' +
-      '<div class="ows-i2"><span class="ic p">+</span><span>La primera cuota incluye la <b>remera oficial</b> de Open Water Río Negro. Además, los socios tienen descuentos en las competencias de Open Water.</span></div></div>' +
+      '<p class="ows-sub">Pagás la cuota con dos transferencias. Completá tus datos, transferí al alias de Profe de Pileta y tocá «Verificar»: revisamos en Mercado Pago que haya llegado, tu cuota queda cargada sola en el mes que elegiste y le avisamos por email a la organización. La transferencia al Club Sol de Mayo la hacés aparte, con el comprobante a la secretaría del club.</p>' +
+      '<div class="ows-i0"><p>Pensado para nuestros nadadores y para la gente de Viedma que nos conoce y se quiere sumar.</p></div>' +
       '<div class="ows-g">' +
-      '<div class="ows-f full">La cuota mensual tiene dos partes<div class="ows-cuota">' +
-      '<div class="a"><em>1 · POR TRANSFERENCIA</em><b>' + plata(CUOTA) + '</b><small>al alias <strong>' + ALIAS + '</strong>. Es lo que verificamos acá, en Mercado Pago.</small></div>' +
-      '<div class="c"><em>2 · EN EL CLUB</em><b>' + plata(CLUB) + '</b><small>se abonan en la secretaría del <strong>Club Sol de Mayo</strong>. No pasan por el alias.</small></div>' +
+      '<div class="ows-f full">La cuota mensual tiene dos transferencias<div class="ows-cuota">' +
+      '<div class="a"><em>1 · PROFE DE PILETA</em><b>' + plata(CUOTA) + '</b><small>Alias de Mercado Pago:</small><span class="al">' + ALIAS + '</span><button type="button" class="cp" data-alias="' + ALIAS + '">Copiar alias</button></div>' +
+      '<div class="c"><em>2 · CLUB SOL DE MAYO</em><b>' + plata(CLUB) + '</b><small>Alias:</small><span class="al">' + CLUB_ALIAS + '</span><button type="button" class="cp" data-alias="' + CLUB_ALIAS + '">Copiar alias</button></div>' +
       '</div></div>' +
       '<label class="ows-f full">Mes que vas a pagar<select id="ows-mes">' + opcionesMes() + '</select></label>' +
-      '<div class="ows-f full" style="text-transform:none;letter-spacing:0;font-weight:700;color:#eaf3f8;font-size:15px;margin-top:6px;"><span>Completá tu ficha:</span><span style="display:block;font-weight:500;font-size:13px;line-height:1.45;color:#a9c6d6;margin-top:3px">Estos datos se piden exclusivamente para la cobertura del seguro de Open Water.</span></div>' +
+      '<div class="ows-f full" style="text-transform:none;letter-spacing:0;font-weight:700;color:#eaf3f8;font-size:15px;margin-top:6px;"><span>Tus datos:</span></div>' +
       '<label class="ows-f">Nombre<input type="text" id="ows-nom" autocomplete="given-name" maxlength="60" placeholder="Tu nombre"></label>' +
       '<label class="ows-f">Apellido<input type="text" id="ows-ape" autocomplete="family-name" maxlength="60" placeholder="Tu apellido"></label>' +
-      '<label class="ows-f">DNI<input type="text" id="ows-dni" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="Solo números"></label>' +
-      '<label class="ows-f">CUIL<input type="text" id="ows-cuil" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="11 números (con o sin guiones)"></label>' +
-      '<label class="ows-f">Fecha de nacimiento<input type="date" id="ows-nac" min="1920-01-01" max="' + hoy() + '"><span class="ows-edad" id="ows-edad"></span></label>' +
-      '<label class="ows-f">WhatsApp<input type="tel" id="ows-wa" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 2920 123456 (sin 0 ni 15)"></label>' +
-      '<label class="ows-f full">Email<input type="email" id="ows-mail" autocomplete="email" maxlength="120" placeholder="tucorreo@gmail.com"></label>' +
-      '<div class="ows-f full" id="ows-talle-box">Talle de remera <span style="text-transform:none;letter-spacing:0;font-weight:500;color:#a9c6d6;">(obligatorio · regalo en la primera cuota)</span><div class="ows-ch" id="ows-talles">' + talles + '</div></div>' +
-      '<div class="ows-f full ows-tb" id="ows-tbox"><div class="ows-tbrow">' +
-      '<div class="ows-tbtxt"><span class="tk">TRANSFERÍ AL ALIAS <b>' + ALIAS + '</b> LA SUMA DE:</span><span class="tm">' + plata(CUOTA) + '</span><span class="ts">Son solo los ' + plata(CUOTA) + ' del alias. Los ' + plata(CLUB) + ' del club se pagan aparte, en la secretaría.</span><button type="button" class="ows-cpy" id="ows-copiar">Copiar alias</button></div>' +
+      '<label class="ows-f full">Teléfono (WhatsApp)<input type="tel" id="ows-wa" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="Ej: 2920 123456 (sin 0 ni 15)"></label>' +
+      '<div class="ows-f full ows-tb y" id="ows-tbox"><div class="ows-tbrow">' +
+      '<div class="ows-tbtxt"><span class="tk">1 · TRANSFERÍ AL ALIAS <b>' + ALIAS + '</b> LA SUMA DE:</span><span class="tm">' + plata(CUOTA) + '</span><span class="ts">Es lo que verificamos acá, en Mercado Pago.</span><button type="button" class="ows-cpy" id="ows-copiar" data-alias="' + ALIAS + '">Copiar alias</button></div>' +
       '<div class="ows-chkcol"><label class="ows-vp">Nombre y apellido de quien transfiere<input type="text" id="ows-pag" autocomplete="off" placeholder="Ej.: Ana Pérez"><small>Tal como figura en Mercado Pago. Si transfiere otra persona, escribí el nombre de esa persona.</small></label>' +
-      '<button type="button" class="ows-chk" id="ows-chk" aria-pressed="false"><span class="bx" id="ows-chkbx"></span><span id="ows-chktx">Verificar mi transferencia</span></button><div class="ows-vmsg" id="ows-vmsg" role="status"></div>' +
-      '<button type="button" class="ows-chk" id="ows-chk2" aria-pressed="false"><span class="bx" id="ows-chk2bx"></span><span id="ows-chk2tx">Ya pagué al club SDM<small>' + plata(CLUB) + ' en la secretaría (opcional: podés hacerlo después)</small></span></button></div>' +
+      '<button type="button" class="ows-chk" id="ows-chk" aria-pressed="false"><span class="bx" id="ows-chkbx"></span><span id="ows-chktx">Verificar mi transferencia</span></button><div class="ows-vmsg" id="ows-vmsg" role="status"></div></div>' +
       '</div></div>' +
-      '<div class="ows-f full ows-ft"><label class="ows-ter"><input type="checkbox" id="ows-ter"><span>Acepto los términos del programa de socios de Open Water Río Negro.</span></label>' +
-      '<details><summary>Ver términos</summary><ul>' +
-      '<li>Cuota mensual: ' + plata(CUOTA) + ' por transferencia al alias ' + ALIAS + ' + ' + plata(CLUB) + ' que se abonan en la secretaría del Club Sol de Mayo.</li>' +
-      '<li>Lo que transferís al alias se verifica automáticamente en Mercado Pago. Los ' + plata(CLUB) + ' del club los confirma la secretaría.</li>' +
-      '<li>Tu inscripción incluye planificación del entrenamiento, seguro del nadador ante accidentes (Mercantil Andina) y seguimiento técnico.</li>' +
-      '<li>La primera cuota incluye la remera oficial y los socios tienen descuentos en las competencias de Open Water.</li>' +
-      '<li>Todos los meses vas a recibir un recordatorio por email y por WhatsApp con el link para abonar la cuota.</li>' +
-      '<li>Los datos de esta ficha se usan solo para gestionar tu membresía, el seguro y la comunicación con los socios.</li>' +
-      '</ul></details></div>' +
+      '<div class="ows-f full ows-tb c" id="ows-cbox"><div class="ows-tbrow">' +
+      '<div class="ows-tbtxt"><span class="tk">2 · TRANSFERÍ AL ALIAS <b>' + CLUB_ALIAS + '</b> LA SUMA DE:</span><span class="tm">' + plata(CLUB) + '</span><span class="ts" style="color:#9fdcf5">Club Sol de Mayo. Hacé esta transferencia por tu cuenta y enviá el comprobante a la secretaría del club' + contacto + '.</span><button type="button" class="ows-cpy" data-alias="' + CLUB_ALIAS + '">Copiar alias</button></div>' +
+      '</div></div>' +
       '</div>' +
       '<div id="ows-out"></div>' +
       '<button type="submit" class="ows-btn off" id="ows-go" disabled>INSCRIBIRME</button>' +
       '<div class="ows-falta" id="ows-falta"></div>' +
       '</form>' +
       '<div id="ows-pan" style="display:none"></div>' +
+      '<div class="ows-lista" id="ows-lista"></div>' +
       '</div>';
 
     var $ = function (s) { return host.querySelector(s); };
     var form = $('#ows-form'), out = $('#ows-out'), go = $('#ows-go'), falta = $('#ows-falta'), pan = $('#ows-pan'), chk = $('#ows-chk');
-    var tok = 0, transf = false, transf2 = false, enviando = false, vid = '', verificando = false, vDni = '', vMes = '', reintento = null;
+    var tok = 0, transf = false, enviando = false, vid = '', verificando = false, vKey = '', reintento = null, pagEditado = false;
 
     function val(id) { return $(id).value.replace(/\s+/g, ' ').trim(); }
-    function radio(n) { var r = host.querySelector('input[name=' + n + ']:checked'); return r ? r.value : ''; }
-    function dniOk() { return val('#ows-dni').replace(/\D/g, '').length >= 6; }
-    function edadDe(iso) {
-      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return -1;
-      var h = new Date(), e = h.getFullYear() - Number(m[1]);
-      if (h.getMonth() + 1 < Number(m[2]) || (h.getMonth() + 1 === Number(m[2]) && h.getDate() < Number(m[3]))) e--;
-      return e;
-    }
-    function soltar(msg) {   /* cambió algo que ata la verificación (DNI o mes): hay que volver a verificar */
+    function datosOk() { return val('#ows-nom').length >= 2 && val('#ows-ape').length >= 2 && val('#ows-wa').replace(/\D/g, '').length >= 8; }
+    function clave() { return [val('#ows-nom').toLowerCase(), val('#ows-ape').toLowerCase(), val('#ows-wa').replace(/\D/g, ''), $('#ows-mes').value].join('|'); }
+    function soltar(msg) {   /* cambió algo que ata la verificación (nombre, teléfono o mes): hay que volver a verificar */
       if (reintento) { clearTimeout(reintento); reintento = null; }
-      transf = false; vid = ''; vDni = ''; vMes = ''; verificando = false;
+      transf = false; vid = ''; vKey = ''; verificando = false;
       var vm = $('#ows-vmsg'); vm.className = 'ows-vmsg'; vm.textContent = msg || '';
     }
 
     function refrescar() {
-      if (transf && (vDni !== val('#ows-dni').replace(/\D/g, '') || vMes !== $('#ows-mes').value)) soltar('Cambiaste el DNI o el mes: volvé a verificar la transferencia.');
-      $('#ows-chktx').innerHTML = transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : 'Verificar mi transferencia<small>' + (dniOk() ? 'tocá cuando ya hayas transferido' : 'primero completá tu DNI') + '</small>');
+      if (!pagEditado && !transf && !verificando) $('#ows-pag').value = (val('#ows-nom') + ' ' + val('#ows-ape')).trim();
+      if (transf && vKey !== clave()) soltar('Cambiaste tus datos o el mes: volvé a verificar la transferencia.');
+      $('#ows-chktx').innerHTML = transf ? 'Pago verificado en Mercado Pago' : (verificando ? 'Verificando…' : 'Verificar mi transferencia<small>' + (datosOk() ? 'tocá cuando ya hayas transferido' : 'primero completá tus datos') + '</small>');
       chk.disabled = verificando || transf; $('#ows-pag').disabled = transf || verificando;
-      chk.className = 'ows-chk' + (transf ? ' on' : '') + (!dniOk() && !transf ? ' dni' : ''); chk.setAttribute('aria-pressed', transf ? 'true' : 'false'); $('#ows-chkbx').textContent = transf ? '✔' : '';
-      var c2 = $('#ows-chk2'); c2.className = 'ows-chk' + (transf2 ? ' on' : ''); c2.setAttribute('aria-pressed', transf2 ? 'true' : 'false'); $('#ows-chk2bx').textContent = transf2 ? '✔' : '';
+      chk.className = 'ows-chk' + (transf ? ' on' : '') + (!datosOk() && !transf ? ' dni' : ''); chk.setAttribute('aria-pressed', transf ? 'true' : 'false'); $('#ows-chkbx').textContent = transf ? '✔' : '';
       var fl = faltante();
       go.disabled = !!fl || enviando; go.className = 'ows-btn' + (fl ? ' off' : '');
       falta.className = 'ows-falta' + (fl ? '' : ' ok');
       falta.textContent = fl ? '👆 Para activar «Inscribirme»: ' + fl : '✔ Todo listo: apretá «Inscribirme».';
-      var e = edadDe($('#ows-nac').value);
-      $('#ows-edad').textContent = (e >= 0 && e < 110) ? 'Edad: ' + e + ' años' : '';
     }
     function faltante() {
       if (val('#ows-nom').length < 2) return 'escribí tu nombre.';
       if (val('#ows-ape').length < 2) return 'escribí tu apellido.';
-      if (val('#ows-dni').replace(/\D/g, '').length < 6) return 'revisá el DNI (solo números).';
-      if (val('#ows-cuil').replace(/\D/g, '').length !== 11) return 'revisá el CUIL: tiene 11 números.';
-      var n = $('#ows-nac').value;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(n) || n > hoy() || n < '1920-01-01') return 'completá la fecha de nacimiento.';
-      if (val('#ows-wa').replace(/\D/g, '').length < 8) return 'revisá el WhatsApp: con característica, sin 0 ni 15.';
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('#ows-mail'))) return 'revisá el email.';
-      if (!radio('ows-talle')) return 'elegí el talle de remera.';
+      if (val('#ows-wa').replace(/\D/g, '').length < 8) return 'revisá el teléfono: con característica, sin 0 ni 15.';
       if (!transf) return 'transferí ' + plata(CUOTA) + ' al alias ' + ALIAS + ', escribí quién transfiere y tocá «Verificar mi transferencia»: revisamos en Mercado Pago que haya llegado.';
-      if (!$('#ows-ter').checked) return 'aceptá los términos.';
       return null;
     }
-    form.addEventListener('input', refrescar); form.addEventListener('change', refrescar);
+    form.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'ows-pag') pagEditado = true; refrescar(); });
+    form.addEventListener('change', refrescar);
 
     function intentarVerificar(n) {
-      var vm = $('#ows-vmsg'), dni = val('#ows-dni').replace(/\D/g, ''), mes = $('#ows-mes').value, pg = val('#ows-pag'), mi = tok;
-      post({accion: 'verificarPagoSocio', dni: dni, mes: mes, pagador: pg}).then(function (j) {
+      var vm = $('#ows-vmsg'), pg = val('#ows-pag'), mi = tok, k = clave();
+      post({accion: 'verificarPagoSocio', nombre: val('#ows-nom'), apellido: val('#ows-ape'), whatsapp: val('#ows-wa'), mes: $('#ows-mes').value, pagador: pg}).then(function (j) {
         if (mi !== tok || !verificando) return;
-        if (j && j.ok) { verificando = false; transf = true; vid = j.vid || ''; vDni = dni; vMes = mes; vm.className = 'ows-vmsg ok'; vm.textContent = '✔ Encontramos tu transferencia de ' + plata(CUOTA) + (j.sinNombre ? ' (el banco no informó quién la hizo: la organización la controla a mano)' : '') + '. Aceptá los términos y tocá «Inscribirme».'; refrescar(); return; }
+        if (j && j.ok) { verificando = false; transf = true; vid = j.vid || ''; vKey = k; vm.className = 'ows-vmsg ok'; vm.textContent = '✔ Encontramos tu transferencia de ' + plata(CUOTA) + (j.sinNombre ? ' (el banco no informó quién la hizo: la organización la controla a mano)' : '') + '. Tocá «Inscribirme».'; refrescar(); return; }
         if (j && j.buscando && n < 3) { vm.className = 'ows-vmsg'; vm.textContent = 'Todavía no aparece en Mercado Pago. Sigo buscando…'; reintento = setTimeout(function () { reintento = null; intentarVerificar(n + 1); }, 9000); return; }
         verificando = false; vm.className = 'ows-vmsg'; vm.textContent = (j && j.error) || 'No pudimos verificar el pago. Probá de nuevo en un momento.'; refrescar();
       }).catch(function () { verificando = false; vm.className = 'ows-vmsg'; vm.textContent = 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'; refrescar(); });
@@ -212,39 +212,72 @@
     chk.addEventListener('click', function () {
       if (transf || verificando) return;
       var vm = $('#ows-vmsg'), pg = val('#ows-pag');
-      if (!dniOk()) { vm.className = 'ows-vmsg'; vm.textContent = 'Completá primero tu DNI (arriba, en la ficha).'; $('#ows-dni').focus(); return; }
+      if (!datosOk()) { vm.className = 'ows-vmsg'; vm.textContent = 'Completá primero tu nombre, apellido y teléfono.'; return; }
       if (pg.split(' ').filter(function (x) { return x.length >= 2; }).length < 2) { vm.className = 'ows-vmsg'; vm.textContent = 'Escribí nombre y apellido de quien hizo la transferencia.'; $('#ows-pag').focus(); return; }
       verificando = true; vm.className = 'ows-vmsg'; vm.textContent = 'Buscando tu transferencia en Mercado Pago…'; refrescar();
       intentarVerificar(0);
     });
-    $('#ows-chk2').addEventListener('click', function () { transf2 = !transf2; refrescar(); });
-    $('#ows-copiar').addEventListener('click', function () {
-      var b = this, ok = function () { b.textContent = '¡Alias copiado!'; setTimeout(function () { b.textContent = 'Copiar alias'; }, 2200); };
-      function sel() { try { var t = document.createElement('textarea'); t.value = ALIAS; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); ok(); } catch (e) { b.textContent = 'Alias: ' + ALIAS; } }
-      try { navigator.clipboard.writeText(ALIAS).then(ok, sel); } catch (e) { sel(); }
+    [].forEach.call(host.querySelectorAll('[data-alias]'), function (b) {
+      b.addEventListener('click', function () {
+        var al = b.getAttribute('data-alias'), orig = b.textContent, ok = function () { b.textContent = '¡Alias copiado!'; setTimeout(function () { b.textContent = orig === '¡Alias copiado!' ? 'Copiar alias' : orig; }, 2200); };
+        function sel() { try { var t = document.createElement('textarea'); t.value = al; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); ok(); } catch (e) { b.textContent = 'Alias: ' + al; } }
+        try { navigator.clipboard.writeText(al).then(ok, sel); } catch (e) { sel(); }
+      });
     });
     refrescar();
+
+    /* ---- lista pública de quienes ya pagaron (nombre, fecha y monto) ---- */
+    var listaDatos = null, listaMes = '', listaClave = '';   /* la lista es solo para la organización: el código se valida en el servidor y no se guarda en ningún lado */
+    function pintarCandado(msg) {
+      var el = $('#ows-lista'); if (!el) return;
+      el.innerHTML = '<details class="ows-cand"><summary>🔒 Lista de pagos (solo organización)</summary><div class="ows-cr"><input type="password" id="ows-lcod" inputmode="numeric" autocomplete="off" placeholder="Código de la organización"><button type="button" id="ows-lver">VER LISTA</button></div><div class="ows-lerr" id="ows-lerr">' + esc(msg || '') + '</div></details>';
+      if (msg) el.querySelector('details').open = true;
+      var ir = function () { var c = ($('#ows-lcod').value || '').trim(); if (!c) return; $('#ows-lerr').textContent = 'Verificando…'; listaClave = c; cargarLista(true); };
+      $('#ows-lver').addEventListener('click', ir);
+      $('#ows-lcod').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); ir(); } });
+    }
+    function pintarLista() {
+      var el = $('#ows-lista'); if (!el) return;
+      if (!listaDatos) { pintarCandado(''); return; }
+      var ms = listaDatos.meses || [], pg = listaDatos.pagos || [];
+      if (!listaMes) { var sel = $('#ows-mes') ? $('#ows-mes').value : ''; listaMes = sel || (ms[0] && ms[0].clave) || ''; }
+      var chips = ms.map(function (m) { var n = pg.filter(function (x) { return x.mesClave === m.clave; }).length; return '<button type="button" data-m="' + esc(m.clave) + '" class="' + (m.clave === listaMes ? 'on' : '') + '">' + esc(m.texto) + ' · ' + n + '</button>'; }).join('');
+      var fil = pg.filter(function (x) { return x.mesClave === listaMes; }), tot = 0; fil.forEach(function (x) { tot += x.monto; });
+      var mt = ''; ms.forEach(function (m) { if (m.clave === listaMes) mt = m.texto; });
+      el.innerHTML = '<div class="lk">NADA CON OW</div><h4 class="lh">YA PAGARON LA CUOTA</h4><div class="ows-lm">' + chips + '</div>' +
+        (fil.length ? '<table class="ows-lt"><thead><tr><th>Nombre</th><th>Fecha de pago</th><th class="m">Monto</th></tr></thead><tbody>' +
+          fil.map(function (x) { return '<tr><td class="n">' + esc(x.nombre) + '</td><td class="f">' + esc(x.fecha) + '</td><td class="m">' + plata(x.monto) + '</td></tr>'; }).join('') +
+          '</tbody><tfoot><tr><td colspan="2">' + fil.length + (fil.length === 1 ? ' persona' : ' personas') + ' · ' + esc(mt) + '</td><td class="m">' + plata(tot) + '</td></tr></tfoot></table>' :
+          '<div class="ows-lvacio">Todavía no hay pagos de ' + esc(mt) + '. ¡Sé el primero!</div>');
+      [].forEach.call(el.querySelectorAll('.ows-lm button'), function (b) { b.addEventListener('click', function () { listaMes = b.getAttribute('data-m'); pintarLista(); }); });
+    }
+    function cargarLista(manual) {
+      if (!listaClave) { pintarCandado(''); return; }
+      post({accion: 'sociosPagaron', clave: listaClave}).then(function (j) {
+        if (j && j.ok) { listaDatos = j; pintarLista(); }
+        else { listaDatos = null; listaClave = ''; pintarCandado(manual ? ((j && j.error) || 'No se pudo abrir la lista.') : ''); }
+      }).catch(function () { if (manual) pintarCandado('No hay conexión con el servidor. Probá de nuevo.'); });
+    }
+    cargarLista();
 
     function post(cuerpo) { return fetch(ENDPOINT, {method: 'POST', body: JSON.stringify(cuerpo)}).then(function (r) { return r.json(); }); }
     function error(msg) { out.innerHTML = '<div class="ows-err">' + esc(msg) + '</div>'; }
     function final(html) { tok++; form.style.display = 'none'; pan.style.display = 'block'; pan.innerHTML = html; }
 
     function ya(p) {
-      final('<div class="ows-ok"><div class="big">¡YA SOS SOCIO OPEN WATER!</div>' +
-        '<p>Tu cuota de <b>' + esc(p.mes) + '</b> ya está acreditada' + (p.nSocio ? ' (N° ' + esc(p.nSocio) + ')' : '') + '.</p></div>');
+      final('<div class="ows-ok"><div class="big">¡TU CUOTA YA ESTÁ ACREDITADA!</div>' +
+        '<p>Tu cuota de <b>' + esc(p.mes) + '</b> ya figura acreditada' + (p.nSocio ? ' (N° ' + esc(p.nSocio) + ')' : '') + '.</p></div>');
     }
     function volver() {
       tok++; pan.innerHTML = ''; pan.style.display = 'none'; form.style.display = '';
       try { form.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
     }
     function pantallaListo(p) {
-      var wa = (p.tel && p.tel.length ? p.tel : ['+54 9 2920 650486', '+54 9 2920 352579']).join(' o ');
       final('<div class="ows-ok"><div class="big">' + (p.ver ? '¡PAGO VERIFICADO!' : '¡INSCRIPCIÓN ENVIADA!') + '</div>' +
-        '<p>Gracias, <b>' + esc(p.nombre.split(' ')[0]) + '</b>. Tu ficha quedó guardada en la planilla de socios.</p>' +
-        '<p>Cuota de <b>' + esc(p.mes) + '</b> · <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
-        '<p>Te faltan los <b>' + plata(CLUB) + '</b> que se abonan en la secretaría del <b>Club Sol de Mayo</b>.' + (p.pagoClub ? ' Anotamos que ya pagaste en el club: la secretaría lo confirma.' : '') + '</p>' +
-        (p.remera ? '<p>Tu primera cuota incluye la <b>remera oficial</b>' + (p.talle ? ' (talle <b>' + esc(p.talle) + '</b>)' : '') + ': te avisamos por WhatsApp cuándo retirarla.</p>' : '') +
-        (p.ver ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia está verificada en Mercado Pago: tu cuota ya quedó activa y te llega un mail de confirmación.</p></div>' : '<p style="font-size:14.5px;color:#cfe4ee;">Si no te llega el mail de confirmación, mandanos el comprobante por WhatsApp (' + esc(wa) + ') con tu nombre y DNI.</p></div>') +
+        '<p>Gracias, <b>' + esc(p.nombre.split(' ')[0]) + '</b>. Tu cuota de <b>' + esc(p.mes) + '</b> quedó anotada: <b>' + plata(p.monto) + '</b> al alias <b>' + esc(p.alias) + '</b>.</p>' +
+        '<p>Le avisamos por email a la organización que pagaste <b>' + plata(p.monto) + '</b> (a nombre de <b>' + esc(p.nombre) + '</b>) y quedaste cargado/a en los pagos de <b>' + esc(p.mes) + '</b>.</p>' +
+        '<p>Recordá la otra parte: <b>' + plata(CLUB) + '</b> al alias <b>' + CLUB_ALIAS + '</b> del Club Sol de Mayo, con el comprobante a la secretaría del club' + contacto + '.</p>' +
+        (p.ver ? '<p style="font-size:14.5px;color:#7ee0a4;font-weight:700;">✔ Tu transferencia a Profe de Pileta está verificada en Mercado Pago: tu cuota ya quedó acreditada.</p></div>' : '</div>') +
         '<button type="button" class="ows-btn sec" id="ows-volver">← VOLVER A LA FICHA</button>');
       pan.querySelector('#ows-volver').addEventListener('click', volver);
     }
@@ -253,13 +286,14 @@
       if (enviando) return;
       if (faltante()) { refrescar(); return; }
       out.innerHTML = '';
-      var datos = {accion: 'socioAlta', evento: 'socio', medio: 'alias', periodo: 'mes', transferido: true, ingreso: vid, pagoClub: transf2, nombre: val('#ows-nom'), apellido: val('#ows-ape'), dni: val('#ows-dni').replace(/\D/g, ''), cuil: val('#ows-cuil').replace(/\D/g, ''), nacimiento: $('#ows-nac').value, whatsapp: val('#ows-wa'), email: val('#ows-mail'), condicion: 'socio', modalidad: 'pileta', mes: $('#ows-mes').value, talle: radio('ows-talle'), terminos: true};
+      var datos = {accion: 'socioAlta', evento: 'socio', medio: 'alias', periodo: 'mes', transferido: true, ingreso: vid, nombre: val('#ows-nom'), apellido: val('#ows-ape'), whatsapp: val('#ows-wa'), condicion: 'socio', modalidad: 'pileta', mes: $('#ows-mes').value};
       enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
       post(datos).then(function (j) {
         enviando = false; go.textContent = 'INSCRIBIRME'; refrescar();
         if (!j || !j.ok) return error((j && j.error) || 'No se pudo enviar la ficha. Probá de nuevo en un rato o escribinos a openwaterrionegro@gmail.com.');
         if (j.yaPagado) return ya(j);
-        pantallaListo({ver: !!j.verificado, monto: j.monto || CUOTA, nombre: datos.nombre + ' ' + datos.apellido, mes: j.mes, remera: !!j.remera, pagoClub: !!datos.pagoClub, talle: datos.talle, alias: j.alias || ALIAS, tel: j.telefonos || []});
+        pantallaListo({ver: !!j.verificado, monto: j.monto || CUOTA, nombre: datos.nombre + ' ' + datos.apellido, mes: j.mes, alias: j.alias || ALIAS});
+        cargarLista();
         try { host.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
       }).catch(function () {
         enviando = false; go.textContent = 'INSCRIBIRME'; refrescar();
