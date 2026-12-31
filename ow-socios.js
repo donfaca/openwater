@@ -159,7 +159,7 @@
       '</div></div>' +
       '</div>' +
       '<div id="ows-out"></div>' +
-      '<button type="submit" class="ows-btn off" id="ows-go" disabled>INSCRIBIRME</button>' +
+      '<button type="submit" class="ows-btn off" id="ows-go" disabled>PAGUÉ EL MES DE PILETA</button>' +
       '<div class="ows-falta" id="ows-falta"></div>' +
       '</form>' +
       '<div id="ows-pan" style="display:none"></div>' +
@@ -188,7 +188,7 @@
       var fl = faltante();
       go.disabled = !!fl || enviando; go.className = 'ows-btn' + (fl ? ' off' : '');
       falta.className = 'ows-falta' + (fl ? '' : ' ok');
-      falta.textContent = fl ? '👆 Para activar «Inscribirme»: ' + fl : '✔ Todo listo: apretá «Inscribirme».';
+      falta.textContent = fl ? '👆 Para activar «Pagué el mes de pileta»: ' + fl : '✔ Todo listo: apretá «Pagué el mes de pileta».';
     }
     function faltante() {
       if (val('#ows-nom').length < 2) return 'escribí tu nombre.';
@@ -204,7 +204,7 @@
       var vm = $('#ows-vmsg'), pg = val('#ows-pag'), mi = tok, k = clave();
       post({accion: 'verificarPagoSocio', nombre: val('#ows-nom'), apellido: val('#ows-ape'), whatsapp: val('#ows-wa'), mes: $('#ows-mes').value, pagador: pg}).then(function (j) {
         if (mi !== tok || !verificando) return;
-        if (j && j.ok) { verificando = false; transf = true; vid = j.vid || ''; vKey = k; vm.className = 'ows-vmsg ok'; vm.textContent = '✔ Encontramos tu transferencia de ' + plata(CUOTA) + (j.sinNombre ? ' (el banco no informó quién la hizo: la organización la controla a mano)' : '') + '. Tocá «Inscribirme».'; refrescar(); return; }
+        if (j && j.ok) { verificando = false; transf = true; vid = j.vid || ''; vKey = k; vm.className = 'ows-vmsg ok'; vm.textContent = '✔ Encontramos tu transferencia de ' + plata(CUOTA) + (j.sinNombre ? ' (el banco no informó quién la hizo: la organización la controla a mano)' : '') + '. Tocá «Pagué el mes de pileta».'; refrescar(); return; }
         if (j && j.buscando && n < 3) { vm.className = 'ows-vmsg'; vm.textContent = 'Todavía no aparece en Mercado Pago. Sigo buscando…'; reintento = setTimeout(function () { reintento = null; intentarVerificar(n + 1); }, 9000); return; }
         verificando = false; vm.className = 'ows-vmsg'; vm.textContent = (j && j.error) || 'No pudimos verificar el pago. Probá de nuevo en un momento.'; refrescar();
       }).catch(function () { verificando = false; vm.className = 'ows-vmsg'; vm.textContent = 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.'; refrescar(); });
@@ -289,14 +289,14 @@
       var datos = {accion: 'socioAlta', evento: 'socio', medio: 'alias', periodo: 'mes', transferido: true, ingreso: vid, nombre: val('#ows-nom'), apellido: val('#ows-ape'), whatsapp: val('#ows-wa'), condicion: 'socio', modalidad: 'pileta', mes: $('#ows-mes').value};
       enviando = true; go.disabled = true; go.textContent = 'GUARDANDO…';
       post(datos).then(function (j) {
-        enviando = false; go.textContent = 'INSCRIBIRME'; refrescar();
+        enviando = false; go.textContent = 'PAGUÉ EL MES DE PILETA'; refrescar();
         if (!j || !j.ok) return error((j && j.error) || 'No se pudo enviar la ficha. Probá de nuevo en un rato o escribinos a openwaterrionegro@gmail.com.');
         if (j.yaPagado) return ya(j);
         pantallaListo({ver: !!j.verificado, monto: j.monto || CUOTA, nombre: datos.nombre + ' ' + datos.apellido, mes: j.mes, alias: j.alias || ALIAS});
         cargarLista();
         try { host.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch (e) {}
       }).catch(function () {
-        enviando = false; go.textContent = 'INSCRIBIRME'; refrescar();
+        enviando = false; go.textContent = 'PAGUÉ EL MES DE PILETA'; refrescar();
         error('No hay conexión con el servidor. Revisá tu internet y probá de nuevo.');
       });
     }
